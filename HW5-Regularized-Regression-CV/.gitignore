@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.coverage
+results/results_partial.json
+ieee/*.aux
+ieee/*.log
+ieee/*.out
+ieee/*.pdf
+.DS_Store

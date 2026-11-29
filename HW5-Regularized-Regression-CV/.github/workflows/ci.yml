@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install numpy pandas scipy scikit-learn matplotlib
+      - name: Randomized unit / white-box / black-box tests (quick run)
+        run: python run_tests.py --target 20000 --skip-project
+      - name: Mutation testing (injected bugs must be caught)
+        run: python mutation_test.py
+      - name: Advanced extensions (v2) and their checks
+        run: python advanced.py && python test_advanced.py

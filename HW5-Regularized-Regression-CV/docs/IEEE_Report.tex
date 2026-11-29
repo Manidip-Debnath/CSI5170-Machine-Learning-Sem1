@@ -1,0 +1,406 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,top=0.75in,bottom=0.9in,left=0.625in,right=0.625in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathptmx}\usepackage{microtype}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,enumitem,balance,fancyhdr,titlesec,url}
+\usepackage[font=footnotesize,labelsep=period,justification=justified,singlelinecheck=false]{caption}
+\usepackage[hidelinks,pdftitle={Regularized Linear and Logistic Regression with Cross-Validation},pdfauthor={Manidip Debnath}]{hyperref}
+\captionsetup[table]{labelformat=simple,labelsep=newline,textfont=sc,name=TABLE,font={footnotesize},justification=centering}
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[figure]{name=Fig.}
+\titleformat{\section}{\centering\small\scshape}{\thesection.}{0.6em}{\uppercase}
+\titleformat{\subsection}{\itshape\small}{\thesubsection.}{0.5em}{}
+\renewcommand{\thesection}{\Roman{section}}\renewcommand{\thesubsection}{\Alph{subsection}}
+\titlespacing*{\section}{0pt}{9pt}{4pt}\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{0.15in}\setlength{\parskip}{0pt}\setlist{nosep,leftmargin=*}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\itshape Manidip Debnath}\fancyhead[R]{\footnotesize\itshape CSI 5170/4170 Homework 5}\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{8}\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.6}\renewcommand{\dblfloatpagefraction}{0.6}\renewcommand{\dbltopfraction}{0.95}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\begin{document}
+\title{\vspace{-0.3in}\Large\bfseries Regularized Linear and Logistic Regression with Cross-Validation:\\ Library and From-Scratch Implementations on Medical Insurance Costs}
+\author{\large Manidip Debnath\\[2pt]\normalsize\itshape Department of Computer Science and Engineering, Oakland University\\
+\normalsize\itshape CSI 5170/4170 Machine Learning, Fall 2026 --- Homework 5}
+\date{}
+\twocolumn[\begin{@twocolumnfalse}\maketitle
+\begin{abstract}\noindent\small\textbf{\textit{Abstract}---}This paper studies L2-regularized linear (ridge) and logistic regression on the Medical Insurance Costs data (1337 customers), predicting log(charges) and a top-quartile-cost label. Both models are implemented twice: with scikit-learn and from scratch in NumPy (gradient descent, Newton/IRLS, closed form and SVD), and the regularization coefficient $\lambda$ is chosen by grid search over 41 values with repeated 5-fold cross-validation (50 validation scores per $\lambda$). The library and scratch versions select identical $\lambda$ in all four settings and agree to 7e-06 in the coefficients. On the held-out test set, degree-2 features raise ridge $R^2$ from 0.771 to 0.829, while tuned regularization changes accuracy only marginally at $n=1069$: 200 random splits show a small but significant improvement in logistic log-loss (+0.014) and AUC (+0.003), a negligible one for ridge MSE, and a slight F1 loss at the 0.5 threshold. Regularization matters when data are scarce: at $n=30$ it reduces ridge test MSE from 18.45 to 0.30. Analyses include coefficient paths, lasso, nested CV, bias-variance, a scaling benchmark and 310,406 randomized tests (0 failures; 23/23 injected bugs detected).\end{abstract}
+\noindent\small\textbf{\textit{Index Terms}---}ridge regression, L2 regularization, logistic regression, cross-validation, grid search, Newton method, bootstrap, bias--variance trade-off.
+\vspace{6pt}\end{@twocolumnfalse}]
+
+\section{Introduction}
+Regularization limits model variance by penalizing large weights. This work implements the two classical L2-regularized linear models, ridge regression [1] and L2-penalized logistic regression, and studies how the regularization coefficient $\lambda$ affects them. Each model is built (i) with scikit-learn [3] and (ii) from scratch with NumPy only, with libraries allowed in the scratch version only to generate cross-validation folds. The contributions are:
+\begin{itemize}
+\item a matched library/scratch pipeline that selects $\lambda$ by grid search with repeated 5-fold CV and reproduces scikit-learn to 7e-06 in the coefficients;
+\item a held-out evaluation with MAE/MSE, accuracy/F1 (plus $R^2$, AUC and log-loss), bar charts with bootstrap confidence intervals, and paired significance tests;
+\item an analysis of the effect of $\lambda$ through CV curves, coefficient paths, learning curves, lasso, nested CV, a bias--variance study, a 200-split Monte-Carlo study, solver and scaling benchmarks;
+\item a verification suite with 310,406 randomized checks and mutation testing.
+\end{itemize}
+
+\section{Dataset and Preprocessing}
+\subsection{Data}
+The Medical Insurance Costs data [4] (\url{github.com/stedy/Machine-Learning-with-R-datasets}; Table~\ref{tab:data}) describe 1337 customers by age, sex, BMI, number of children, smoking status, region and billed charges. There are no missing values; one exact duplicate row was removed because it could fall into both the training and test sets. Charges are right-skewed, so the regression target is $\log(\text{charges})$. The classification target marks customers whose charges are in the top quartile (\$16,658 or more); only legitimate predictors are used, and an automated test forbids any charges-derived feature.
+\begin{table}[!tbp]
+\caption{Dataset summary.}\label{tab:data}
+\centering\footnotesize
+\begin{tabular}{ll}
+\toprule
+Item & Value \\
+\midrule
+Source & Medical Insurance Costs (Lantz [4]) \\
+Raw / used rows & 1338 / 1337 (1 duplicate removed) \\
+Train / test & 1069 / 268 (stratified 80/20) \\
+Missing values & 0 \\
+Base features & 8 (age, bmi, children, sex, region, smoker) \\
+Poly2 features & 44 (all degree $\leq 2$ terms) \\
+Regression target & $\log(\mathrm{charges})$ \\
+Classification target & charges $\geq$ \$16,658 (25\% positive) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Features and standardization}
+The \emph{base} set has 8 features after one-hot encoding (first level dropped). The \emph{poly2} set contains all monomials of degree at most two (44 features). It is deliberately collinear (squared dummy variables duplicate the dummies and products of mutually exclusive region dummies vanish, so its numerical rank is 36), which is where ridge regularization is expected to help. All features are standardized to zero mean and unit variance; the scaler is fitted on the training part of each CV fold only, so no information leaks from validation folds. A stratified 80/20 split gives 1069 training and 268 test rows; the test set is used once, after $\lambda$ has been chosen.
+\subsection{Exploration}
+Fig.~\ref{fig:eda} shows the structure of the data. Charges are strongly right-skewed and smoking status separates two cost regimes; BMI and age interact with smoking, which motivates the degree-2 features.
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/01_eda.png}
+\caption{Exploratory analysis: distributions of charges and log(charges), cost by smoking status, correlations and scatter plots.}\label{fig:eda}
+\end{figure*}
+
+
+\section{Methods}
+\subsection{Ridge regression}
+For standardized features $X$ and targets $y$, ridge regression minimizes $\lVert y-b\mathbf 1-Xw\rVert_2^2+\lambda\lVert w\rVert_2^2$ with an unpenalized intercept $b$, whose solution is $\hat w=(X_c^\top X_c+\lambda I)^{-1}X_c^\top y_c$. The scratch implementation solves this linear system directly (a least-squares fallback is used at $\lambda=0$, where the poly2 design is singular). An SVD form, $\hat w=\sum_i \frac{\sigma_i}{\sigma_i^2+\lambda}(u_i^\top y_c)v_i$, yields the whole $\lambda$ path from one decomposition and the effective degrees of freedom $\mathrm{df}(\lambda)=\sum_i \sigma_i^2/(\sigma_i^2+\lambda)$. Closed-form leave-one-out and generalized cross-validation [8] scores are also implemented.
+\subsection{L2-regularized logistic regression}
+The objective is $\sum_i \ell(y_i,\sigma(b+w^\top x_i))+\tfrac{\lambda}{2}\lVert w\rVert_2^2$, the same objective scikit-learn optimizes with $C=1/\lambda$. Two scratch solvers are provided: batch gradient descent with step size $1/L$ (where $L$ bounds the Hessian), and Newton/IRLS with Armijo backtracking and a Newton-decrement stopping rule. The sigmoid is evaluated in a numerically stable form. Predicted labels use the threshold 0.5.
+\subsection{Grid search and cross-validation}
+The grid is $\lambda\in\{10^{-2},\dots,10^{4}\}$ with 41 log-spaced values. Each $\lambda$ is scored with repeated 5-fold cross-validation (5 folds $\times$ 10 repeats = 50 validation scores). Ridge is selected by CV MSE and logistic regression by CV log-loss. The library path uses \texttt{GridSearchCV}; the scratch path uses an own CV loop that receives the \emph{same} folds. Besides the minimum ($\lambda^*$) we report the one-standard-error (1-SE) choice [7], the largest $\lambda$ whose score is within one standard error of the best.
+\subsection{Evaluation and statistics}
+Regression is evaluated by MAE, MSE and $R^2$; classification by accuracy, F1, ROC-AUC and log-loss. Every metric is computed by hand and by scikit-learn, and the two agree. Confidence intervals use 10,000 bootstrap resamples [6]; comparisons between models use \emph{paired} resamples (the same rows for both models). Baselines: predicting the training mean gives test MSE 0.762, and predicting the majority class gives accuracy 0.75 and F1 0.
+
+\section{Cross-Validation Results}
+\subsection{Effect of $\lambda$ on the CV error}
+Fig.~\ref{fig:cv} shows CV error against $\lambda$ for both tasks and both feature sets, together with the training error. The curves have three regimes. For small $\lambda$ the penalty is negligible and the curve is flat; around the optimum a modest $\lambda$ improves validation error for the collinear poly2 features (log-loss 0.252 at $\lambda=0.01$ versus 0.241 at $\lambda^*=0.631$); for large $\lambda$ all weights are shrunk to zero and the models underfit (poly2 ridge CV MSE rises to 0.559 at $\lambda=10^4$, close to the mean-predictor baseline 0.762). Logistic regression is more fragile at the top of the grid: its F1 stays near 0.84 and then falls to \emph{zero} from $\lambda$ $\approx\!5,012$ for poly2 ($\approx\!631$ for base), because the shrunken probabilities never cross 0.5, whereas the smooth log-loss degrades gracefully and is therefore the selection criterion.
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/02_cv_curves.png}
+\caption{Cross-validation error versus $\lambda$ (library and scratch, mean $\pm$ sd over the folds) with training error (dotted). Vertical lines mark $\lambda^*$ and the 1-SE choice.}\label{fig:cv}
+\end{figure*}
+
+\begin{table}[!tbp]
+\caption{Selected regularization coefficient $\lambda$ (5$\times$10-fold CV). The library and the from-scratch code choose the same value in every setting.}\label{tab:best}
+\centering\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Task / features & Library $\lambda^*$ & Scratch $\lambda^*$ & 1-SE $\lambda$ \\
+\midrule
+Ridge / base & 3.55 & 3.55 & 56.2 \\
+Logistic / base & 3.55 & 3.55 & 14.1 \\
+Ridge / poly2 & 1.26 & 1.26 & 14.1 \\
+Logistic / poly2 & 0.631 & 0.631 & 28.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!tbp]
+\caption{Cross-validation score (mean of 50 folds) at the smallest $\lambda$, at $\lambda^*$, at the 1-SE $\lambda$ and at the largest $\lambda$ of the grid.}\label{tab:cvsum}
+\centering\footnotesize
+\begin{tabular}{llrrrr}
+\toprule
+Features & Score & $\lambda{=}0.01$ & $\lambda^*$ & 1-SE & $\lambda{=}10^4$ \\
+\midrule
+base & Ridge CV MSE & 0.2060 & 0.2060 & 0.2082 & 0.7667 \\
+base & Logistic CV log-loss & 0.2558 & 0.2551 & 0.2586 & 0.5528 \\
+poly2 & Ridge CV MSE & 0.1439 & 0.1437 & 0.1477 & 0.5593 \\
+poly2 & Logistic CV log-loss & 0.2521 & 0.2413 & 0.2468 & 0.5115 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:best} lists the selected values and Table~\ref{tab:cvsum} the CV score at the main grid points: a modest $\lambda$ improves on the smallest $\lambda$, while the largest $\lambda$ is far worse. The library and scratch implementations choose \emph{identical} $\lambda$ in all four settings, and the 1-SE rule always picks a larger (simpler) model.
+
+\section{Test-Set Evaluation}
+Tables~\ref{tab:lin} and~\ref{tab:log} and Figs.~\ref{fig:barlin} and~\ref{fig:barlog} report the held-out metrics. Library and scratch models agree to the printed precision, which validates the from-scratch code. Adding degree-2 terms is the largest improvement: ridge $R^2$ rises from 0.771 to 0.829 and the dollar MAE falls from \$3,809 to \$2,638; the dominant new term is the known interaction of BMI with smoking (Fig.~\ref{fig:lasso}). The classifier reaches accuracy 0.922 and AUC 0.866 with poly2 features, against the majority-class accuracy 0.75; its confusion matrix (scratch, poly2; Fig.~\ref{fig:roc}) is TN=200, FP=1, FN=20, TP=47, i.e.\ the model rarely over-flags but misses some high-cost customers at threshold 0.5.
+\begin{table}[!tbp]
+\caption{Ridge regression on log(charges): held-out test set (268 rows). MAE and MSE are in log units; the last column is the MAE in dollars.}\label{tab:lin}
+\centering\footnotesize
+\begin{tabular}{llrrrr}
+\toprule
+Features & Model & MAE & MSE & $R^2$ & MAE (\$) \\
+\midrule
+base & Unregularized & 0.2577 & 0.1741 & 0.771 & 3,825 \\
+ & Library ($\lambda^*$) & 0.2580 & 0.1740 & 0.771 & 3,809 \\
+ & Scratch ($\lambda^*$) & 0.2580 & 0.1740 & 0.771 & 3,809 \\
+ & Scratch (1-SE $\lambda$) & 0.2633 & 0.1751 & 0.770 & 3,616 \\
+poly2 & Unregularized & 0.2075 & 0.1298 & 0.829 & 2,666 \\
+ & Library ($\lambda^*$) & 0.2067 & 0.1300 & 0.829 & 2,638 \\
+ & Scratch ($\lambda^*$) & 0.2067 & 0.1300 & 0.829 & 2,638 \\
+ & Scratch (1-SE $\lambda$) & 0.2074 & 0.1335 & 0.825 & 2,569 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.8\columnwidth]{figures/04_bars_linear.png}
+\caption{Ridge test MAE and MSE for the four models; whiskers are 95\% bootstrap confidence intervals and axes start at zero.}\label{fig:barlin}
+\end{figure}
+
+\begin{table}[!tbp]
+\caption{Logistic regression (top-quartile cost): held-out test set (268 rows). Threshold 0.5.}\label{tab:log}
+\centering\footnotesize
+\begin{tabular}{llrrrr}
+\toprule
+Features & Model & Accuracy & F1 & AUC & Log-loss \\
+\midrule
+base & Unregularized & 0.918 & 0.810 & 0.878 & 0.2756 \\
+ & Library ($\lambda^*$) & 0.918 & 0.810 & 0.879 & 0.2757 \\
+ & Scratch ($\lambda^*$) & 0.918 & 0.810 & 0.879 & 0.2757 \\
+ & Scratch (1-SE $\lambda$) & 0.918 & 0.810 & 0.880 & 0.2790 \\
+poly2 & Unregularized & 0.925 & 0.825 & 0.858 & 0.2787 \\
+ & Library ($\lambda^*$) & 0.922 & 0.817 & 0.866 & 0.2742 \\
+ & Scratch ($\lambda^*$) & 0.922 & 0.817 & 0.866 & 0.2742 \\
+ & Scratch (1-SE $\lambda$) & 0.918 & 0.810 & 0.882 & 0.2727 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.8\columnwidth]{figures/05_bars_logistic.png}
+\caption{Logistic regression test accuracy, F1, AUC and log-loss for the four models with 95\% bootstrap intervals.}\label{fig:barlog}
+\end{figure}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/08_roc_confusion.png}
+\caption{ROC curves and confusion matrix of the scratch logistic model with poly2 features.}\label{fig:roc}
+\end{figure}
+
+\subsection{Is the gain from regularization significant?}
+Table~\ref{tab:pair} gives paired bootstrap tests on the test set. For both tasks and feature sets every interval for the cross-validated $\lambda^*$ models includes zero: on this single test set the benefit of tuned regularization cannot be distinguished from noise. The 1-SE models are simpler and, in most comparisons, statistically indistinguishable from the unregularized model; the exception is base MAE with Scratch (1-SE $\lambda$) (the 1-SE model is worse).
+\begin{table}[!tbp]
+\caption{Paired bootstrap (10,000 resamples) of the gain of a regularized model over the unregularized one on the test set (positive = regularization helps; MAE/MSE/log-loss as reductions).}\label{tab:pair}
+\centering\footnotesize
+\begin{tabular}{llrcc}
+\toprule
+Features & Quantity, model & Mean gain & 95\% CI & Signif. \\
+\midrule
+base & MSE, Library ($\lambda^*$) & +0.0000 & [-0.0003, +0.0003] & no \\
+base & MAE, Scratch (1-SE) & -0.0055 & [-0.0100, -0.0009] & yes \\
+base & LogLoss, Library ($\lambda^*$) & -0.0002 & [-0.0029, +0.0029] & no \\
+base & AUC, Library ($\lambda^*$) & +0.0015 & [-0.0001, +0.0034] & no \\
+poly2 & MSE, Library ($\lambda^*$) & -0.0002 & [-0.0010, +0.0006] & no \\
+poly2 & MAE, Scratch (1-SE) & +0.0001 & [-0.0070, +0.0071] & no \\
+poly2 & LogLoss, Library ($\lambda^*$) & +0.0044 & [-0.0097, +0.0176] & no \\
+poly2 & AUC, Library ($\lambda^*$) & +0.0082 & [-0.0064, +0.0236] & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Analysis of the Regularization Coefficient}
+\subsection{Coefficient paths}
+Fig.~\ref{fig:paths} shows the scratch coefficients against $\lambda$. Every weight shrinks smoothly toward zero as $\lambda$ grows; correlated poly2 terms, whose weights are large and unstable at small $\lambda$, are shrunk first, and the effective degrees of freedom fall from the rank 36 to about 35 at the CV optimum and then quickly toward zero.
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/06_coef_paths.png}
+\caption{Coefficient paths of the scratch models against $\lambda$ (top: ridge, bottom: logistic; left: base, right: poly2).}\label{fig:paths}
+\end{figure}
+
+\subsection{When regularization matters: the learning curve}
+The advantage of regularization depends strongly on $n/p$. Re-fitting with 44 features on random subsamples (30 draws per size; Fig.~\ref{fig:lc}), at $n=30$ ($p>n$) the unregularized ridge fit is useless (test MSE 18.45) while the CV-tuned ridge reaches 0.30, and the logistic log-loss improves from 2.27 to 0.43. The gap vanishes as $n$ grows: at $n=1069$ the MSE values are 0.130 versus 0.130. Regularization is therefore a \emph{variance} control whose value scales with $p/n$.
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/07_learning_curve.png}
+\caption{Learning curve: test error versus training-set size, unregularized versus CV-tuned $\lambda$ (mean $\pm$ sd).}\label{fig:lc}
+\end{figure}
+
+\subsection{Effective degrees of freedom, SVD path and closed-form LOOCV/GCV}
+One SVD of the standardized poly2 design gives all 121 ridge fits at once, verified against the closed-form solver at three checkpoints. The effective degrees of freedom $\mathrm{df}(\lambda)$ of the design (numerical rank 36) fall smoothly with $\lambda$ (Fig.~\ref{fig:svd}); at the CV-chosen $\lambda$ the model uses 35.1 effective parameters out of 36, i.e.\ ridge keeps almost all directions and only damps the weakest, collinear ones. Leave-one-out CV and GCV [8] are available in closed form with a single fit per $\lambda$: at $\lambda=1$ the closed form equals the brute-force result from 1069 refits (0.14261555 versus 0.14261555), and the three criteria choose almost the same coefficient (5$\times$10 CV: 1.26, LOOCV: 1.41, GCV: 1.41; Fig.~\ref{fig:loo}), confirming a wide flat optimum.
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/13_svd_df.png}
+\caption{Ridge path from one SVD (poly2): singular spectrum, shrinkage factors $\sigma_i^2/(\sigma_i^2+\lambda)$ of selected directions, and effective degrees of freedom versus $\lambda$.}\label{fig:svd}
+\end{figure*}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/14_loocv_gcv.png}
+\caption{Exact leave-one-out CV and GCV (closed form) compared with repeated 5-fold CV for poly2 ridge.}\label{fig:loo}
+\end{figure}
+
+\subsection{Bias--variance trade-off}
+To expose the mechanism behind the learning curve, ridge was fitted to 500 independent training sets of size 40, 120 and 240 for every $\lambda$, and the test MSE was split exactly into bias$^2$ (plus irreducible noise) and variance (Fig.~\ref{fig:bv}, Table~\ref{tab:bv}). Increasing $\lambda$ trades a small rise in bias for a large fall in variance; the effect is dramatic at $n=40$ (variance 1.377 $\to$ 0.057, total MSE 1.512 $\to$ 0.244) and nearly gone at $n=240$, where bias and variance are both already small. The optimal $\lambda$ shrinks as $n$ grows (20 $\to$ 2.51 $\to$ 1.78).
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/15_bias_variance.png}
+\caption{Bias$^2$ (plus noise), variance and total test MSE versus $\lambda$ for $n=40$, 120 and 240 (500 training sets each).}\label{fig:bv}
+\end{figure*}
+
+\begin{table}[!tbp]
+\caption{Empirical bias--variance decomposition of the ridge test MSE (poly2, 500 independent training sets per size). Var.: variance of the predictions; MSE: total test MSE, shown at $\lambda=0.01$ and at the test-MSE minimizer $\lambda_{\min}$ (descriptive only).}\label{tab:bv}
+\centering\footnotesize
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $\lambda_{\min}$ & var.\ ($0.01$) & var.\ ($\lambda_{\min}$) & MSE ($0.01$) & MSE ($\lambda_{\min}$) \\
+\midrule
+40 & 20 & 1.377 & 0.057 & 1.512 & 0.244 \\
+120 & 2.51 & 0.060 & 0.031 & 0.191 & 0.169 \\
+240 & 1.78 & 0.019 & 0.014 & 0.148 & 0.146 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lasso versus ridge}
+The scratch lasso (coordinate descent with soft-thresholding) matches scikit-learn's \texttt{Lasso} (maximum coefficient difference 3e-07; identical sparsity path). At its CV-optimal $\alpha=0.001$ it keeps 33 of 44 poly2 features, with test MSE 0.1314 versus 0.1300 for ridge, so accuracy is similar but sparse models become possible (only 2 terms survive at the largest $\alpha$). The strongest terms are bmi$\times$smoker, age, age$\times$smoker (Fig.~\ref{fig:lasso}).
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/09_lasso.png}
+\caption{Lasso: CV error versus $\alpha$, number of non-zero coefficients, and coefficient paths (scratch and library coincide).}\label{fig:lasso}
+\end{figure*}
+
+\subsection{Is the tuning procedure itself optimistic?}
+Nested cross-validation (outer 5-fold repeated 3 times, inner 5-fold) gives MSE 0.1435 against the plain CV minimum 0.1437 for ridge (negligible optimism), and log-loss 0.2474 against 0.2413 for logistic regression (about 0.006 optimism).
+\subsection{Monte-Carlo hold-out study}
+Because the 268-row test set is a single random draw, the comparison was repeated on 200 random stratified 80/20 splits (poly2 features; $\lambda$ re-tuned by inner 5-fold CV on every split; median chosen $\lambda$ 0.631 (ridge) and 0.631 (logistic)). Table~\ref{tab:mc} and Fig.~\ref{fig:mc} show the result. Tuned regularization gives a small but real gain in the probabilistic quality of the classifier (significant for: Logistic log-loss reduction, Logistic AUC gain). For ridge the gain is consistent in sign but numerically negligible (about $10^{-4}$ in MSE against a total of about 0.14), and at the 0.5 threshold F1 is slightly \emph{worse} (-0.0027, 95\% CI [-0.0042, -0.0013]): shrinking probabilities toward the base rate moves some of them across the cut-off, so threshold choice matters more than $\lambda$ for F1.
+\begin{table*}[!tp]
+\caption{Monte-Carlo study: gain from CV-tuned $\lambda$ over no regularization, poly2 features, 200 random stratified 80/20 splits ($\lambda$ re-tuned on every split).}\label{tab:mc}
+\centering\footnotesize
+\begin{tabular}{lrcrr}
+\toprule
+Quantity & Mean gain & 95\% CI & Better in & Sign-test $p$ \\
+\midrule
+Ridge MSE reduction & +0.00008 & [-0.00000, +0.00016] & 67\% & 1.7e-06 \\
+Ridge MAE reduction & +0.00009 & [-0.00003, +0.00020] & 66\% & 1.4e-05 \\
+Logistic log-loss reduction & +0.01361 & [+0.00866, +0.01856] & 64\% & 0.00016 \\
+Logistic AUC gain & +0.00267 & [+0.00119, +0.00415] & 62\% & 0.0011 \\
+Logistic F1 gain (0.5) & -0.00273 & [-0.00419, -0.00127] & 29\% & 0.016 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/11_holdout_study.png}
+\caption{Distribution of the gain from tuned $\lambda$ over 200 random splits (dashed line: mean; positive = regularization helps).}\label{fig:mc}
+\end{figure*}
+
+\subsection{Solvers and computational cost}
+For the same objective, Newton/IRLS needs 6 iterations and gradient descent 132 at $\lambda=3.55$ on the base features, with coefficients differing by 4e-06. On the collinear poly2 features at $\lambda=0.631$ gradient descent needs 16,390 iterations versus 8 for Newton, which is why Newton is used inside the CV loops. Table~\ref{tab:scal} and Fig.~\ref{fig:scal} show training time as the number of rows grows to 100\,000: the scratch closed-form ridge is as fast as scikit-learn ($O(np^2)$), Newton needs only 7 iterations even at the largest $n$, and gradient descent is by far the slowest.
+\begin{table*}[!tp]
+\caption{Training time in seconds for $p=44$ features (median of 3 runs).}\label{tab:scal}
+\centering\footnotesize
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Scratch ridge & sklearn Ridge & Scratch Newton & sklearn LR & Scratch GD (200 it.) \\
+\midrule
+1,000 & 0.000 & 0.001 & 0.003 & 0.003 & 0.019 \\
+3,000 & 0.001 & 0.002 & 0.008 & 0.004 & 0.040 \\
+10,000 & 0.002 & 0.003 & 0.024 & 0.007 & 0.161 \\
+30,000 & 0.005 & 0.008 & 0.060 & 0.014 & 0.485 \\
+100,000 & 0.022 & 0.030 & 0.255 & 0.036 & 1.691 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/12_scaling.png}
+\caption{Training time versus number of rows (log--log, 44 features).}\label{fig:scal}
+\end{figure}
+
+
+\subsection{Calibration, thresholds and why F1 collapses}
+With poly2 features, increasing $\lambda$ shrinks the predicted probabilities toward the base rate while leaving their \emph{ranking} nearly intact: test AUC stays high (0.858 at $\lambda=0.01$, 0.883 at $\lambda=10^4$), the mean predicted probability drifts from 0.232 toward 0.248 and the Brier score worsens from 0.074 to 0.165 (Fig.~\ref{fig:cal}, Table~\ref{tab:th}). At $\lambda=10^4$ no probability exceeds 0.5, so F1 at the default threshold is exactly 0, whereas a lower threshold recovers an F1 of 0.81. Two caveats apply: a threshold tuned on the training set does not always help (it lowers F1 at small $\lambda$ by overfitting), and the test AUC keeps rising to $\lambda\approx10^2$--$10^3$ although the CV log-loss prefers $\lambda\approx0.6$, so the selection metric matters.
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/16_calibration_threshold.png}
+\caption{Left: reliability diagram for several $\lambda$. Right: F1 at the 0.5 threshold, F1 at a train-tuned threshold and AUC versus $\lambda$.}\label{fig:cal}
+\end{figure}
+
+\begin{table}[!tbp]
+\caption{Threshold study (poly2 logistic, test set). F1 at the default 0.5 threshold versus a threshold tuned on the training data; Brier score and mean predicted probability (the true prevalence is 0.25).}\label{tab:th}
+\centering\footnotesize
+\begin{tabular}{rrrrrrr}
+\toprule
+$\lambda$ & AUC & F1 (0.5) & tuned thr. & F1 tuned & Brier & mean $p$ \\
+\midrule
+0.01 & 0.858 & 0.817 & 0.38 & 0.803 & 0.074 & 0.232 \\
+0.631 & 0.866 & 0.817 & 0.72 & 0.786 & 0.074 & 0.231 \\
+0.891 & 0.868 & 0.817 & 0.64 & 0.817 & 0.074 & 0.231 \\
+112 & 0.887 & 0.810 & 0.66 & 0.810 & 0.076 & 0.232 \\
+891 & 0.888 & 0.789 & 0.47 & 0.810 & 0.095 & 0.238 \\
+1e+04 & 0.883 & 0.000 & 0.28 & 0.810 & 0.165 & 0.248 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Verification}
+The from-scratch code was verified by a randomized suite of 310,406 checks with 0 failures (unit, white-box, black-box and integration blocks; numerical warnings count as failures): sigmoid, metrics and standardizer against references; ridge against scikit-learn and the normal equations; logistic gradients against finite differences and KKT conditions; Newton against gradient descent; lasso against scikit-learn; AUC with ties; polynomial features; bootstrap, 1-SE rule, SVD path, LOOCV/GCV and leakage-free CV folds. Mutation testing injected 23 plausible bugs (penalized bias, a fixed unsafe step size, a sign error in the log-loss, a flipped AUC, \dots); the suite detected 23 of them. Line-and-branch coverage of the scratch module is 98\%. The audit found and fixed several defects: regression had omitted the smoker variable, a duplicate row, a classifier using a charges-derived feature, a gradient-descent overflow at large $\lambda$ caused by a fixed step size, and a Newton solver that never reported convergence.
+
+\section{Summary and Practical Recommendations}
+Table~\ref{tab:sum} condenses the findings. In practice: (i) standardize inside each CV fold and tune $\lambda$ on a log-spaced grid with repeated CV, since a single 5-fold run is noisy; (ii) prefer log-loss over F1 as the CV criterion for classifiers, because F1 at a fixed threshold is a poor guide when $\lambda$ shrinks probabilities; (iii) use Newton/IRLS for the penalized logistic objective; (iv) use the 1-SE rule only when a simpler model is worth a small, possibly significant, loss of accuracy; (v) when $n/p$ is large, expect regularization to change accuracy very little, and spend effort on feature engineering and on choosing the decision threshold instead; (vi) when $n/p$ is small, regularization is essential.
+\begin{table}[!tbp]
+\caption{Summary of findings.}\label{tab:sum}
+\centering\footnotesize
+\begin{tabular}{p{1.0in}p{1.2in}p{0.9in}}
+\toprule
+Question & Finding & Evidence \\
+\midrule
+Library = scratch? & Yes: same $\lambda$, same test metrics & coef. gap $\leq$ 7e-06 \\
+Best features & Degree-2 terms (poly2) & $R^2$ 0.771 $\to$ 0.829 \\
+Does tuned $\lambda$ help at $n$=1069? & Slightly (log-loss, AUC); not for ridge MSE & 200 splits, Table~\ref{tab:mc} \\
+Does it help at $n$=30? & Yes, strongly & MSE 18.45 $\to$ 0.30 \\
+Too large $\lambda$ & Underfits; F1 $\to$ 0 at 0.5 & $\lambda$ $\geq$ 5,012 \\
+Best solver & Newton/IRLS & 6 vs 132 iterations \\
+Tuning optimism & Negligible (ridge), ~0.006 (logistic) & nested CV \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Limitations}
+The headline test metrics use one 268-row split, which cannot resolve differences below about 0.01 AUC; the Monte-Carlo study compensates for this. The 1-SE rule treats the 50 repeated-CV scores as independent, which understates the standard error (0.0061 here versus the larger value obtained with only five folds), so the 1-SE model is less regularized than a conservative choice. The cost threshold is the 75th percentile of the full data, a fixed business definition. The regression errors are in log units, and the data are a small public sample: the models are for teaching and must not be used to price real insurance because sex and region are protected or proxy attributes.
+
+\section{Conclusion}
+From-scratch ridge and logistic regression reproduce scikit-learn exactly and select the same $\lambda$. Feature engineering (poly2) mattered more than regularization at $n=1069$; tuned $\lambda$ gives a small, statistically detectable benefit for logistic log-loss and AUC, and a large benefit when data are scarce ($n=30$). Too large a $\lambda$ underfits, and for logistic regression it destroys F1 at the 0.5 threshold even while AUC stays high. Newton's method is the practical solver for the penalized logistic objective, and repeated CV, the 1-SE rule, nested CV, paired bootstrap tests and a many-split study together prevent over-reading small differences.
+
+\begin{table}[!tbp]
+\caption{Appendix: repeated 5-fold CV results for poly2 features (every fourth grid point): ridge MSE and logistic log-loss (library vs scratch) and library F1. The two implementations coincide.}\label{tab:app}
+\centering\footnotesize
+\begin{tabular}{rrrrrr}
+\toprule
+$\lambda$ & MSE lib & MSE scr. & LogL lib & LogL scr. & F1 lib \\
+\midrule
+0.01 & 0.1439 & 0.1439 & 0.2521 & 0.2521 & 0.852 \\
+0.0398 & 0.1439 & 0.1439 & 0.2468 & 0.2468 & 0.852 \\
+0.158 & 0.1439 & 0.1439 & 0.2429 & 0.2429 & 0.853 \\
+0.631 & 0.1438 & 0.1438 & 0.2413 & 0.2413 & 0.852 \\
+2.51 & 0.1438 & 0.1438 & 0.2431 & 0.2431 & 0.848 \\
+10 & 0.1461 & 0.1461 & 0.2455 & 0.2455 & 0.845 \\
+39.8 & 0.1582 & 0.1582 & 0.2477 & 0.2477 & 0.844 \\
+158 & 0.1877 & 0.1877 & 0.2615 & 0.2615 & 0.845 \\
+631 & 0.2292 & 0.2292 & 0.3143 & 0.3143 & 0.842 \\
+2.51e+03 & 0.3328 & 0.3328 & 0.4198 & 0.4198 & 0.222 \\
+1e+04 & 0.5593 & 0.5593 & 0.5115 & 0.5115 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Reproducibility}
+The notebook, scripts, executed output (\texttt{HW5.html}), figures and test reports are in the archive; seed 42 and shared folds make runs deterministic.
+
+\balance
+\begin{thebibliography}{9}\footnotesize
+\bibitem{b1} A. E. Hoerl and R. W. Kennard, ``Ridge regression: Biased estimation for nonorthogonal problems,'' \emph{Technometrics}, vol. 12, no. 1, pp. 55--67, 1970.
+\bibitem{b2} R. Tibshirani, ``Regression shrinkage and selection via the lasso,'' \emph{J. R. Stat. Soc. B}, vol. 58, no. 1, pp. 267--288, 1996.
+\bibitem{b3} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{b4} B. Lantz, \emph{Machine Learning with R}. Birmingham, U.K.: Packt, 2013.
+\bibitem{b5} T. Hastie, R. Tibshirani, and J. Friedman, \emph{The Elements of Statistical Learning}, 2nd ed. New York, NY, USA: Springer, 2009.
+\bibitem{b6} B. Efron, ``Bootstrap methods: Another look at the jackknife,'' \emph{Ann. Statist.}, vol. 7, no. 1, pp. 1--26, 1979.
+\bibitem{b7} L. Breiman, J. Friedman, R. Olshen, and C. Stone, \emph{Classification and Regression Trees}. Belmont, CA, USA: Wadsworth, 1984.
+\bibitem{b8} G. H. Golub, M. Heath, and G. Wahba, ``Generalized cross-validation as a method for choosing a good ridge parameter,'' \emph{Technometrics}, vol. 21, no. 2, pp. 215--223, 1979.
+\end{thebibliography}
+\end{document}

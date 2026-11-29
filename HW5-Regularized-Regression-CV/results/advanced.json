@@ -1,0 +1,134 @@
+{
+ "enet_max_coef_gap_vs_sklearn": 8.6693811851557e-12,
+ "enet_best": {
+  "alpha": 0.004124626382901352,
+  "l1_ratio": 0.7,
+  "cv_mse": 0.20637326228537609,
+  "test_mse": 0.17532835653474219,
+  "nonzero": 8
+ },
+ "ridge_test_mse": 0.17403512772992427,
+ "lasso_test_mse": 0.17501368886241847,
+ "lasso_nonzero": 8,
+ "conformal": {
+  "0.8": {
+   "coverage": 0.8011048689138578,
+   "width_log": 0.9610795791051765,
+   "smoker_cov": 0.6232182073619843,
+   "nonsmoker_cov": 0.847471371025598,
+   "mondrian_smoker_cov": 0.8106501094002317,
+   "mondrian_nonsmoker_cov": 0.8025732367091913,
+   "cov_sd": 0.030703382244782085
+  },
+  "0.9": {
+   "coverage": 0.9012359550561797,
+   "width_log": 1.509586398928392,
+   "smoker_cov": 0.8593205594353778,
+   "nonsmoker_cov": 0.9123072933543759,
+   "mondrian_smoker_cov": 0.9093310122229201,
+   "mondrian_nonsmoker_cov": 0.9033677609938252,
+   "cov_sd": 0.02442312304738203
+  },
+  "0.95": {
+   "coverage": 0.9518913857677903,
+   "width_log": 2.0360398340169352,
+   "smoker_cov": 0.980628584189484,
+   "nonsmoker_cov": 0.9444630867141172,
+   "mondrian_smoker_cov": 0.9589648865171696,
+   "mondrian_nonsmoker_cov": 0.9521354310748541,
+   "cov_sd": 0.017734379014244815
+  }
+ },
+ "selection_freq": {
+  "lasso": {
+   "age": 1.0,
+   "bmi": 1.0,
+   "children": 1.0,
+   "sex_male": 0.785,
+   "region_northwest": 0.105,
+   "region_southeast": 0.925,
+   "region_southwest": 0.54,
+   "smoker_yes": 1.0
+  },
+  "elastic net": {
+   "age": 1.0,
+   "bmi": 1.0,
+   "children": 1.0,
+   "sex_male": 0.915,
+   "region_northwest": 0.295,
+   "region_southeast": 0.99,
+   "region_southwest": 0.91,
+   "smoker_yes": 1.0
+  }
+ },
+ "subgroup_audit": {
+  "sex": {
+   "female": {
+    "n": 136,
+    "mae": 3666.8,
+    "bias": -227.7
+   },
+   "male": {
+    "n": 132,
+    "mae": 3954.8,
+    "bias": -739.2
+   }
+  },
+  "smoker": {
+   "no": {
+    "n": 219,
+    "mae": 2101.5,
+    "bias": -1166.9
+   },
+   "yes": {
+    "n": 49,
+    "mae": 11438.8,
+    "bias": 2591.8
+   }
+  },
+  "region": {
+   "northeast": {
+    "n": 69,
+    "mae": 5355.3,
+    "bias": -100.9
+   },
+   "northwest": {
+    "n": 72,
+    "mae": 3747.5,
+    "bias": 267.1
+   },
+   "southeast": {
+    "n": 62,
+    "mae": 3649.9,
+    "bias": -1604.4
+   },
+   "southwest": {
+    "n": 65,
+    "mae": 2386.1,
+    "bias": -635.9
+   }
+  },
+  "age_band": {
+   "18-29": {
+    "n": 77,
+    "mae": 3398.0,
+    "bias": -2178.7
+   },
+   "30-39": {
+    "n": 51,
+    "mae": 3830.4,
+    "bias": -1114.5
+   },
+   "40-49": {
+    "n": 57,
+    "mae": 3368.9,
+    "bias": -222.8
+   },
+   "50-64": {
+    "n": 83,
+    "mae": 4478.3,
+    "bias": 1310.2
+   }
+  }
+ }
+}

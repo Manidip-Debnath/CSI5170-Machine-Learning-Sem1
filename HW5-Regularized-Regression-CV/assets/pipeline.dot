@@ -1,0 +1,32 @@
+digraph G {
+  rankdir=TB; newrank=true; bgcolor="#0a0a0a"; pad=0.3; nodesep=0.35; ranksep=0.5; fontname="DejaVu Sans";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#c5a560", fontcolor="#f5f5f5", fillcolor="#1c1a14", penwidth=1.6, margin="0.18,0.10"];
+  edge [color="#c5a560", fontcolor="#cccccc", fontname="DejaVu Sans", fontsize=10, penwidth=1.4, arrowsize=0.8];
+
+  raw   [label="1  Raw data\ninsurance.csv\n(1,338 rows)"];
+  clean [label="2  Clean\n0 missing\n1 duplicate removed\n-> 1,337 rows"];
+  split [label="3  Stratified 80/20 split\n1,069 train / 268 test\n(test used once)"];
+  feat  [label="4  Feature sets\nbase: 8 features\npoly2: 44 features\n(rank 36, collinear)"];
+  std   [label="5  Standardize\nfitted inside each\nCV fold (no leakage)"];
+
+  subgraph cluster_cv { label="6  Grid search for lambda  (41 values, 1e-2 ... 1e4;  5-fold x 10 repeats = 50 scores)"; fontcolor="#c5a560"; fontname="DejaVu Sans"; fontsize=12; color="#c5a560"; style="rounded,dashed";
+    lib [label="Library path\nsklearn Ridge / LogisticRegression\n+ GridSearchCV", fillcolor="#14202b", color="#6fa8dc"];
+    scr [label="From-scratch path (NumPy only)\nRidge closed form / SVD\nLogistic GD (1/L) and Newton-IRLS\nLasso coordinate descent\nown CV loop (sklearn folds only)", fillcolor="#2b2114"];
+  }
+  sel   [label="7  Select lambda\nminimum CV score  (lambda*)\n1-SE rule (simpler)\nlibrary == scratch"];
+  test  [label="8  Test evaluation\nMAE, MSE, R2\nAccuracy, F1, AUC, log-loss\nbar charts + 95% bootstrap CIs"];
+  stat  [label="9  Statistics\n10,000 paired bootstraps\n200-split Monte-Carlo study\nnested CV"];
+  ana   [label="10  Analysis of lambda\ncoef. paths, learning curve,\nbias-variance, lasso,\ncalibration, scaling"];
+  ver   [label="11  Verification\n310,406 randomized checks\n23/23 mutants killed\n98% coverage"];
+  out   [label="12  Deliverables\nIEEE report (PDF)\nnotebook + HTML output\nslides, README", fillcolor="#26301c", color="#93c47d"];
+
+  {rank=same; raw; clean; split; feat; std;}
+  {rank=same; sel; test; stat;}
+  {rank=same; ana; ver; out;}
+  raw -> clean -> split -> feat -> std;
+  std -> lib; std -> scr;
+  lib -> sel; scr -> sel [label="same folds"];
+  sel -> test -> stat;
+  stat -> ana [constraint=true];
+  ana -> ver -> out;
+}
