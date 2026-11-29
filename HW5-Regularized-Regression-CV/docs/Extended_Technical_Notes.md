@@ -29,7 +29,7 @@ CSI 5170/4170 Machine Learning, Fall 2026 - Oakland University
 - **Why this classification target?** An earlier draft predicted `smoker` using `log(charges)` as a feature - but charges are a *consequence* of smoking. The top-quartile
   task uses only legitimate inputs, and an automated test now forbids any charges-derived predictor.
 
-![Figure 1 - Data exploration: skewed charges, smoker effect, correlations, class balance, bmi x smoker interaction](figures/01_eda.png){width=78%}
+![Figure 1 - Data exploration: skewed charges, smoker effect, correlations, class balance, bmi x smoker interaction](../figures/01_eda.png){width=78%}
 
 *Figure 1 - Data exploration: skewed charges, smoker effect, correlations, class balance, bmi x smoker interaction*
 
@@ -50,7 +50,7 @@ ridge is selected by CV MSE and logistic regression by CV log-loss (smoother tha
 logistic base 3.55 / poly2 0.631; 1-SE: ridge 56.2 / 14.1,
 logistic 14.1 / 28.2.
 
-![Figure 2 - Repeated-CV error vs λ. Library (blue) and scratch (orange) curves coincide; dotted = training error.](figures/02_cv_curves.png){width=68%}
+![Figure 2 - Repeated-CV error vs λ. Library (blue) and scratch (orange) curves coincide; dotted = training error.](../figures/02_cv_curves.png){width=68%}
 
 *Figure 2 - Repeated-CV error vs λ. Library (blue) and scratch (orange) curves coincide; dotted = training error.*
 
@@ -73,7 +73,7 @@ Metrics (computed by hand and cross-checked with scikit-learn to 1e-9): MAE, MSE
 | poly2 | Scratch (1-SE λ) | 0.207 | 0.133 [0.086, 0.189] | 0.825 | $2,569 |
 | - | Predict-the-mean baseline | 0.703 | 0.762 | 0.000 | - |
 
-![Figure 3 - Ridge test errors (bars) with 95% bootstrap CIs](figures/04_bars_linear.png){width=58%}
+![Figure 3 - Ridge test errors (bars) with 95% bootstrap CIs](../figures/04_bars_linear.png){width=58%}
 
 *Figure 3 - Ridge test errors (bars) with 95% bootstrap CIs*
 
@@ -91,7 +91,7 @@ Metrics (computed by hand and cross-checked with scikit-learn to 1e-9): MAE, MSE
 | poly2 | Scratch (1-SE λ) | 0.918 | 0.810 [0.727, 0.882] | 0.882 | 0.273 |
 | - | Majority-class baseline | 0.750 | 0.000 | 0.500 | - |
 
-![Figure 4 - Logistic test metrics (bars) with 95% bootstrap CIs](figures/05_bars_logistic.png){width=72%}
+![Figure 4 - Logistic test metrics (bars) with 95% bootstrap CIs](../figures/05_bars_logistic.png){width=72%}
 
 *Figure 4 - Logistic test metrics (bars) with 95% bootstrap CIs*
 
@@ -131,13 +131,13 @@ vs 0.241 at λ* = 0.631), but the effect is smaller than the noise of a 268-row 
 
 With 200 splits the picture is clearer than with one test set. Tuned regularization gives a **small but real improvement in the probabilistic / ranking quality** of the classifier (significant for: Logistic log-loss reduction, Logistic AUC gain), while the effect on ridge accuracy is tiny (+0.00008 MSE; CI includes 0). F1 at the fixed 0.5 threshold is slightly *worse* (-0.0027, CI [-0.0042, -0.0013]): shrinking probabilities toward the base rate moves some of them across the 0.5 cut-off, so a calibrated threshold (see the notebook's threshold study) matters more than λ for F1. A note on the ridge rows: the sign test (direction only) is significant while the CI of the mean (magnitude) includes 0 - the gain is consistently positive but numerically negligible (about 1e-4 in MSE, against a total MSE of about 0.14). These effects are small in absolute terms because n/p is large (about 24 rows per feature).
 
-![Figure 5b - Distribution of the gain from tuned λ over 200 random splits](figures/11_holdout_study.png){width=95%}
+![Figure 5b - Distribution of the gain from tuned λ over 200 random splits](../figures/11_holdout_study.png){width=95%}
 
 *Figure 5b - Distribution of the gain from tuned λ over 200 random splits*
 
 **4.3 When regularization matters: the learning curve.** Re-fitting on subsamples (30 random draws each) with 44 features:
 
-![Figure 5 - Test error vs training-set size, unregularized vs CV-tuned λ (mean ± sd over 30 subsamples)](figures/07_learning_curve.png){width=75%}
+![Figure 5 - Test error vs training-set size, unregularized vs CV-tuned λ (mean ± sd over 30 subsamples)](../figures/07_learning_curve.png){width=75%}
 
 *Figure 5 - Test error vs training-set size, unregularized vs CV-tuned λ (mean ± sd over 30 subsamples)*
 
@@ -148,7 +148,7 @@ The advantage disappears as n grows (at n = 1069: 0.130 vs 0.130). So the regula
 33 of 44 features with test MSE 0.1314 versus 0.1300 for ridge - similar accuracy, but sparse models become possible
 (only 2 terms survive at the largest α). Dominant terms: `bmi x smoker_yes`, `age`, `age x smoker_yes`, `smoker_yes`.
 
-![Figure 6 - Lasso: CV error vs α, number of non-zero coefficients, and coefficient paths](figures/09_lasso.png){width=82%}
+![Figure 6 - Lasso: CV error vs α, number of non-zero coefficients, and coefficient paths](../figures/09_lasso.png){width=82%}
 
 *Figure 6 - Lasso: CV error vs α, number of non-zero coefficients, and coefficient paths*
 
@@ -301,19 +301,19 @@ Line+branch coverage of `scratch.py` under the suite: **98%**.
 
 ## Appendix C - Additional figures
 
-![Figure A1 - Logistic F1 and accuracy vs λ](figures/03_f1_vs_lambda.png){width=85%}
+![Figure A1 - Logistic F1 and accuracy vs λ](../figures/03_f1_vs_lambda.png){width=85%}
 
 *Figure A1 - Logistic F1 and accuracy vs λ*
 
-![Figure A2 - Coefficient paths (scratch): all weights shrink toward 0 as λ grows](figures/06_coef_paths.png){width=85%}
+![Figure A2 - Coefficient paths (scratch): all weights shrink toward 0 as λ grows](../figures/06_coef_paths.png){width=85%}
 
 *Figure A2 - Coefficient paths (scratch): all weights shrink toward 0 as λ grows*
 
-![Figure A3 - ROC curves and confusion matrix (poly2)](figures/08_roc_confusion.png){width=80%}
+![Figure A3 - ROC curves and confusion matrix (poly2)](../figures/08_roc_confusion.png){width=80%}
 
 *Figure A3 - ROC curves and confusion matrix (poly2)*
 
-![Figure A4 - Scratch logistic solvers: Newton vs gradient descent](figures/10_solvers.png){width=80%}
+![Figure A4 - Scratch logistic solvers: Newton vs gradient descent](../figures/10_solvers.png){width=80%}
 
 *Figure A4 - Scratch logistic solvers: Newton vs gradient descent*
 
@@ -327,7 +327,7 @@ Line+branch coverage of `scratch.py` under the suite: **98%**.
 | 30000 | 0.005 | 0.008 | 0.060 | 0.014 | 0.485 |
 | 100000 | 0.022 | 0.030 | 0.255 | 0.036 | 1.691 |
 
-![Figure A5 - Training time vs number of rows (log-log)](figures/12_scaling.png){width=70%}
+![Figure A5 - Training time vs number of rows (log-log)](../figures/12_scaling.png){width=70%}
 
 *Figure A5 - Training time vs number of rows (log-log)*
 

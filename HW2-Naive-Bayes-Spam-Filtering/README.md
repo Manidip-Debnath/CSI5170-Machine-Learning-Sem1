@@ -8,6 +8,12 @@ Oakland University, CSI 5170/4170 Machine Learning, Fall 2026, Homework 2. Autho
 
 The submission builds Gaussian Naive Bayes (scikit-learn and from scratch) on Wine and a Multinomial Naive Bayes spam filter on Enron-Spam. The extension below tests the spam filter.
 
+## Submitted and added later
+| | What |
+|---|---|
+| **Submitted homework** | The files in [`submission/`](submission/), unchanged |
+| **Added later** | Everything outside `submission/`: extension experiments, code, notebook, report, slides, tests and documentation |
+
 ## Pipeline
 ![Pipeline](assets/pipeline.png)
 

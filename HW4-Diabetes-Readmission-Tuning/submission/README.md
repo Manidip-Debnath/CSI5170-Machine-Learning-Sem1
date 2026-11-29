@@ -11,3 +11,5 @@ The rest of this repository is a **later extension** with a wider hyperparameter
 | Gain from tuning the selected model | +0.002 (CI -0.003 to +0.007) | +0.026 (CI +0.018 to +0.036) |
 
 The selected model differs between the two, so the two tuning gains are not a like-for-like comparison.
+
+Both use the same split and seed, so the extension's test results are a second look at a test set the submission had already scored.

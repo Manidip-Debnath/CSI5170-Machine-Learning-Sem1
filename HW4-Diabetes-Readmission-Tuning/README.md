@@ -11,11 +11,17 @@ Author: **Manidip Debnath** (Oakland University)
 
 > **Which version was graded?** The Homework 4 submission is in [`submission/`](submission/), unchanged. Everything else here is a later extension with a wider search, and its results differ: it selects XGBoost (test PR-AUC 0.231), while the submission selected HistGradientBoosting (0.228).
 
+## Submitted and added later
+| | What |
+|---|---|
+| **Submitted homework** | The files in [`submission/`](submission/), unchanged |
+| **Added later** | Everything outside `submission/`: a wider search, nested cross-validation, paper, slides, tests and documentation |
+
 ## The question
 
 > When the signal is weak and the classes are imbalanced, **does hyperparameter tuning really help — and for whom?**
 
-I answer it on the public *Diabetes 130-US Hospitals (1999–2008)* data (UCI #296, 101,766 encounters) with a protocol designed not to flatter the result: patient-grouped splits, leak-free pipelines, thresholds chosen on validation data, a test set scored **once**, patient-cluster bootstrap intervals and a nested cross-validation check.
+I answer it on the public *Diabetes 130-US Hospitals (1999–2008)* data (UCI #296, 101,766 encounters) with a protocol designed not to flatter the result: patient-grouped splits, leak-free pipelines, thresholds chosen on validation data, a test set scored **once** within this extension (the submission had already scored the same test set), patient-cluster bootstrap intervals and a nested cross-validation check.
 
 ## Headline results (one run, seed 42)
 
@@ -34,7 +40,7 @@ I answer it on the public *Diabetes 130-US Hospitals (1999–2008)* data (UCI #2
 
 ## Pipeline
 
-<p align="center"><img src="assets/pipeline.png" alt="Pipeline diagram" width="60%"></p>
+<p align="center"><img src="assets/pipeline.png" alt="Pipeline diagram" width="100%"></p>
 
 Source: [`docs/diagrams/pipeline.dot`](docs/diagrams/pipeline.dot) (Graphviz) · vector copy: [`assets/pipeline.svg`](assets/pipeline.svg).
 
@@ -45,8 +51,8 @@ Source: [`docs/diagrams/pipeline.dot`](docs/diagrams/pipeline.dot) (Graphviz) ·
 | **Notebook** (clean source) | [`notebooks/HW4_Manidip_Debnath_source.ipynb`](notebooks/HW4_Manidip_Debnath_source.ipynb) |
 | **Executed notebook** with every output | [`notebooks/HW4_Manidip_Debnath_executed.ipynb`](notebooks/HW4_Manidip_Debnath_executed.ipynb) · [HTML copy](notebooks/HW4_Manidip_Debnath_executed.html) |
 | **Outputs** — CSV tables, 23 figures, EDA dashboard | [`outputs/`](outputs/) |
-| **Report** — IEEE-format paper (LaTeX source) | [`paper/`](paper/) (compile on Overleaf) |
-| **Slides** — PowerPoint deck (14 slides) + PDF copy | [`slides/`](slides/) |
+| **Report** — IEEE-format paper (extension, LaTeX source) | [`paper/`](paper/) (compile on Overleaf) |
+| **Slides** — PowerPoint deck (15 slides) + PDF copy | [`slides/`](slides/) |
 | **Code** — notebook as one script, builders, tests | [`src/`](src/) · [`scripts/`](scripts/) · [`tests/`](tests/) |
 | **Docs** — map, scope, methodology, results, reproduction, brainstorm | [`docs/`](docs/) |
 

@@ -8,6 +8,12 @@ Oakland University, CSI 5170/4170 Machine Learning, Fall 2026, Homework 3. Autho
 
 Only 492 of 284,807 transactions (0.173%) are fraud. The submission compares Logistic Regression, SMOTE + Logistic Regression and Random Forest. The extension tests whether those conclusions hold up.
 
+## Submitted and added later
+| | What |
+|---|---|
+| **Submitted homework** | The files in [`submission/`](submission/), unchanged |
+| **Added later** | Everything outside `submission/`: extension experiments, code, notebook, report, slides, tests and documentation |
+
 ## Pipeline
 ![Pipeline](assets/pipeline.png)
 

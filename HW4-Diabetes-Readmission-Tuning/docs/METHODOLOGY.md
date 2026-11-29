@@ -17,5 +17,5 @@
 | Thresholds | Chosen on validation (max-F1; or cost 5 : 1), then frozen | Never 0.5; the test set cannot influence them |
 | Selection | One-standard-error rule: cheapest single model within 1 SE (0.0093) of the best | The ranking inside the band is not statistically reliable |
 | Nested CV | 3 outer grouped folds; inner random search (20 draws, 2-fold) | Unbiased estimate of the tuning gain for the chosen model |
-| Test | Scored once; 200 patient-cluster bootstrap resamples; paired bootstrap for tuning gain | Encounters of one patient are resampled together |
+| Test | Scored once in this extension (the submission had scored the same set); 200 patient-cluster bootstrap resamples; paired bootstrap for tuning gain | Encounters of one patient are resampled together |
 | Interpretation | Permutation importance on validation; subgroup recall / ROC by race, gender, age | Coarse check, not a fairness certification |

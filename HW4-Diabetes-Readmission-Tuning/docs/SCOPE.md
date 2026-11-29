@@ -9,7 +9,7 @@ Compare eight classifiers on 30-day readmission prediction, with default and tun
 - Eight models from five families, library defaults and tuned versions; grid search (LR, DT) and randomised search (others) with 3-fold patient-grouped CV, PR-AUC as criterion.
 - Class-imbalance handling: class weights, under-sampling, SMOTE; threshold tuning on validation (max-F1 and 5:1 cost).
 - Selection by the one-standard-error rule; soft-vote ensemble; nested CV for the chosen model.
-- One test-set evaluation with patient-cluster bootstrap intervals, permutation importance and a subgroup check.
+- One test-set evaluation within this extension (the same test set the submission had already scored), with patient-cluster bootstrap intervals, permutation importance and a subgroup check.
 - Deliverables: executed notebook, outputs, IEEE-format paper, slide deck, documentation.
 
 ## Out of scope (listed, not hidden)

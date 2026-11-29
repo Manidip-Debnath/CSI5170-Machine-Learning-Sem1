@@ -19,7 +19,7 @@ Time: ≈ 90 min on two CPU cores for the full run (tuning ≈ 79 min). Outputs 
 ## 5. Report and slides
 - PDF report from a run's outputs: `python scripts/make_report.py outputs executed.ipynb report.pdf` (needs `reportlab`).
 - IEEE paper: compile `paper/main.tex` on Overleaf (pdfLaTeX, twice).
-- Slides: `python scripts/make_slides.py` (needs `python-pptx`).
+- Slides: `python scripts/make_slide_figures.py`, then `python scripts/make_slides.py` (needs `python-pptx`).
 
 ## Expected variation
 Same seed, same code: tables reproduce to within run-to-run noise. The one-standard-error rule breaks ties by measured wall-clock time, so a near-tie (XGBoost vs. LightGBM) can resolve differently on another machine; the conclusions do not depend on it.

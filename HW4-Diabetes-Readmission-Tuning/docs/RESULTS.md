@@ -37,7 +37,10 @@ Best-of-N CV scores are optimistically biased (winner's curse); validation / tes
 Highest validation PR-AUC: soft-vote ensemble 0.2365; best single model: Extra Trees 0.2326. One-standard-error band (SE 0.0093): Extra Trees, XGBoost, LightGBM, HistGradientBoosting → cheapest = **XGBoost** (search + fit 564 s; LightGBM 590 s is practically tied).
 Chosen XGBoost parameters: `max_depth=5, n_estimators=199, learning_rate=0.0448, colsample_bytree=0.6948, subsample=0.9389, min_child_weight=1, reg_lambda=0.0108, scale_pos_weight=1`.
 
-## 4. Test set — scored once (`test_results.csv`, thresholds frozen on validation)
+## 4. Test set (`test_results.csv`, thresholds frozen on validation)
+
+Scored once within this extension. The submission had already scored the same test set, so this is a second look.
+
 | model | threshold | precision | recall | f1 | roc_auc | pr_auc | mcc |
 |---|---|---|---|---|---|---|---|
 | Logistic Regression [baseline] | 0.1310 | 0.1860 | 0.5030 | 0.2710 | 0.6530 | 0.1940 | 0.1510 |

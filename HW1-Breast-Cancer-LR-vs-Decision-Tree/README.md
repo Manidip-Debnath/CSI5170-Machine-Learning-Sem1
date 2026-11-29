@@ -8,6 +8,12 @@ Oakland University, CSI 5170/4170 Machine Learning, Fall 2026, Homework 1. Autho
 
 The submission compares Logistic Regression and a Decision Tree, each with scikit-learn and from scratch, on the Wisconsin Diagnostic data. This repository adds 20 experiments and a [model card](docs/MODEL_CARD.md). Some overlap with the submission; see "Overlap with the submission" below.
 
+## Submitted and added later
+| | What |
+|---|---|
+| **Submitted homework** | The files in [`submission/`](submission/), unchanged |
+| **Added later** | Everything outside `submission/`: extension experiments, code, notebook, report, slides, tests and documentation |
+
 ## Pipeline
 ![Pipeline](assets/pipeline.png)
 

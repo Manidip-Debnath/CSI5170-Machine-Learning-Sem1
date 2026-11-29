@@ -16,6 +16,12 @@ Author: <b>Manidip Debnath</b></p>
 
 > *Unofficial student coursework. The Oakland University name and Grizzly logo are trademarks of Oakland University, shown only to identify the course; they are not covered by the MIT licence and imply no endorsement.*
 
+## Submitted and added later
+| | What |
+|---|---|
+| **Submitted homework** | From the HW5 zip: `HW5.ipynb`, `HW5.html`, the main code and test scripts, `data/`, figures 01 to 16, `results/`, the IEEE report and the extended notes (figure links later repaired) |
+| **Added later** | Banner, pipeline diagram, slides, brainstorm, scope, project map, CI, and the v2 work: `advanced.py`, `test_advanced.py`, figures 17 to 20 |
+
 ## What this project does
 It predicts **medical insurance charges** two ways and studies how the regularization strength **λ** changes the models:
 

@@ -13,7 +13,7 @@
 
 ## 2. Core idea
 
-One public dataset (Diabetes 130-US Hospitals), one question — **does hyperparameter tuning really help, and for whom?** — answered with a protocol that does not flatter the result: patient-grouped splits, leak-free pipelines, a test set used once, patient-cluster bootstrap intervals, and a nested-CV check of the tuning gain.
+One public dataset (Diabetes 130-US Hospitals), one question — **does hyperparameter tuning really help, and for whom?** — answered with a protocol that does not flatter the result: patient-grouped splits, leak-free pipelines, a test set used once within this extension, patient-cluster bootstrap intervals, and a nested-CV check of the tuning gain.
 
 ## 3. Ideas considered
 
@@ -25,7 +25,7 @@ One public dataset (Diabetes 130-US Hospitals), one question — **does hyperpar
 | 4 | Commit `final_model.joblib` | Rejected | Pickles are version-fragile and unsafe to load from unknown sources; the notebook rebuilds it in minutes |
 | 5 | Public repository | **Kept (owner's decision)** | Published as a public coursework portfolio; the README states it is coursework and not an official OU repository |
 | 6 | OU banner with the supplied logos | **Kept** | Marks it clearly as an Oakland University course project. A disclaimer says it is not an official OU repository |
-| 7 | Slide deck as `.pptx` | **Kept** | Editable, 14 slides, same numbers as the paper |
+| 7 | Slide deck as `.pptx` | **Kept** | Editable, 15 slides, same numbers as the paper |
 | 8 | Hide the weak spots (tiny gains, resampling not chosen) | Rejected | They are part of the finding; the docs state them plainly |
 | 9 | A web demo / dashboard app | Out of scope (see future work) | The static EDA dashboard (`outputs/dashboard_eda.html`) covers the course need |
 | 10 | CI that re-runs the 90-minute notebook | Rejected | Too slow; instead a fast smoke test (`HW4_FAST=1`, ~6 min) is documented |

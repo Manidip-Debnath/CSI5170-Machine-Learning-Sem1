@@ -60,7 +60,7 @@ def slide(title, notes=""):
     text(s, 0.55, 0.17, 10.8, 0.7, title, 28, True, WHITE, anchor=MSO_ANCHOR.MIDDLE)
     s.shapes.add_picture(str(AST / "ou_monogram_gold.png"), Inches(12.15), Inches(0.14), height=Inches(0.72))
     rect(s, 0, 7.18, W, 0.32, CREAM)
-    text(s, 0.55, 7.18, 9, 0.32, "Oakland University · CSI 5170/4170 Machine Learning · Fall 2026 · course project, not an official OU publication", 10, False, GREY, anchor=MSO_ANCHOR.MIDDLE, font="Calibri")
+    text(s, 0.55, 7.18, 9, 0.32, "Oakland University · CSI 5170/4170 Machine Learning · Fall 2026 · later extension of HW4, not the graded submission · not an official OU publication", 10, False, GREY, anchor=MSO_ANCHOR.MIDDLE, font="Calibri")
     text(s, 12.0, 7.18, 0.8, 0.32, str(state["n"]), 11, True, GREY, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, "Calibri")
     if notes: s.notes_slide.notes_text_frame.text = notes
     return s
@@ -83,9 +83,25 @@ s.shapes.add_picture(str(AST / "ou_wordmark_gold_on_black.png"), Inches(0.6), In
 text(s, 0.7, 2.9, 12, 0.5, "AN OAKLAND UNIVERSITY PROJECT", 16, True, GOLD, font="Calibri")
 text(s, 0.7, 3.4, 12.2, 1.6, ["Predicting 30-Day Hospital Readmission:", "Model Selection & Hyperparameter Tuning"], 32, True, WHITE)
 rect(s, 0.75, 5.2, 1.6, 0.06, GOLD)
+rect(s, 7.3, 0.7, 5.4, 1.2, GOLD, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+text(s, 7.35, 0.7, 5.3, 1.2, ["LATER EXTENSION", "Not the submitted Homework 4"], 20, True, BLACK, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, "Calibri")
 text(s, 0.7, 5.45, 12, 0.5, "Does tuning really help — and for whom?", 22, False, WHITE)
 text(s, 0.7, 6.3, 12, 0.8, ["Manidip Debnath · CSI 5170/4170 Machine Learning · Fall 2026 · Homework 4", "School of Engineering and Computer Science, Oakland University"], 14, False, GOLD, font="Calibri")
 s.notes_slide.notes_text_frame.text = "Course project for CSI 5170/4170. Not an official OU publication. Models are for education, not clinical use."
+
+# submitted vs extension
+s = slide("Submitted version and this extension differ", "The graded files are in submission/. Everything in this deck is the later extension.")
+tbl = s.shapes.add_table(4, 3, Inches(0.7), Inches(1.5), Inches(11.9), Inches(2.4)).table
+for i, row in enumerate([["", "Submitted", "This extension"],
+                         ["Selected model", "HistGradientBoosting", "XGBoost"],
+                         ["Test PR-AUC (95% CI)", "0.228 (0.209 to 0.250)", "0.231 (0.214 to 0.253)"],
+                         ["Gain from tuning the selected model", "+0.002 (-0.003 to +0.007)", "+0.026 (+0.018 to +0.036)"]]):
+    for j, value in enumerate(row):
+        c = tbl.cell(i, j); c.text = value; c.fill.solid(); c.fill.fore_color.rgb = BLACK if i == 0 else CREAM
+        f = c.text_frame.paragraphs[0].font; f.size = Pt(18); f.bold = i == 0; f.color.rgb = GOLD if i == 0 else INK
+bullets(s, 0.7, 4.4, 12, 2.6, ["Not like-for-like||  the two select different models, so the two tuning gains measure different things",
+                               "Same test set||  both use the same split and seed; the submission had already scored these 19,867 encounters",
+                               "So||  the extension's test results are a second look, not an untouched evaluation"], 18)
 
 # 2 ── question
 s = slide("The question", "Readmission within 30 days is a standard quality indicator. Published models reach AUC 0.6-0.7, so the signal is weak and tuning claims need careful evaluation.")
@@ -93,7 +109,7 @@ text(s, 0.7, 1.4, 12, 1.1, "When the signal is weak and the classes are imbalanc
 stat(s, 0.7, 3.0, 2.9, "99,340", "usable hospital encounters (UCI #296)")
 stat(s, 3.85, 3.0, 2.9, "11.4 %", "positive class: readmitted < 30 days")
 stat(s, 7.0, 3.0, 2.9, "8 + 1", "models + a soft-vote ensemble")
-stat(s, 10.15, 3.0, 2.5, "1×", "test set scored exactly once")
+stat(s, 10.15, 3.0, 2.5, "1×", "test scoring in this extension (second look, see slide 2)")
 bullets(s, 0.7, 4.8, 12, 2.2, ["Why it matters||  accuracy is 88.6 % for \"always negative\", so PR-AUC is the metric", "Approach||  patient-grouped splits, leak-free pipelines, thresholds frozen on validation, nested CV", "Honest reporting||  gains, near-ties and limits are all stated"], 17)
 
 # 3 ── data
@@ -110,10 +126,10 @@ for i, (a, b) in enumerate(rows):
     rect(s, 3.75, y, 8.95, 0.8, CREAM, GOLD, MSO_SHAPE.ROUNDED_RECTANGLE); text(s, 3.9, y, 8.7, 0.8, b, 15.5, False, INK, anchor=MSO_ANCHOR.MIDDLE, font="Calibri")
 
 # 4 ── pipeline (native shapes)
-s = slide("Pipeline", "Three stages: data, models and tuning, selection and evaluation. The test set is touched once, at the end, with thresholds frozen on validation.")
+s = slide("Pipeline", "Three stages: data, models and tuning, selection and evaluation. Within this extension the test set is scored once, at the end, with thresholds frozen on validation.")
 cols = [("1  DATA", ["Raw data · UCI #296\n101,766 × 50", "Audit & clean\n→ 99,340 rows", "Patient-grouped split\n60 / 20 / 20", "Leak-free preprocessing\n159 features, fit on train folds"]),
         ("2  MODELS & TUNING", ["Imbalance study\nweights · under · SMOTE", "8 baselines (defaults)\nLR DT RF ET HistGB XGB LGBM MLP", "Tuning: grid / random\n3-fold grouped CV · PR-AUC\ndefaults = a candidate", "Resampling on tuned top-3"]),
-        ("3  SELECTION & EVALUATION", ["Validation: thresholds\none-SE rule + ensemble", "Nested CV\n(chosen model)", "TEST — scored once\nCI · importance · subgroups", "Deliverables\nnotebook · paper · slides"])]
+        ("3  SELECTION & EVALUATION", ["Validation: thresholds\none-SE rule + ensemble", "Nested CV\n(chosen model)", "TEST — final step\nCI · importance · subgroups", "Deliverables\nnotebook · paper · slides"])]
 for ci, (head, items) in enumerate(cols):
     x = 0.55 + ci * 4.2
     rect(s, x, 1.35, 3.9, 5.65, CREAM, GOLD, MSO_SHAPE.ROUNDED_RECTANGLE)
@@ -140,31 +156,32 @@ bullets(s, 0.7, 3.0, 12, 4.0, ["Search||  grid for LR (28) and DT (300); random 
 
 # 6 ── defaults vs tuned
 s = slide("Where tuning pays off (validation)", "High-variance learners gain most. LightGBM and HistGradientBoosting defaults are already near the ceiling.")
-image(s, FIG / "14_tuning_gain.png", 0.4, 1.25, 12.5, 3.3)
+image(s, FIG / "slides" / "tuning_gain.png", 0.4, 1.2, 12.5, 4.05)
 g = v["Δ PR-AUC"]
-bullets(s, 0.7, 4.75, 6.0, 2.4, [f"Decision tree {g['Decision Tree']:+.3f}, MLP {g['MLP (neural net)']:+.3f}||  — largest gains", f"Extra trees {g['Extra Trees']:+.3f}, XGBoost {g['XGBoost']:+.3f}, random forest {g['Random Forest']:+.3f}"], 16)
-bullets(s, 6.9, 4.75, 6.0, 2.4, ["7 of 8 models improved||  on validation", f"LightGBM {g['LightGBM']:+.4f}, HistGB {g['HistGradientBoosting']:+.4f}, LR {g['Logistic Regression']:+.4f}||  — defaults already near the ceiling"], 16)
+bullets(s, 0.7, 5.45, 6.0, 1.7, [f"Decision tree {g['Decision Tree']:+.3f}, MLP {g['MLP (neural net)']:+.3f}||  — largest gains", f"Extra trees {g['Extra Trees']:+.3f}, XGBoost {g['XGBoost']:+.3f}, random forest {g['Random Forest']:+.3f}"], 16)
+bullets(s, 6.9, 5.45, 6.0, 1.7, ["7 of 8 models improved||  on validation", f"LightGBM {g['LightGBM']:+.4f}, HistGB {g['HistGradientBoosting']:+.4f}, LR {g['Logistic Regression']:+.4f}||  — defaults already near the ceiling"], 16)
 
 # 7 ── search
 s = slide("Search behaviour", "A random quarter of the decision-tree grid reached 99.1 percent of the exhaustive optimum at a quarter of the time.")
-image(s, FIG / "12_search_diagnostics.png", 0.4, 1.25, 12.5, 3.6)
-bullets(s, 0.7, 5.0, 6.0, 2.1, ["Most of the benefit arrives within ~12 configurations", "Total search time 79 min (2 CPU cores)"], 16)
-bullets(s, 6.9, 5.0, 6.0, 2.1, ["Random 25 % of the DT grid: 75 configs, 290 s → 99.1 % of the grid optimum (1109 s)", "Only one optimum on a range edge (LR, C = 100) — no effect on PR-AUC"], 16)
+image(s, FIG / "slides" / "search_spread.png", 0.4, 1.15, 12.5, 4.2)
+bullets(s, 0.7, 5.5, 6.0, 1.6, ["Most of the benefit arrives within ~12 configurations", "Total search time 79 min (2 CPU cores)"], 16)
+bullets(s, 6.9, 5.5, 6.0, 1.6, ["Random 25 % of the DT grid: 75 configs, 290 s → 99.1 % of the grid optimum (1109 s)", "Only one optimum on a range edge (LR, C = 100) — no effect on PR-AUC"], 16)
 
 # 8 ── imbalance
 s = slide("Imbalance: weights, thresholds or resampling?", "Resampling lowered PR-AUC in all six cases on the tuned top three.")
-image(s, FIG / "12c_resampling_on_tuned.png", 2.2, 1.25, 8.9, 3.6)
-bullets(s, 0.7, 5.0, 6.0, 2.1, ["Default LR / HistGB: PR-AUC moves ≤ 0.01 with any strategy", "Tuned ET, XGB, LightGBM: resampling lowered PR-AUC in 6 of 6 cases"], 16)
-bullets(s, 6.9, 5.0, 6.0, 2.1, ["Best-F1 differences ≤ 0.005; SMOTE makes fractional one-hot values", "→ class weights + a validation-chosen threshold"], 16)
+image(s, FIG / "slides" / "resampling.png", 0.4, 1.2, 12.5, 4.1)
+bullets(s, 0.7, 5.5, 6.0, 1.6, ["Default LR / HistGB: PR-AUC moves ≤ 0.01 with any strategy", "Tuned ET, XGB, LightGBM: resampling lowered PR-AUC in 6 of 6 cases"], 16)
+bullets(s, 6.9, 5.5, 6.0, 1.6, ["Best-F1 differences ≤ 0.005; SMOTE makes fractional one-hot values", "→ class weights + a validation-chosen threshold"], 16)
 
 # 9 ── selection
 s = slide("Model selection: accuracy vs cost", "XGBoost and LightGBM are practically tied; the tie is broken by measured run time.")
-image(s, FIG / "17_accuracy_vs_cost.png", 0.4, 1.3, 7.2, 5.6)
-bullets(s, 7.8, 1.5, 5.2, 5.4, ["Best on validation||  soft-vote ensemble 0.2365 (3× the serving cost)", "Best single||  Extra Trees 0.2326", "One-SE band (0.0093)||  ET, XGBoost, LightGBM, HistGB", "Selected||  XGBoost — cheapest in the band (564 s search + fit)", "Honest note||  LightGBM (590 s) is a near-tie; either is sound", "Fallback||  logistic regression, 0.030 lower PR-AUC, interpretable"], 14.5)
+image(s, FIG / "slides" / "accuracy_cost.png", 0.3, 1.3, 8.6, 5.6)
+bullets(s, 9.1, 1.5, 3.9, 5.4, ["Best on validation||  soft-vote ensemble 0.2365 (3× the serving cost)", "Best single||  Extra Trees 0.2326", "One-SE band (0.0093)||  ET, XGBoost, LightGBM, HistGB", "Selected||  XGBoost — cheapest in the band (564 s search + fit)", "Honest note||  LightGBM (590 s) is a near-tie; either is sound", "Fallback||  logistic regression, 0.030 lower PR-AUC, interpretable"], 14.5)
 
 # 10 ── test
-s = slide("Test set — scored once", "Validation and test PR-AUC differ by 0.001, so the selection did not overfit validation.")
-image(s, FIG / "19_test_curves_and_confusion.png", 0.35, 1.25, 12.6, 3.6)
+s = slide("Test set results", "Validation and test PR-AUC differ by 0.001, so the selection did not overfit validation.")
+image(s, FIG / "slides" / "test_pr_auc.png", 0.35, 1.15, 7.2, 3.75)
+image(s, FIG / "slides" / "test_confusion.png", 7.7, 1.15, 5.3, 3.75)
 cm = t.loc["XGBoost [tuned]"]
 stat(s, 0.7, 5.0, 2.9, f"{cm.pr_auc:.3f}", "PR-AUC  (95 % CI 0.214–0.253; base 0.114)")
 stat(s, 3.85, 5.0, 2.9, f"{cm.roc_auc:.3f}", "ROC-AUC")
@@ -183,14 +200,14 @@ bullets(s, 0.7, 3.3, 12, 3.7, ["It is a poor default, not a higher ceiling||  tu
 
 # 12 ── interpretation
 s = slide("What drives predictions — and for whom", "A coarse screen for large gaps, not a fairness certification.")
-image(s, FIG / "20_permutation_importance.png", 0.4, 1.3, 5.6, 5.6)
-image(s, FIG / "21_subgroup_check.png", 6.1, 1.3, 6.9, 2.0)
-bullets(s, 6.2, 3.6, 6.8, 3.4, ["Top drivers||  discharge disposition (0.061), prior inpatient stays (0.038), payer code (0.010)", "Similar recall by gender and by Caucasian / African American", "ROC-AUC lower for age 80+ (0.62) than < 40 (0.74)", "“Race missing”: recall 0.11 (n = 463)"], 15.5, gap=6)
+image(s, FIG / "20_permutation_importance.png", 0.2, 1.3, 5.6, 5.6)
+image(s, FIG / "slides" / "subgroups.png", 5.9, 1.15, 7.2, 4.1)
+bullets(s, 6.1, 5.35, 6.9, 1.8, ["Top drivers||  discharge disposition (0.061), prior inpatient stays (0.038), payer code (0.010)", "Similar recall by gender and by Caucasian / African American", "ROC-AUC lower for age 80+ (0.62) than < 40 (0.74)", "“Race missing”: recall 0.11 (n = 463)"], 13.5, gap=2)
 
 # 13 ── scope & limits
 s = slide("Scope and limitations", "Everything out of scope is listed explicitly in docs/SCOPE.md.")
 rect(s, 0.6, 1.4, 6.0, 5.5, CREAM, GOLD, MSO_SHAPE.ROUNDED_RECTANGLE); text(s, 0.8, 1.5, 5.6, 0.5, "In scope", 20, True, BLACK)
-bullets(s, 0.8, 2.1, 5.6, 4.7, ["One dataset, 1999–2008", "8 models, defaults and tuned", "Grouped CV, nested CV, one test run", "Class-imbalance study", "Notebook, IEEE paper, slides"], 18)
+bullets(s, 0.8, 2.1, 5.6, 4.7, ["One dataset, 1999–2008", "8 models, defaults and tuned", "Grouped CV, nested CV, one test run here", "Class-imbalance study", "Notebook, IEEE paper, slides"], 18)
 rect(s, 6.9, 1.4, 5.85, 5.5, BLACK, GOLD, MSO_SHAPE.ROUNDED_RECTANGLE); text(s, 7.1, 1.5, 5.4, 0.5, "Limits", 20, True, GOLD)
 bullets(s, 7.1, 2.1, 5.45, 4.7, ["Modest absolute performance (ROC-AUC 0.67)", "Old data, 130 US hospitals; no external or temporal validation", "5 : 1 cost ratio is an assumption", "One seed; XGBoost vs LightGBM is a near-tie", "Nested CV only for the chosen model", "Education only — not for clinical use"], 18, WHITE)
 
