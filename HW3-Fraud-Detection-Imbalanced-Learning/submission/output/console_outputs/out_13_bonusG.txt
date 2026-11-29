@@ -1,0 +1,51 @@
+CONSOLE OUTPUT - Bonus G (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 78 ---
+Fitting 3 folds for each of 8 candidates, totalling 24 fits
+Search finished in 4.9 min
+Best settings : {'n_estimators': 100, 'min_samples_leaf': 2, 'max_samples': 0.5, 'max_features': 'sqrt', 'max_depth': None, 'class_weight': None}
+Best CV AUPRC : 0.8331
+   mean_test_score  std_test_score max_depth  min_samples_leaf max_features  \
+0           0.8331          0.0213      None                 2         sqrt   
+1           0.8331          0.0213        30                 2         sqrt   
+2           0.8326          0.0197        30                 2          0.3   
+3           0.8326          0.0197      None                 2          0.3   
+4           0.8242          0.0171        20                 1          0.3   
+5           0.8231          0.0204      None                 1         sqrt   
+6           0.7902          0.0471        30                 4         sqrt   
+7           0.7899          0.0469        20                 4         sqrt   
+
+         class_weight  max_samples  
+0                None          0.5  
+1                None          0.5  
+2                None          0.5  
+3                None          0.5  
+4                None          0.3  
+5                None          0.3  
+6  balanced_subsample          0.3  
+7  balanced_subsample          0.3
+
+--- output of notebook cell 79 ---
+=== Random Forest (tuned) ===
+       Accuracy  Precision  Recall      F1  Balanced Acc     MCC  ROC-AUC  \
+score    0.9995     0.9223  0.7724  0.8407        0.8861  0.8438   0.9485   
+
+        AUPRC  
+score  0.8389  
+TN=71,071  FP=8  FN=28  TP=95   -> caught 95/123 frauds, raised 8 false alarms
+[figure displayed here - see the figures/ folder]
+                       Accuracy  Precision  Recall      F1   AUPRC  FP  FN
+Random Forest            0.9996     0.9505  0.7805  0.8571  0.8374   5  27
+Random Forest (tuned)    0.9995     0.9223  0.7724  0.8407  0.8389   8  28
+Precision: tuned - default = -0.028   95% CI [-0.070, +0.011]
+Recall   : tuned - default = -0.007   95% CI [-0.037, +0.019]
+F1       : tuned - default = -0.016   95% CI [-0.040, +0.008]
+
+--- output of notebook cell 80 ---
+
+**What I found in Bonus G.** The search picked a forest with `min_samples_leaf = 2`, `max_features = sqrt`, each tree trained on 50% of the rows, `max_depth = None` and class weighting: **none**. Its cross-validated AUPRC was 0.833 +/- 0.021.
+
+On the test set the tuned forest scored Precision 0.922, Recall 0.772, F1 0.841 and AUPRC 0.839, against 0.950, 0.780, 0.857 and 0.837 for the default forest from Part 4 (8 vs 5 false alarms, 28 vs 27 missed frauds). The paired bootstrap gives an F1 difference of -0.016 with a 95 % interval of -0.040 to +0.008, which includes zero, so I see **no evidence that tuning changed the F1**; the default forest was already about as good as this small search could make it.
+
+For the required Part 4 and the comparison in Part 5 I keep the plain Random Forest, because the assignment asks for one ensemble trained on the original data; Bonus G is only an extra check. I searched just 8 candidates, so I cannot rule out that a larger search would behave differently, and with only about 370 training frauds any gain would be hard to separate from noise.

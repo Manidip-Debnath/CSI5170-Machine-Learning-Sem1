@@ -1,0 +1,26 @@
+CONSOLE OUTPUT - Bonus B (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 63 ---
+                   Tuned thr.  F1 @0.5  F1 @tuned  Prec @0.5  Prec @tuned  \
+Model                                                                       
+Original (LogReg)      0.1228   0.7136     0.7360     0.8444       0.7244   
+SMOTE + LogReg         1.0000   0.1089     0.8120     0.0580       0.8559   
+Random Forest          0.4700   0.8571     0.8596     0.9505       0.9333   
+
+                   Rec @0.5  Rec @tuned  
+Model                                    
+Original (LogReg)    0.6179      0.7480  
+SMOTE + LogReg       0.8862      0.7724  
+Random Forest        0.7805      0.7967  
+[figure displayed here - see the figures/ folder]
+
+--- output of notebook cell 65 ---
+                          Precision  Recall     F1    MCC
+Original (LogReg) @0.5        0.844   0.618  0.714  0.722
+SMOTE + LogReg @0.5           0.058   0.886  0.109  0.223
+Random Forest @0.5            0.950   0.780  0.857  0.861
+Original (LogReg) @tuned      0.724   0.748  0.736  0.736
+SMOTE + LogReg @tuned         0.856   0.772  0.812  0.813
+Random Forest @tuned          0.933   0.797  0.860  0.862
+[figure displayed here - see the figures/ folder]

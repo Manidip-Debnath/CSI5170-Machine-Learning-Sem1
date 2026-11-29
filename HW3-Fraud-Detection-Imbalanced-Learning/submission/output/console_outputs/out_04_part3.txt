@@ -1,0 +1,57 @@
+CONSOLE OUTPUT - Part 3 (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 29 ---
+           Before SMOTE  After SMOTE  Synthetic added
+Legit (0)        213236       213236                0
+Fraud (1)           369       213236           212867
+[figure displayed here - see the figures/ folder]
+
+--- output of notebook cell 31 ---
+[SMOTE + LogReg] fitted in 2.7s
+=== SMOTE + LogReg ===
+       Accuracy  Precision  Recall      F1  Balanced Acc     MCC  ROC-AUC  \
+score    0.9749      0.058  0.8862  0.1089        0.9306  0.2231   0.9739   
+
+        AUPRC  
+score  0.7135  
+TN=69,309  FP=1,770  FN=14  TP=109   -> caught 109/123 frauds, raised 1,770 false alarms
+[figure displayed here - see the figures/ folder]
+
+--- output of notebook cell 32 ---
+              precision    recall  f1-score   support
+
+       Legit     0.9998    0.9751    0.9873     71079
+       Fraud     0.0580    0.8862    0.1089       123
+
+    accuracy                         0.9749     71202
+   macro avg     0.5289    0.9306    0.5481     71202
+weighted avg     0.9982    0.9749    0.9858     71202
+
+                      Accuracy  Precision  Recall      F1
+Baseline                0.9991     0.8444  0.6179  0.7136
+SMOTE                   0.9749     0.0580  0.8862  0.1089
+Delta (SMOTE - baseline)   -0.0242    -0.7864  0.2683 -0.6047
+
+--- output of notebook cell 34 ---
+[Resample: Random Oversampling] fitted in 2.5s
+[Resample: SMOTE (k=5)] fitted in 2.8s
+[Resample: Borderline-SMOTE] fitted in 3.4s
+[Resample: ADASYN] fitted in 3.9s
+[Resample: Random Undersampling] fitted in 0.2s
+                      Precision  Recall      F1   AUPRC     MCC    FP  FN  \
+Resampler                                                                   
+ADASYN                   0.0208  0.9106  0.0407  0.7223  0.1314  5269  11   
+SMOTE (k=5)              0.0580  0.8862  0.1089  0.7135  0.2231  1770  14   
+Random Oversampling      0.0609  0.8862  0.1140  0.7102  0.2289  1680  14   
+Random Undersampling     0.0392  0.9024  0.0751  0.6915  0.1836  2723  12   
+Borderline-SMOTE         0.1469  0.8374  0.2500  0.6528  0.3487   598  20   
+
+                       fit s  
+Resampler                     
+ADASYN                3.8689  
+SMOTE (k=5)           2.7836  
+Random Oversampling   2.5119  
+Random Undersampling  0.1725  
+Borderline-SMOTE      3.4441  
+[figure displayed here - see the figures/ folder]

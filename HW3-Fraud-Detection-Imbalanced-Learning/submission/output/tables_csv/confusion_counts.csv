@@ -1,0 +1,4 @@
+,TN,FP,FN,TP
+Original (LogReg),71065,14,47,76
+SMOTE + LogReg,69309,1770,14,109
+Random Forest,71074,5,27,96

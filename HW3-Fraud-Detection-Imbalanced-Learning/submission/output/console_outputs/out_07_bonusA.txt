@@ -1,0 +1,30 @@
+CONSOLE OUTPUT - Bonus A (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 60 ---
+Cross-validating: Original (LogReg)
+  Original (LogReg) fold 1/5 done (1s)
+  Original (LogReg) fold 2/5 done (1s)
+  Original (LogReg) fold 3/5 done (1s)
+  Original (LogReg) fold 4/5 done (1s)
+  Original (LogReg) fold 5/5 done (1s)
+Cross-validating: SMOTE + LogReg
+  SMOTE + LogReg fold 1/5 done (5s)
+  SMOTE + LogReg fold 2/5 done (2s)
+  SMOTE + LogReg fold 3/5 done (2s)
+  SMOTE + LogReg fold 4/5 done (2s)
+  SMOTE + LogReg fold 5/5 done (2s)
+Cross-validating: Random Forest
+  Random Forest fold 1/5 done (27s)
+  Random Forest fold 2/5 done (27s)
+  Random Forest fold 3/5 done (29s)
+  Random Forest fold 4/5 done (27s)
+  Random Forest fold 5/5 done (30s)
+**5-fold stratified CV on the training set (mean +/- std across folds)**
+          Original (LogReg) SMOTE + LogReg  Random Forest
+Precision     0.892 +/- 0.060  0.060 +/- 0.006  0.937 +/- 0.032
+Recall        0.650 +/- 0.080  0.905 +/- 0.014  0.781 +/- 0.029
+F1            0.748 +/- 0.050  0.112 +/- 0.010  0.851 +/- 0.011
+ROC-AUC       0.979 +/- 0.012  0.974 +/- 0.013  0.952 +/- 0.013
+AUPRC         0.772 +/- 0.027  0.761 +/- 0.044  0.846 +/- 0.025
+[figure displayed here - see the figures/ folder]

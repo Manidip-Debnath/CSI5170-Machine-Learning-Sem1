@@ -1,0 +1,103 @@
+CONSOLE OUTPUT - Part 5 (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 44 ---
+**Required metrics**
+                   Accuracy  Precision  Recall      F1
+Original (LogReg)    0.9991     0.8444  0.6179  0.7136
+SMOTE + LogReg       0.9749     0.0580  0.8862  0.1089
+Random Forest        0.9996     0.9505  0.7805  0.8571
+**Extended metrics (better suited to imbalance)**
+                   Balanced Acc     MCC  ROC-AUC   AUPRC
+Original (LogReg)        0.8088  0.7219   0.9645  0.7130
+SMOTE + LogReg           0.9306  0.2231   0.9739  0.7135
+Random Forest            0.8902  0.8611   0.9415  0.8374
+**Confusion-matrix counts (test set)**
+                      TN    FP  FN   TP
+Original (LogReg)  71065    14  47   76
+SMOTE + LogReg     69309  1770  14  109
+Random Forest      71074     5  27   96
+
+--- output of notebook cell 46 ---
+Original (LogReg)   (TP=76, FP=14, FN=47, TN=71,065, N=71,202)
+  Accuracy  = (TP+TN)/N            = (76+71,065)/71,202     = 0.9991
+  Precision = TP/(TP+FP)           = 76/(76+14)           = 0.8444
+  Recall    = TP/(TP+FN)           = 76/(76+47)           = 0.6179
+  F1        = 2PR/(P+R)            = 2-0.8444-0.6179/(0.8444+0.6179) = 0.7136
+  -> 76 of 123 frauds caught; 14 of 90 alerts were false alarms
+
+SMOTE + LogReg   (TP=109, FP=1,770, FN=14, TN=69,309, N=71,202)
+  Accuracy  = (TP+TN)/N            = (109+69,309)/71,202     = 0.9749
+  Precision = TP/(TP+FP)           = 109/(109+1770)           = 0.0580
+  Recall    = TP/(TP+FN)           = 109/(109+14)           = 0.8862
+  F1        = 2PR/(P+R)            = 2-0.0580-0.8862/(0.0580+0.8862) = 0.1089
+  -> 109 of 123 frauds caught; 1,770 of 1,879 alerts were false alarms
+
+Random Forest   (TP=96, FP=5, FN=27, TN=71,074, N=71,202)
+  Accuracy  = (TP+TN)/N            = (96+71,074)/71,202     = 0.9996
+  Precision = TP/(TP+FP)           = 96/(96+5)           = 0.9505
+  Recall    = TP/(TP+FN)           = 96/(96+27)           = 0.7805
+  F1        = 2PR/(P+R)            = 2-0.9505-0.7805/(0.9505+0.7805) = 0.8571
+  -> 96 of 123 frauds caught; 5 of 101 alerts were false alarms
+
+All hand calculations match scikit-learn OK
+
+--- output of notebook cell 48 ---
+[figure displayed here - see the figures/ folder]
+
+--- output of notebook cell 50 ---
+[figure displayed here - see the figures/ folder]
+
+--- output of notebook cell 52 ---
+[figure displayed here - see the figures/ folder]
+
+--- output of notebook cell 54 ---
+                  Point est.                  95% CI low                   \
+Metric                    F1 Precision Recall         F1 Precision Recall   
+Model                                                                       
+Original (LogReg)      0.714     0.844  0.618      0.634     0.762  0.525   
+SMOTE + LogReg         0.109     0.058  0.886      0.091     0.048  0.823   
+Random Forest          0.857     0.950  0.780      0.802     0.905  0.700   
+
+                  95% CI high                   
+Metric                     F1 Precision Recall  
+Model                                           
+Original (LogReg)       0.780     0.917  0.701  
+SMOTE + LogReg          0.129     0.069  0.943  
+Random Forest           0.909     0.990  0.853  
+[figure displayed here - see the figures/ folder]
+                             Comparison     Metric  Mean diff  \
+0      Random Forest  -  SMOTE + LogReg  Precision      0.894   
+1      Random Forest  -  SMOTE + LogReg     Recall     -0.106   
+2      Random Forest  -  SMOTE + LogReg         F1      0.747   
+3   Random Forest  -  Original (LogReg)  Precision      0.108   
+4   Random Forest  -  Original (LogReg)     Recall      0.163   
+5   Random Forest  -  Original (LogReg)         F1      0.145   
+6  SMOTE + LogReg  -  Original (LogReg)  Precision     -0.787   
+7  SMOTE + LogReg  -  Original (LogReg)     Recall      0.269   
+8  SMOTE + LogReg  -  Original (LogReg)         F1     -0.602   
+
+             95% CI  P(diff > 0)  
+0  [+0.849, +0.932]        1.000  
+1  [-0.165, -0.056]        0.000  
+2  [+0.696, +0.797]        1.000  
+3  [+0.031, +0.189]        0.996  
+4  [+0.081, +0.241]        1.000  
+5  [+0.083, +0.211]        1.000  
+6  [-0.858, -0.707]        0.000  
+7  [+0.189, +0.340]        1.000  
+8  [-0.670, -0.533]        0.000  
+Read: if the 95 % CI excludes 0 (or P is ~0 / ~1) the difference is unlikely to be sampling noise.
+
+--- output of notebook cell 56 ---
+**Best Recall:** SMOTE + LogReg (0.886) - **Best Precision:** Random Forest (0.950) - **Best F1:** Random Forest (0.857) - **Best AUPRC:** Random Forest (0.837).
+
+**Accuracy is nearly useless here:** it ranges only from 0.9749 to 0.9996 across the three models, while F1 ranges from 0.109 to 0.857.
+
+- **Original (LogReg):** caught 76/123 frauds (61.8%), missed 47, raised 14 false alarms -> 84.4% of its alerts were real fraud.
+
+- **SMOTE + LogReg:** caught 109/123 frauds (88.6%), missed 14, raised 1,770 false alarms -> 5.8% of its alerts were real fraud.
+
+- **Random Forest:** caught 96/123 frauds (78.0%), missed 27, raised 5 false alarms -> 95.0% of its alerts were real fraud.
+
+**SMOTE trade-off:** vs. the baseline it caught +33 more frauds but added +1,756 false alarms (~ 53 extra false alarms per extra fraud caught).

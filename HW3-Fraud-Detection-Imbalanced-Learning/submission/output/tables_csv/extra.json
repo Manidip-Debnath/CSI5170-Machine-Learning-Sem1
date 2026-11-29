@@ -1,0 +1,63 @@
+{
+ "best_params": {
+  "clf__n_estimators": 100,
+  "clf__min_samples_leaf": 2,
+  "clf__max_samples": 0.5,
+  "clf__max_features": "sqrt",
+  "clf__max_depth": null,
+  "clf__class_weight": null
+ },
+ "best_cv_auprc": 0.8330818595584025,
+ "tuning_diff": {
+  "Precision": [
+   -0.027845097015863556,
+   -0.06962996031746028,
+   0.010641588311602187
+  ],
+  "Recall": [
+   -0.007290327773834428,
+   -0.03739199435725622,
+   0.019230769230769273
+  ],
+  "F1": [
+   -0.015782884850853548,
+   -0.03971938558965099,
+   0.008169645161448809
+  ]
+ },
+ "fit_times": {
+  "Original (LogReg)": 1.0,
+  "SMOTE + LogReg": 2.7,
+  "Resample: Random Oversampling": 2.5,
+  "Resample: SMOTE (k=5)": 2.8,
+  "Resample: Borderline-SMOTE": 3.4,
+  "Resample: ADASYN": 3.9,
+  "Resample: Random Undersampling": 0.2,
+  "Random Forest": 41.8,
+  "Ensemble: Weighted RF": 22.3,
+  "Ensemble: Balanced RF (BRF)": 2.4,
+  "Ensemble: HistGradBoost": 0.9,
+  "Ensemble: HistGradBoost (balanced)": 1.4
+ },
+ "n_fraud_test": 123,
+ "n_caught": 96,
+ "n_missed": 27,
+ "fraud_dollars": 13269.380000000003,
+ "missed_dollars": 4281.83,
+ "median_caught": 10.344999999999999,
+ "median_missed": 4.49,
+ "frauds_le_1": 181,
+ "frauds_eq_1": 113,
+ "dups": 1081,
+ "dups_fraud": 19,
+ "n_train": 213605,
+ "n_test": 71202,
+ "fraud_train": 369,
+ "fraud_test": 123,
+ "versions": {
+  "pandas": "2.3.3",
+  "sklearn": "1.6.1",
+  "imblearn": "0.13.0",
+  "numpy": "2.5.4"
+ }
+}

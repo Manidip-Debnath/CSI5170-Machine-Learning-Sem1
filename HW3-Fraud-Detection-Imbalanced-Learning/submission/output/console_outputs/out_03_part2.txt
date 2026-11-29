@@ -1,0 +1,27 @@
+CONSOLE OUTPUT - Part 2 (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 21 ---
+Always-legit classifier -> Accuracy 99.8273%, Recall 0%, F1 0%.
+It 'looks' excellent on accuracy while catching ZERO frauds.
+
+--- output of notebook cell 23 ---
+[Original (LogReg)] fitted in 1.0s
+=== Original (LogReg) ===
+       Accuracy  Precision  Recall      F1  Balanced Acc     MCC  ROC-AUC  \
+score    0.9991     0.8444  0.6179  0.7136        0.8088  0.7219   0.9645   
+
+       AUPRC  
+score  0.713  
+TN=71,065  FP=14  FN=47  TP=76   -> caught 76/123 frauds, raised 14 false alarms
+[figure displayed here - see the figures/ folder]
+
+--- output of notebook cell 24 ---
+              precision    recall  f1-score   support
+
+       Legit     0.9993    0.9998    0.9996     71079
+       Fraud     0.8444    0.6179    0.7136       123
+
+    accuracy                         0.9991     71202
+   macro avg     0.9219    0.8088    0.8566     71202
+weighted avg     0.9991    0.9991    0.9991     71202

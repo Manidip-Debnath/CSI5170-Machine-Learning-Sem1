@@ -1,0 +1,18 @@
+,TN,FP,FN,TP
+Dummy (always legit),71079,0,123,0
+Original (LogReg),71065,14,47,76
+SMOTE + LogReg,69309,1770,14,109
+Resample: Random Oversampling,69399,1680,14,109
+Resample: SMOTE (k=5),69309,1770,14,109
+Resample: Borderline-SMOTE,70481,598,20,103
+Resample: ADASYN,65810,5269,11,112
+Resample: Random Undersampling,68356,2723,12,111
+Random Forest,71074,5,27,96
+Ensemble: Weighted RF,71076,3,36,87
+Ensemble: Balanced RF (BRF),70307,772,16,107
+Ensemble: HistGradBoost,71009,70,33,90
+Ensemble: HistGradBoost (balanced),70866,213,16,107
+Original (LogReg) @tuned,71044,35,31,92
+SMOTE + LogReg @tuned,71063,16,28,95
+Random Forest @tuned,71072,7,25,98
+Random Forest (tuned),71071,8,28,95

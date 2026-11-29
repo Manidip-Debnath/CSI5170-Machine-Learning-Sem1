@@ -1,0 +1,8 @@
+CONSOLE OUTPUT - Setup (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 3 ---
+Author    : Manidip Debnath - manidipdeb@oakland.edu - CSI 5170/4170 - HW3
+pandas 2.3.3 | scikit-learn 1.6.1 | imbalanced-learn 0.13.0
+Data file : C:\Users\manid\Downloads\Credit_ card_Data.zip
+FAST_MODE : False | CV folds: 5

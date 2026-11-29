@@ -1,0 +1,4 @@
+,thr
+Original (LogReg),0.1227771473676555
+SMOTE + LogReg,0.9999999963776955
+Random Forest,0.47

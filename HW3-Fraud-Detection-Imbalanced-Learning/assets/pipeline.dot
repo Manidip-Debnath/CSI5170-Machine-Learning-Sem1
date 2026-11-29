@@ -1,0 +1,11 @@
+digraph P { rankdir=TB; dpi=200; nodesep=0.5; ranksep=0.85;
+  node [shape=box, style="rounded,filled", fillcolor="#f4efe2", color="#887149", penwidth=1.6, fontname="Arial", fontsize=24, margin="0.16,0.14"];
+  edge [color="#111111"];
+  data [label="creditcard.csv: 284,807 rows, 492 frauds\nadd LogAmount and Hour"];
+  rnd [label="Stratified random split\n75/25, 10 seeds"]; tim [label="Time-ordered split\nearliest 75% train"];
+  prep [label="RobustScaler, fit on train only"];
+  lr [label="Logistic\nRegression"]; sm [label="SMOTE (train only)\n+ Logistic Regression"]; rf [label="Random Forest\n100 trees"];
+  ev [label="Precision, recall,\nF1, AUPRC"]; al [label="Alert budgets\ntop 50 to 500"]; out [label="Figures, notebook, report, slides"];
+  {rank=same; rnd; prep; tim} {rank=same; ev; out; al}
+  data -> rnd; data -> tim; rnd -> prep; tim -> prep; prep -> lr; prep -> sm; prep -> rf;
+  lr -> ev; sm -> ev; rf -> ev; lr -> al; sm -> al; rf -> al; ev -> out; out -> al [dir=back]; }

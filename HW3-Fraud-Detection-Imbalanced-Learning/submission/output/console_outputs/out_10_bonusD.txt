@@ -1,0 +1,10 @@
+CONSOLE OUTPUT - Bonus D (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 71 ---
+[figure displayed here - see the figures/ folder]
+                   Brier score  Mean predicted P(fraud)  True fraud rate
+Model                                                                   
+Original (LogReg)      0.00075                  0.00178          0.00173
+SMOTE + LogReg         0.02271                  0.06571          0.00173
+Random Forest          0.00042                  0.00175          0.00173

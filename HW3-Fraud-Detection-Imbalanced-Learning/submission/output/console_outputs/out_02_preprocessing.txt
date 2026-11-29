@@ -1,0 +1,7 @@
+CONSOLE OUTPUT - Preprocessing (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 17 ---
+Model inputs: 32 features (30 original + 2 engineered)
+Train: 213,605 rows | frauds 369 (0.173 %)
+Test :  71,202 rows | frauds 123 (0.173 %)

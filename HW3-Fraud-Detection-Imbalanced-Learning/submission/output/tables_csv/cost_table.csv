@@ -1,0 +1,12 @@
+Strategy,Total cost $,Missed-fraud $,Review $,Threshold
+Flag nothing (no model),13269.380000000003,13269.380000000003,0.0,
+Flag everything,355395.0,0.0,355395.0,0.0
+Original (LogReg) @0.5,8058.79,7988.79,70.0,0.5
+Original (LogReg) @F1-tuned,5241.2,5066.2,175.0,0.1227771473676555
+Original (LogReg) @cost-tuned,4240.48,3925.48,315.0,0.030000000000000002
+SMOTE + LogReg @0.5,11575.47,2725.4699999999993,8850.0,0.5
+SMOTE + LogReg @F1-tuned,4102.61,4022.6099999999997,80.0,0.9999999963776955
+SMOTE + LogReg @cost-tuned,4221.58,3896.58,325.0,0.995
+Random Forest @0.5,4311.83,4281.83,30.0,0.5
+Random Forest @F1-tuned,4314.83,4279.83,35.0,0.47
+Random Forest @cost-tuned,4071.58,3896.58,175.0,0.135

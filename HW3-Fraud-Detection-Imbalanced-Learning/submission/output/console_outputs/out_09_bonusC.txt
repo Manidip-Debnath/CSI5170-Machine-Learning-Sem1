@@ -1,0 +1,18 @@
+CONSOLE OUTPUT - Bonus C (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 67 ---
+                              Total cost $ Missed-fraud $ Review $ Threshold
+Strategy                                                                    
+Flag nothing (no model)             13,269         13,269        0         -
+Flag everything                    355,395              0  355,395    0.0000
+Original (LogReg) @0.5               8,059          7,989       70    0.5000
+Original (LogReg) @F1-tuned          5,241          5,066      175    0.1228
+Original (LogReg) @cost-tuned        4,240          3,925      315    0.0300
+SMOTE + LogReg @0.5                 11,575          2,725    8,850    0.5000
+SMOTE + LogReg @F1-tuned             4,103          4,023       80    1.0000
+SMOTE + LogReg @cost-tuned           4,222          3,897      325    0.9950
+Random Forest @0.5                   4,312          4,282       30    0.5000
+Random Forest @F1-tuned              4,315          4,280       35    0.4700
+Random Forest @cost-tuned            4,072          3,897      175    0.1350
+[figure displayed here - see the figures/ folder]

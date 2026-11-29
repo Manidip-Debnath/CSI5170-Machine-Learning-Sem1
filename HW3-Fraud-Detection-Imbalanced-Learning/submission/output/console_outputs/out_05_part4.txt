@@ -1,0 +1,44 @@
+CONSOLE OUTPUT - Part 4 (from my own run in Jupyter, Python 3.13.2, scikit-learn 1.6.1)
+==========================================================================================
+
+--- output of notebook cell 37 ---
+[Random Forest] fitted in 41.8s
+=== Random Forest ===
+       Accuracy  Precision  Recall      F1  Balanced Acc     MCC  ROC-AUC  \
+score    0.9996     0.9505  0.7805  0.8571        0.8902  0.8611   0.9415   
+
+        AUPRC  
+score  0.8374  
+TN=71,074  FP=5  FN=27  TP=96   -> caught 96/123 frauds, raised 5 false alarms
+[figure displayed here - see the figures/ folder]
+
+--- output of notebook cell 38 ---
+              precision    recall  f1-score   support
+
+       Legit     0.9996    0.9999    0.9998     71079
+       Fraud     0.9505    0.7805    0.8571       123
+
+    accuracy                         0.9996     71202
+   macro avg     0.9751    0.8902    0.9285     71202
+weighted avg     0.9995    0.9996    0.9995     71202
+
+--- output of notebook cell 40 ---
+[Ensemble: Weighted RF] fitted in 22.3s
+[Ensemble: Balanced RF (BRF)] fitted in 2.4s
+[Ensemble: HistGradBoost] fitted in 0.9s
+[Ensemble: HistGradBoost (balanced)] fitted in 1.4s
+                             Precision  Recall      F1   AUPRC     MCC   FP  \
+Model                                                                         
+Random Forest (Part 4 main)     0.9505  0.7805  0.8571  0.8374  0.8611    5   
+Weighted RF                     0.9667  0.7073  0.8169  0.8271  0.8266    3   
+Balanced RF (BRF)               0.1217  0.8699  0.2136  0.7805  0.3231  772   
+HistGradBoost (balanced)        0.3344  0.8699  0.4831  0.7275  0.5382  213   
+HistGradBoost                   0.5625  0.7317  0.6360  0.5312  0.6409   70   
+
+                             FN    fit s  
+Model                                     
+Random Forest (Part 4 main)  27  41.7735  
+Weighted RF                  36  22.3067  
+Balanced RF (BRF)            16   2.4266  
+HistGradBoost (balanced)     16   1.4206  
+HistGradBoost                33   0.9287
