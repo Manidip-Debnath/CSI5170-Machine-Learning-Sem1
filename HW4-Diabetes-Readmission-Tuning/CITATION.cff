@@ -8,5 +8,5 @@ authors:
     affiliation: "Oakland University"
 date-released: 2026-11-13
 license: MIT
-repository-code: "https://github.com/Manidip-Debnath/diabetes-readmission-hyperparameter-tuning"
+repository-code: "https://github.com/Manidip-Debnath/CSI5170-Machine-Learning-Sem1"
 abstract: "CSI 5170/4170 Machine Learning (Fall 2026), Homework 4: eight classifiers, default vs tuned hyperparameters, on the Diabetes 130-US Hospitals data."
