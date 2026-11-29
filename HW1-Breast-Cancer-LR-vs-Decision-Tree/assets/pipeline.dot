@@ -1,0 +1,10 @@
+digraph P { rankdir=TB; dpi=200; nodesep=0.4; ranksep=0.7;
+  node [shape=box, style="rounded,filled", fillcolor="#f4efe2", color="#887149", penwidth=1.6, fontname="Arial", fontsize=24, margin="0.18,0.14"];
+  edge [color="#111111"];
+  data [label="Wisconsin Diagnostic data\n569 biopsies, 30 features"]; split [label="Stratified 80/20\nsplit, seed 42"]; base [label="Baseline: Logistic Regression\nand Decision Tree"];
+  rel [label="Reliability (1, 5-10, 18, 22)\nsplits, sizes, noise,\nnested choices, training"];
+  exp [label="Explanation (11-13, 20)\nper patient, errors,\ncounterfactuals"];
+  use [label="Practice (2-4, 14-16)\nthreshold, features,\ncalibration, deferral"];
+  demo [label="Demo page (17)"]; out [label="Figures, notebook,\nreport, slides, model card"];
+  {rank=same; data; split; base} {rank=same; demo; out}
+  data -> split -> base; base -> rel; base -> exp; base -> use; use -> demo; rel -> out; exp -> out; use -> out; }

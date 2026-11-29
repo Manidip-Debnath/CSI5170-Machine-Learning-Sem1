@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coursework demo: six-feature logistic regression</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#111}
+.warn{background:#111;color:#fff;padding:12px;border-left:8px solid #887149}
+label{display:block;margin-top:14px}input{width:100%;accent-color:#887149}
+#out{font-size:40px;font-weight:bold;color:#887149;margin:16px 0}
+</style></head><body>
+<p class="warn"><b>Student coursework demo. Not a medical tool.</b> It must not be used to diagnose or reassure anyone.</p>
+<h1>How six cell measurements move a model's output</h1>
+<p>Logistic regression on the Wisconsin Diagnostic research dataset. On 114 held-out cases: accuracy 0.947,
+4 malignant cases missed, 2 false alarms. Sliders can form combinations that never occur in real data, because these measurements are strongly correlated.</p>
+<div id="sliders"></div>
+<p>Model output for "malignant":</p><div id="out"></div>
+<script>
+const M = {"features": ["worst concave points", "worst perimeter", "worst radius", "mean concave points", "mean perimeter", "worst area"], "mean": [0.1154907054945055, 107.86048351648357, 16.351514285714288, 0.04901459780219776, 92.21586813186822, 890.5692307692316], "scale": [0.06677035672401137, 34.13844252141841, 4.895648476314662, 0.03964233748792278, 24.689941486766898, 581.7058880535003], "coef": [1.038546043095698, 0.7387979657120703, 0.769733067068232, 0.7921750988532931, 0.37772433711507475, 0.6924957534358414], "intercept": -0.5868951050299809, "min": [0.0, 50.41, 7.93, 0.0, 43.79, 185.2], "max": [0.291, 251.2, 36.04, 0.2012, 188.5, 4254.0], "median": [0.101, 97.65, 14.92, 0.03334, 86.18, 683.4]};
+const box = document.getElementById("sliders");
+M.features.forEach((name, i) => {
+  const label = document.createElement("label");
+  const span = document.createElement("span");
+  const input = document.createElement("input");
+  input.type = "range"; input.min = M.min[i]; input.max = M.max[i]; input.step = (M.max[i] - M.min[i]) / 500; input.value = M.median[i];
+  input.oninput = update;
+  label.append(span, input); box.append(label);
+});
+function probability(x) {
+  let s = M.intercept;
+  x.forEach((v, i) => s += M.coef[i] * (v - M.mean[i]) / M.scale[i]);
+  return 1 / (1 + Math.exp(-s));
+}
+function update() {
+  const inputs = [...box.querySelectorAll("input")];
+  const x = inputs.map(e => Number(e.value));
+  inputs.forEach((e, i) => e.previousSibling.textContent = M.features[i] + ": " + x[i].toPrecision(4));
+  document.getElementById("out").textContent = (100 * probability(x)).toFixed(1) + "%";
+}
+update();
+</script></body></html>

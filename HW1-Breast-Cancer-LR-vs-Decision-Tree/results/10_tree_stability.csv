@@ -1,0 +1,501 @@
+rep,root,features
+0,worst perimeter,mean area;worst concave points;worst perimeter
+1,worst perimeter,mean concave points;perimeter error;worst area;worst perimeter
+2,worst concave points,area error;texture error;worst area;worst concave points;worst perimeter
+3,worst perimeter,mean texture;worst compactness;worst perimeter;worst radius;worst symmetry;worst texture
+4,worst radius,area error;mean concave points;worst compactness;worst concave points;worst radius
+5,worst perimeter,area error;mean texture;worst area;worst perimeter;worst symmetry;worst texture
+6,worst concave points,mean area;mean texture;worst area;worst concave points;worst radius
+7,worst concave points,area error;worst area;worst concave points;worst perimeter;worst radius
+8,worst perimeter,mean concave points;mean radius;worst concave points;worst perimeter;worst texture
+9,mean concave points,area error;mean concave points;mean texture;worst radius;worst texture
+10,worst perimeter,area error;worst concave points;worst perimeter;worst radius;worst texture
+11,mean concave points,area error;mean concave points;worst area;worst concavity;worst perimeter;worst texture
+12,worst radius,area error;mean concave points;mean texture;worst radius;worst texture
+13,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+14,worst perimeter,fractal dimension error;mean concave points;perimeter error;symmetry error;worst concave points;worst perimeter
+15,worst perimeter,area error;mean concave points;worst compactness;worst perimeter;worst texture
+16,mean concave points,mean area;mean concave points;worst concave points;worst perimeter;worst texture
+17,worst area,mean compactness;perimeter error;worst area;worst concave points;worst texture
+18,worst concave points,area error;mean fractal dimension;worst area;worst concave points;worst texture
+19,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+20,worst radius,mean concavity;mean perimeter;worst compactness;worst radius;worst texture
+21,worst radius,area error;fractal dimension error;mean concave points;perimeter error;worst radius;worst texture
+22,worst concave points,mean area;mean texture;perimeter error;worst area;worst concave points;worst perimeter
+23,worst perimeter,mean area;mean fractal dimension;worst area;worst concave points;worst perimeter
+24,worst perimeter,mean texture;worst area;worst concave points;worst fractal dimension;worst perimeter;worst texture
+25,mean concave points,area error;mean concave points;mean texture;worst radius;worst texture
+26,worst area,mean concave points;mean fractal dimension;worst area;worst concave points
+27,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+28,worst perimeter,worst concave points;worst perimeter
+29,mean concave points,area error;mean concave points;mean fractal dimension;worst concave points;worst perimeter;worst texture
+30,worst radius,mean texture;perimeter error;worst concave points;worst radius
+31,worst perimeter,mean compactness;perimeter error;texture error;worst perimeter;worst smoothness;worst texture
+32,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+33,worst concave points,mean area;texture error;worst area;worst concave points;worst radius;worst texture
+34,worst radius,area error;perimeter error;worst concave points;worst radius;worst texture
+35,worst perimeter,mean concave points;mean radius;worst concave points;worst perimeter;worst texture
+36,worst area,perimeter error;worst area;worst concave points;worst texture
+37,worst radius,radius error;worst concave points;worst concavity;worst radius
+38,worst concave points,area error;compactness error;worst concave points;worst concavity;worst radius
+39,worst concave points,area error;worst area;worst concave points;worst radius;worst texture
+40,worst concave points,area error;texture error;worst area;worst concave points;worst texture
+41,worst perimeter,area error;mean concavity;mean symmetry;mean texture;worst perimeter;worst texture
+42,worst perimeter,area error;fractal dimension error;mean concavity;worst compactness;worst perimeter
+43,worst perimeter,area error;worst area;worst concave points;worst perimeter
+44,worst perimeter,concavity error;mean texture;worst concave points;worst perimeter;worst radius
+45,worst perimeter,fractal dimension error;perimeter error;worst compactness;worst concave points;worst perimeter
+46,worst perimeter,area error;mean radius;worst concave points;worst perimeter;worst texture
+47,worst perimeter,mean concave points;mean texture;worst concave points;worst perimeter;worst radius;worst texture
+48,worst perimeter,mean concave points;worst area;worst perimeter;worst symmetry;worst texture
+49,worst radius,concavity error;perimeter error;smoothness error;worst concave points;worst radius
+50,worst perimeter,area error;mean fractal dimension;worst concave points;worst perimeter
+51,worst perimeter,area error;worst area;worst concave points;worst perimeter;worst texture
+52,worst radius,worst area;worst concave points;worst concavity;worst radius;worst texture
+53,worst perimeter,mean concavity;mean fractal dimension;worst concave points;worst perimeter;worst texture
+54,worst perimeter,area error;mean concave points;worst area;worst perimeter
+55,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+56,worst perimeter,area error;worst concave points;worst fractal dimension;worst perimeter;worst radius
+57,worst radius,perimeter error;worst concave points;worst perimeter;worst radius
+58,mean concave points,area error;mean concave points;worst concave points;worst radius;worst texture
+59,mean concave points,mean concave points;mean texture;symmetry error;worst radius
+60,worst perimeter,mean concave points;mean concavity;mean radius;worst perimeter;worst texture
+61,worst concave points,area error;worst area;worst concave points;worst radius
+62,worst perimeter,fractal dimension error;mean area;mean texture;worst concave points;worst perimeter;worst texture
+63,worst area,area error;mean concavity;mean perimeter;worst area;worst concave points
+64,worst perimeter,perimeter error;worst compactness;worst concave points;worst perimeter;worst texture
+65,mean concave points,mean concave points;mean texture;worst radius;worst texture
+66,worst concave points,worst area;worst concave points;worst radius
+67,worst perimeter,mean concave points;texture error;worst concavity;worst perimeter;worst texture
+68,worst concave points,perimeter error;worst area;worst concave points;worst fractal dimension;worst texture
+69,worst radius,mean concave points;mean concavity;worst radius;worst smoothness;worst texture
+70,worst perimeter,mean area;worst concave points;worst perimeter;worst radius
+71,mean concave points,mean concave points;worst area;worst concavity;worst texture
+72,worst perimeter,area error;worst concave points;worst fractal dimension;worst perimeter;worst texture
+73,worst area,mean concave points;perimeter error;worst area;worst concave points;worst texture
+74,worst radius,concave points error;mean concavity;mean perimeter;worst radius;worst smoothness
+75,worst radius,fractal dimension error;mean concavity;perimeter error;worst concave points;worst perimeter;worst radius
+76,mean concave points,mean concave points;mean texture;worst area;worst radius;worst texture
+77,worst perimeter,area error;smoothness error;worst concave points;worst perimeter;worst texture
+78,worst perimeter,mean texture;symmetry error;worst concave points;worst concavity;worst perimeter
+79,worst perimeter,area error;concave points error;worst concave points;worst perimeter
+80,worst perimeter,area error;mean concave points;texture error;worst perimeter;worst texture
+81,worst perimeter,mean concave points;mean radius;mean symmetry;worst concave points;worst perimeter;worst texture
+82,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+83,worst perimeter,mean concavity;mean radius;worst concave points;worst perimeter;worst smoothness
+84,worst area,area error;mean concavity;mean fractal dimension;worst area;worst concave points
+85,worst perimeter,area error;fractal dimension error;worst area;worst concavity;worst perimeter
+86,worst perimeter,area error;mean concave points;mean texture;worst perimeter;worst radius;worst symmetry
+87,worst radius,area error;texture error;worst concave points;worst concavity;worst perimeter;worst radius
+88,worst perimeter,mean fractal dimension;worst area;worst concave points;worst perimeter;worst texture
+89,worst perimeter,area error;compactness error;fractal dimension error;mean concavity;worst concave points;worst perimeter;worst texture
+90,worst concave points,mean concavity;worst area;worst concave points;worst radius;worst texture
+91,worst radius,mean concave points;worst concave points;worst radius;worst symmetry;worst texture
+92,worst perimeter,mean area;worst concave points;worst fractal dimension;worst perimeter;worst texture
+93,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+94,mean concave points,area error;mean concave points;worst radius;worst texture
+95,worst perimeter,area error;fractal dimension error;mean concave points;mean texture;worst concavity;worst perimeter
+96,worst concave points,area error;mean concave points;worst area;worst concave points;worst perimeter
+97,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+98,worst concave points,area error;mean area;mean smoothness;worst concave points
+99,worst perimeter,mean area;worst concave points;worst perimeter;worst symmetry;worst texture
+100,worst perimeter,mean area;worst area;worst fractal dimension;worst perimeter;worst smoothness
+101,mean concave points,mean concave points;mean texture;worst area;worst radius;worst symmetry
+102,worst perimeter,area error;mean concave points;worst compactness;worst perimeter;worst texture
+103,worst perimeter,mean concave points;mean texture;worst concave points;worst perimeter;worst texture
+104,worst concave points,mean concave points;mean perimeter;worst area;worst concave points
+105,mean concave points,area error;mean concave points;mean texture;worst area;worst perimeter;worst radius
+106,worst radius,smoothness error;worst concave points;worst fractal dimension;worst radius;worst smoothness;worst texture
+107,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+108,worst perimeter,mean perimeter;worst concave points;worst perimeter;worst texture
+109,worst concave points,area error;worst area;worst concave points;worst radius;worst texture
+110,worst perimeter,mean concave points;perimeter error;worst compactness;worst perimeter
+111,worst perimeter,worst area;worst concave points;worst fractal dimension;worst perimeter
+112,worst radius,fractal dimension error;mean texture;worst concave points;worst radius;worst symmetry
+113,worst perimeter,area error;mean concave points;worst perimeter;worst smoothness
+114,worst perimeter,concavity error;worst concave points;worst perimeter;worst texture
+115,mean concave points,area error;mean area;mean concave points;worst concavity;worst texture
+116,worst perimeter,area error;mean concavity;mean smoothness;worst concave points;worst perimeter
+117,worst concave points,area error;worst area;worst concave points;worst perimeter
+118,worst area,texture error;worst area;worst concave points;worst concavity
+119,worst radius,mean concavity;mean texture;symmetry error;texture error;worst concave points;worst radius
+120,worst perimeter,area error;mean concave points;mean texture;worst concave points;worst perimeter;worst texture
+121,mean concave points,area error;mean concave points;worst area;worst texture
+122,worst perimeter,texture error;worst area;worst compactness;worst perimeter
+123,worst radius,mean texture;worst concave points;worst perimeter;worst radius
+124,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+125,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+126,worst perimeter,mean concave points;mean smoothness;mean texture;worst perimeter;worst smoothness
+127,worst perimeter,area error;texture error;worst area;worst compactness;worst concave points;worst perimeter
+128,worst concave points,area error;fractal dimension error;perimeter error;worst area;worst concave points
+129,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+130,worst concave points,area error;texture error;worst area;worst concave points;worst radius;worst texture
+131,worst radius,area error;worst concave points;worst radius
+132,mean concave points,area error;mean concave points;texture error;worst area;worst concave points;worst texture
+133,worst perimeter,area error;mean concave points;mean concavity;worst concave points;worst perimeter
+134,worst radius,area error;worst concave points;worst concavity;worst radius;worst texture
+135,worst radius,compactness error;worst concave points;worst radius
+136,worst perimeter,area error;mean concave points;worst perimeter;worst texture
+137,worst perimeter,area error;mean area;mean concave points;mean concavity;mean fractal dimension;worst concavity;worst perimeter
+138,worst perimeter,area error;mean concave points;mean texture;worst area;worst perimeter;worst smoothness
+139,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+140,worst perimeter,worst concave points;worst fractal dimension;worst perimeter;worst texture
+141,worst perimeter,mean area;mean concave points;worst concave points;worst concavity;worst perimeter;worst texture
+142,worst perimeter,mean area;worst concave points;worst perimeter
+143,mean concave points,mean concave points;perimeter error;texture error;worst area;worst concavity;worst radius;worst texture
+144,worst perimeter,area error;worst concave points;worst perimeter;worst symmetry;worst texture
+145,mean concave points,area error;mean concave points;mean smoothness;smoothness error;worst perimeter;worst texture
+146,worst perimeter,area error;mean smoothness;worst concave points;worst perimeter;worst texture
+147,worst perimeter,area error;mean concave points;texture error;worst perimeter;worst texture
+148,worst perimeter,mean compactness;mean smoothness;worst concave points;worst concavity;worst perimeter
+149,worst radius,area error;worst concave points;worst radius;worst texture
+150,worst perimeter,mean texture;perimeter error;worst concave points;worst perimeter
+151,worst perimeter,mean concave points;perimeter error;worst area;worst compactness;worst perimeter
+152,worst perimeter,fractal dimension error;mean texture;worst area;worst concave points;worst perimeter
+153,worst concave points,area error;worst area;worst concave points;worst perimeter;worst radius
+154,worst radius,area error;concave points error;mean concave points;worst compactness;worst radius;worst texture
+155,mean concave points,area error;mean concave points;worst perimeter;worst texture
+156,worst area,fractal dimension error;texture error;worst area;worst concave points;worst texture
+157,worst perimeter,mean area;worst concave points;worst fractal dimension;worst perimeter
+158,worst perimeter,mean fractal dimension;worst concave points;worst perimeter;worst texture
+159,worst perimeter,area error;worst concave points;worst perimeter;worst symmetry;worst texture
+160,worst perimeter,mean texture;perimeter error;worst compactness;worst perimeter
+161,worst concave points,mean area;perimeter error;worst area;worst concave points;worst radius
+162,worst perimeter,area error;worst concave points;worst perimeter;worst smoothness
+163,worst perimeter,area error;mean texture;worst concave points;worst perimeter;worst texture
+164,mean concave points,area error;mean concave points;mean texture;worst perimeter;worst texture
+165,mean concave points,mean area;mean concave points;mean texture;worst area;worst radius;worst texture
+166,worst perimeter,mean concave points;worst concave points;worst perimeter;worst texture
+167,mean concave points,area error;mean concave points;smoothness error;worst perimeter;worst texture
+168,worst perimeter,mean fractal dimension;mean radius;worst concave points;worst perimeter
+169,worst perimeter,mean concave points;worst area;worst concave points;worst perimeter;worst texture
+170,mean concave points,area error;mean concave points;worst area
+171,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst radius
+172,mean concave points,area error;mean concave points;mean fractal dimension;worst area;worst texture
+173,worst perimeter,mean fractal dimension;mean smoothness;worst concave points;worst perimeter;worst texture
+174,worst perimeter,area error;mean smoothness;mean texture;worst concave points;worst perimeter;worst texture
+175,worst perimeter,mean fractal dimension;worst concave points;worst perimeter
+176,worst perimeter,area error;mean smoothness;worst perimeter;worst symmetry;worst texture
+177,worst perimeter,mean concave points;mean smoothness;worst area;worst concave points;worst perimeter
+178,worst perimeter,area error;mean concave points;smoothness error;worst concave points;worst perimeter
+179,mean concave points,mean concave points;perimeter error;worst area;worst radius;worst texture
+180,worst radius,area error;mean concave points;worst area;worst concave points;worst radius
+181,mean concave points,compactness error;mean concave points;mean radius;worst area;worst perimeter;worst texture
+182,worst perimeter,mean area;mean fractal dimension;worst perimeter;worst radius;worst smoothness
+183,worst radius,perimeter error;texture error;worst concave points;worst radius;worst texture
+184,mean concave points,area error;mean concave points;worst perimeter;worst texture
+185,worst perimeter,area error;mean compactness;worst concave points;worst perimeter;worst texture
+186,worst radius,fractal dimension error;mean concave points;mean concavity;perimeter error;radius error;worst area;worst radius
+187,mean concave points,area error;mean concave points;mean texture;worst concave points;worst concavity
+188,mean concave points,area error;mean concave points;mean texture;worst radius;worst texture
+189,worst area,area error;worst area;worst compactness;worst concave points;worst concavity;worst texture
+190,worst perimeter,area error;mean concave points;worst perimeter;worst texture
+191,worst radius,area error;mean concave points;texture error;worst concave points;worst perimeter;worst radius
+192,worst perimeter,area error;mean radius;worst concave points;worst perimeter
+193,worst perimeter,fractal dimension error;mean texture;worst concave points;worst perimeter;worst texture
+194,worst perimeter,area error;smoothness error;worst concave points;worst perimeter
+195,worst perimeter,mean concave points;smoothness error;worst compactness;worst concavity;worst perimeter;worst smoothness
+196,worst perimeter,mean fractal dimension;perimeter error;worst concave points;worst perimeter;worst symmetry
+197,worst concave points,area error;texture error;worst area;worst concave points;worst perimeter;worst texture
+198,worst perimeter,area error;worst concave points;worst perimeter
+199,worst concave points,worst area;worst concave points;worst radius;worst texture
+200,worst perimeter,mean concave points;mean texture;worst area;worst concave points;worst perimeter
+201,worst perimeter,area error;worst concave points;worst concavity;worst perimeter;worst texture
+202,worst concave points,mean texture;perimeter error;worst area;worst concave points;worst perimeter
+203,worst perimeter,mean area;mean texture;texture error;worst concave points;worst perimeter
+204,mean concave points,area error;mean concave points;mean radius;mean texture;worst radius
+205,mean concave points,mean concave points;mean texture;symmetry error;worst concave points;worst radius
+206,worst concave points,perimeter error;worst concave points;worst perimeter;worst radius;worst texture
+207,worst perimeter,fractal dimension error;mean concavity;mean texture;symmetry error;worst concave points;worst perimeter
+208,worst perimeter,area error;mean concave points;worst perimeter;worst symmetry;worst texture
+209,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+210,worst perimeter,area error;worst concave points;worst fractal dimension;worst perimeter
+211,worst perimeter,area error;mean concave points;worst concave points;worst perimeter
+212,worst perimeter,area error;mean concave points;worst perimeter;worst smoothness;worst texture
+213,worst perimeter,mean texture;symmetry error;worst area;worst concave points;worst perimeter
+214,worst concave points,mean area;mean smoothness;radius error;worst concave points;worst concavity
+215,worst concave points,mean area;mean smoothness;worst concave points;worst texture
+216,worst perimeter,mean concavity;mean texture;worst concave points;worst perimeter;worst radius
+217,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+218,worst concave points,mean texture;worst area;worst concave points;worst radius
+219,worst area,area error;mean texture;worst area;worst compactness;worst concave points
+220,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+221,worst perimeter,mean concavity;mean texture;perimeter error;worst area;worst concave points;worst perimeter
+222,mean concave points,area error;fractal dimension error;mean concave points;smoothness error;worst perimeter;worst radius
+223,worst radius,area error;mean concavity;worst concave points;worst perimeter;worst radius
+224,worst perimeter,fractal dimension error;mean texture;worst concave points;worst perimeter;worst texture
+225,worst perimeter,mean radius;worst concave points;worst perimeter;worst radius;worst texture
+226,worst perimeter,area error;fractal dimension error;mean concave points;worst perimeter;worst texture
+227,worst perimeter,area error;mean radius;texture error;worst concave points;worst perimeter
+228,worst area,worst area;worst concave points;worst concavity;worst symmetry
+229,worst perimeter,mean concave points;mean texture;worst area;worst perimeter;worst smoothness
+230,worst radius,mean concave points;mean radius;worst concave points;worst concavity;worst radius
+231,worst concave points,mean texture;worst area;worst concave points;worst perimeter;worst radius
+232,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+233,mean concave points,area error;mean concave points;worst concave points;worst radius;worst texture
+234,worst perimeter,area error;worst compactness;worst concave points;worst fractal dimension;worst perimeter
+235,worst radius,mean concave points;smoothness error;texture error;worst concave points;worst radius
+236,worst concave points,area error;mean fractal dimension;texture error;worst area;worst concave points
+237,mean concave points,area error;mean concave points;mean texture;worst perimeter;worst texture
+238,worst concave points,area error;concavity error;worst area;worst concave points;worst texture
+239,worst perimeter,worst compactness;worst concavity;worst perimeter;worst texture
+240,worst radius,perimeter error;worst concave points;worst concavity;worst radius;worst texture
+241,mean concave points,mean concave points;radius error;worst area;worst radius;worst symmetry;worst texture
+242,mean concave points,mean concave points;texture error;worst perimeter;worst radius;worst texture
+243,worst concave points,mean smoothness;worst area;worst concave points;worst radius;worst symmetry;worst texture
+244,worst area,mean fractal dimension;radius error;worst area;worst concave points;worst texture
+245,worst radius,mean concavity;mean smoothness;perimeter error;worst concave points;worst radius;worst texture
+246,worst perimeter,fractal dimension error;perimeter error;worst concave points;worst perimeter;worst texture
+247,worst perimeter,mean texture;worst compactness;worst concave points;worst perimeter;worst texture
+248,worst radius,area error;mean texture;worst concave points;worst radius
+249,worst concave points,area error;worst area;worst concave points;worst radius;worst texture
+250,worst perimeter,area error;worst perimeter;worst radius;worst smoothness;worst texture
+251,worst radius,area error;worst concave points;worst fractal dimension;worst radius;worst texture
+252,worst radius,area error;mean texture;worst concave points;worst concavity;worst radius;worst texture
+253,worst perimeter,mean concave points;worst concavity;worst perimeter
+254,mean concave points,mean concave points;perimeter error;worst area;worst perimeter;worst texture
+255,worst concave points,area error;mean concave points;worst area;worst concave points;worst perimeter
+256,worst perimeter,area error;mean concave points;worst concave points;worst perimeter
+257,worst perimeter,mean smoothness;perimeter error;worst area;worst concave points;worst perimeter
+258,worst perimeter,area error;mean concave points;worst concave points;worst perimeter
+259,worst perimeter,area error;worst concavity;worst fractal dimension;worst perimeter
+260,mean concave points,area error;mean concave points;worst area;worst texture
+261,worst perimeter,mean concave points;mean texture;perimeter error;worst perimeter;worst texture
+262,worst radius,mean concave points;mean fractal dimension;smoothness error;worst concave points;worst radius;worst texture
+263,worst perimeter,area error;concave points error;mean concavity;smoothness error;worst concavity;worst perimeter
+264,worst radius,area error;mean concave points;mean concavity;worst radius
+265,worst radius,area error;mean concavity;mean texture;worst concave points;worst radius
+266,worst perimeter,mean concave points;mean radius;texture error;worst concave points;worst perimeter;worst texture
+267,mean concave points,mean concave points;perimeter error;worst area;worst concavity;worst texture
+268,worst radius,area error;mean concavity;mean texture;worst concave points;worst perimeter;worst radius
+269,worst perimeter,area error;worst area;worst concave points;worst perimeter;worst texture
+270,worst concave points,perimeter error;worst area;worst concave points
+271,worst radius,mean fractal dimension;texture error;worst concave points;worst concavity;worst radius;worst texture
+272,worst concave points,area error;mean texture;symmetry error;worst concave points;worst radius
+273,worst concave points,perimeter error;worst area;worst concave points;worst perimeter
+274,mean concave points,mean concave points;perimeter error;worst area;worst perimeter;worst texture
+275,worst perimeter,mean texture;worst compactness;worst perimeter;worst radius;worst symmetry
+276,mean concave points,mean concave points;mean texture;perimeter error;worst area;worst perimeter;worst texture
+277,worst concave points,mean smoothness;mean texture;worst concave points;worst perimeter;worst radius
+278,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+279,worst perimeter,mean concave points;mean concavity;mean texture;worst concave points;worst perimeter
+280,worst perimeter,mean concave points;mean texture;radius error;worst perimeter;worst texture
+281,worst radius,mean concavity;perimeter error;worst concave points;worst radius;worst texture
+282,worst concave points,mean fractal dimension;worst area;worst concave points;worst radius
+283,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+284,worst concave points,mean fractal dimension;worst concave points;worst radius;worst texture
+285,worst perimeter,area error;smoothness error;worst concave points;worst perimeter;worst texture
+286,worst concave points,area error;worst area;worst concave points;worst perimeter;worst texture
+287,mean concave points,area error;mean concave points;worst perimeter;worst radius;worst texture
+288,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+289,worst concave points,area error;mean concave points;worst area;worst concave points;worst radius
+290,worst perimeter,area error;mean smoothness;worst concave points;worst perimeter
+291,worst concave points,area error;mean area;mean concavity;perimeter error;worst area;worst concave points;worst perimeter
+292,worst perimeter,mean fractal dimension;perimeter error;worst area;worst concave points;worst perimeter
+293,worst concave points,worst area;worst concave points;worst perimeter;worst texture
+294,worst radius,area error;texture error;worst area;worst concave points;worst concavity;worst radius
+295,worst perimeter,mean concave points;mean fractal dimension;worst concave points;worst perimeter;worst texture
+296,worst concave points,mean texture;perimeter error;worst area;worst concave points;worst radius;worst texture
+297,worst perimeter,mean concave points;worst concave points;worst concavity;worst perimeter;worst texture
+298,worst concave points,mean texture;smoothness error;worst area;worst concave points;worst perimeter;worst texture
+299,mean concave points,area error;mean concave points;texture error;worst radius;worst texture
+300,worst perimeter,mean concave points;mean fractal dimension;worst perimeter;worst texture
+301,worst perimeter,area error;mean concave points;smoothness error;worst concave points;worst perimeter;worst texture
+302,worst radius,mean texture;worst concave points;worst fractal dimension;worst radius;worst smoothness;worst symmetry
+303,worst perimeter,mean concavity;mean smoothness;mean texture;worst concave points;worst perimeter
+304,worst radius,mean concavity;mean fractal dimension;worst concave points;worst radius
+305,worst radius,area error;mean concave points;radius error;worst concave points;worst radius
+306,mean concave points,area error;mean concave points;mean texture;symmetry error;worst radius
+307,worst concave points,area error;mean area;mean texture;worst area;worst concave points
+308,worst radius,area error;mean smoothness;worst concave points;worst concavity;worst radius;worst texture
+309,worst concave points,area error;worst concave points;worst radius
+310,worst radius,area error;mean texture;worst concave points;worst concavity;worst radius;worst texture
+311,worst perimeter,worst concave points;worst fractal dimension;worst perimeter;worst texture
+312,worst perimeter,area error;smoothness error;worst concave points;worst perimeter;worst texture
+313,worst perimeter,mean radius;worst concave points;worst perimeter
+314,mean concave points,mean area;mean concave points;mean texture;perimeter error;worst perimeter;worst radius;worst symmetry;worst texture
+315,worst perimeter,area error;worst concave points;worst perimeter;worst radius;worst texture
+316,worst concave points,area error;mean texture;worst area;worst concave points;worst perimeter
+317,worst concave points,fractal dimension error;mean radius;perimeter error;worst concave points;worst radius;worst texture
+318,mean concave points,area error;mean area;mean concave points;worst symmetry;worst texture
+319,worst perimeter,perimeter error;smoothness error;worst concave points;worst perimeter
+320,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+321,mean concave points,fractal dimension error;mean area;mean concave points;mean fractal dimension;worst perimeter
+322,worst perimeter,area error;worst concave points;worst perimeter;worst radius;worst texture
+323,worst perimeter,area error;mean concave points;worst concave points;worst concavity;worst perimeter
+324,worst radius,concave points error;mean concavity;mean fractal dimension;worst concave points;worst radius;worst texture
+325,mean concave points,area error;mean concave points;mean texture;worst perimeter;worst texture
+326,worst concave points,area error;worst area;worst concave points;worst perimeter;worst texture
+327,worst perimeter,mean smoothness;mean symmetry;mean texture;symmetry error;worst concave points;worst perimeter
+328,worst perimeter,area error;mean texture;worst concave points;worst perimeter;worst texture
+329,worst perimeter,fractal dimension error;mean concave points;perimeter error;worst perimeter;worst smoothness;worst texture
+330,worst concave points,area error;texture error;worst concave points;worst radius;worst texture
+331,worst area,mean concave points;worst area;worst concave points;worst radius
+332,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+333,worst perimeter,area error;concavity error;fractal dimension error;worst concave points;worst perimeter;worst texture
+334,worst perimeter,area error;mean texture;texture error;worst concavity;worst perimeter
+335,mean concave points,area error;fractal dimension error;mean concave points;mean texture;worst radius;worst texture
+336,worst perimeter,worst concavity;worst perimeter;worst smoothness
+337,worst concave points,mean fractal dimension;worst area;worst concave points;worst radius
+338,mean concave points,area error;mean concave points;smoothness error;texture error;worst radius;worst texture
+339,mean concave points,area error;mean concave points;worst perimeter;worst radius;worst texture
+340,worst perimeter,area error;worst area;worst concave points;worst fractal dimension;worst perimeter
+341,worst radius,fractal dimension error;mean concave points;perimeter error;radius error;worst radius;worst texture
+342,worst perimeter,area error;mean texture;worst concave points;worst perimeter
+343,worst concave points,compactness error;mean area;worst concave points;worst perimeter
+344,mean concave points,area error;mean concave points;worst perimeter;worst symmetry
+345,worst radius,mean concave points;mean concavity;mean perimeter;worst radius;worst texture
+346,worst perimeter,area error;worst concavity;worst perimeter;worst texture
+347,worst perimeter,area error;worst compactness;worst concave points;worst perimeter;worst texture
+348,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+349,worst concave points,area error;mean area;mean concave points;mean fractal dimension;mean texture;worst concave points
+350,worst perimeter,compactness error;mean concave points;worst concavity;worst fractal dimension;worst perimeter;worst texture
+351,worst concave points,worst area;worst concave points;worst radius;worst texture
+352,worst perimeter,mean concave points;mean texture;perimeter error;worst concave points;worst perimeter;worst radius;worst texture
+353,worst perimeter,area error;mean concavity;worst concave points;worst perimeter;worst texture
+354,mean concave points,area error;mean concave points;mean fractal dimension;worst area;worst concavity;worst texture
+355,worst perimeter,mean concavity;worst area;worst concave points;worst perimeter;worst texture
+356,worst perimeter,fractal dimension error;mean concave points;worst perimeter;worst texture
+357,worst perimeter,mean concave points;perimeter error;worst perimeter;worst texture
+358,worst perimeter,area error;worst concavity;worst fractal dimension;worst perimeter;worst texture
+359,mean concave points,compactness error;mean concave points;worst area;worst perimeter;worst texture
+360,worst concave points,area error;worst concave points;worst perimeter;worst radius;worst texture
+361,mean concave points,area error;mean concave points;worst area;worst perimeter;worst texture
+362,mean concave points,mean concave points;mean radius;worst concave points;worst radius;worst texture
+363,worst radius,mean concavity;mean perimeter;worst concave points;worst radius;worst texture
+364,worst area,mean concavity;mean texture;worst area;worst concave points;worst texture
+365,mean concave points,mean concave points;smoothness error;worst radius
+366,worst concave points,area error;mean texture;worst area;worst concave points;worst symmetry;worst texture
+367,mean concave points,mean concave points;mean fractal dimension;perimeter error;worst perimeter;worst radius
+368,worst perimeter,concave points error;mean area;mean concave points;worst perimeter;worst radius
+369,worst radius,mean concavity;worst concave points;worst radius;worst texture
+370,worst perimeter,area error;mean concave points;texture error;worst perimeter
+371,worst perimeter,area error;mean concave points;texture error;worst concavity;worst perimeter;worst texture
+372,worst concave points,area error;mean texture;worst area;worst concave points;worst texture
+373,worst area,mean concavity;mean texture;perimeter error;worst area;worst concave points
+374,worst radius,mean concave points;radius error;worst area;worst perimeter;worst radius
+375,worst perimeter,mean concave points;worst concave points;worst perimeter;worst smoothness;worst texture
+376,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+377,worst perimeter,mean concave points;smoothness error;worst area;worst concave points;worst perimeter
+378,worst perimeter,mean fractal dimension;mean radius;worst perimeter;worst smoothness
+379,worst concave points,mean area;texture error;worst concave points;worst radius
+380,mean concave points,area error;mean concave points;worst radius;worst texture
+381,worst radius,area error;concavity error;fractal dimension error;worst concave points;worst radius
+382,worst concave points,mean area;worst area;worst concave points;worst perimeter;worst texture
+383,worst perimeter,area error;mean compactness;mean concave points;worst perimeter;worst texture
+384,worst perimeter,area error;mean smoothness;worst concave points;worst concavity;worst perimeter
+385,worst perimeter,area error;worst compactness;worst perimeter;worst radius;worst smoothness;worst texture
+386,worst perimeter,area error;concavity error;mean concave points;worst perimeter;worst texture
+387,worst radius,area error;texture error;worst concave points;worst radius;worst texture
+388,worst radius,area error;fractal dimension error;worst concave points;worst perimeter;worst radius
+389,worst perimeter,mean concave points;worst concave points;worst fractal dimension;worst perimeter;worst texture
+390,worst perimeter,perimeter error;worst concave points;worst perimeter;worst radius;worst smoothness
+391,worst perimeter,area error;mean smoothness;smoothness error;worst concave points;worst perimeter
+392,worst concave points,area error;mean concavity;mean texture;perimeter error;worst area;worst concave points;worst radius
+393,worst perimeter,area error;fractal dimension error;worst concavity;worst perimeter;worst smoothness
+394,worst perimeter,area error;mean concave points;worst perimeter;worst texture
+395,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+396,worst perimeter,mean concave points;mean texture;perimeter error;worst perimeter
+397,mean concave points,area error;mean concave points;worst perimeter;worst radius;worst texture
+398,worst perimeter,mean concave points;mean fractal dimension;worst area;worst perimeter;worst texture
+399,worst concave points,worst area;worst concave points;worst symmetry
+400,worst concave points,area error;worst area;worst concave points;worst texture
+401,worst perimeter,area error;mean concave points;mean smoothness;mean texture;worst perimeter;worst texture
+402,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+403,worst perimeter,mean smoothness;worst area;worst concave points;worst perimeter;worst texture
+404,mean concave points,mean concave points;mean texture;worst area;worst radius;worst texture
+405,worst concave points,area error;mean concave points;worst area;worst concave points;worst radius;worst texture
+406,worst perimeter,area error;smoothness error;worst concave points;worst perimeter
+407,worst perimeter,smoothness error;worst concave points;worst perimeter;worst symmetry;worst texture
+408,worst concave points,area error;mean area;worst concave points;worst texture
+409,worst perimeter,mean concave points;worst compactness;worst perimeter;worst texture
+410,worst area,area error;worst area;worst concave points;worst texture
+411,mean concave points,mean concave points;mean radius;worst radius;worst texture
+412,worst perimeter,area error;texture error;worst concave points;worst perimeter;worst texture
+413,worst radius,area error;mean concavity;mean smoothness;mean texture;worst radius
+414,worst perimeter,area error;worst concave points;worst perimeter
+415,worst perimeter,area error;worst concave points;worst perimeter
+416,worst concave points,symmetry error;worst concave points;worst radius;worst texture
+417,worst perimeter,area error;mean concave points;mean texture;worst perimeter;worst texture
+418,worst concave points,area error;mean concavity;worst area;worst concave points;worst radius;worst texture
+419,mean concave points,area error;mean concave points;mean texture;worst perimeter;worst radius;worst texture
+420,worst perimeter,concave points error;mean concave points;perimeter error;worst compactness;worst perimeter;worst texture
+421,worst perimeter,area error;mean concave points;worst perimeter;worst radius
+422,worst concave points,area error;smoothness error;worst concave points;worst perimeter;worst texture
+423,worst perimeter,worst concave points;worst fractal dimension;worst perimeter;worst radius;worst texture
+424,worst concave points,area error;mean area;mean texture;worst concave points;worst radius;worst texture
+425,worst radius,mean concave points;mean texture;perimeter error;worst concave points;worst radius;worst texture
+426,worst perimeter,mean concave points;mean concavity;texture error;worst perimeter;worst texture
+427,worst perimeter,area error;mean area;mean concavity;worst perimeter;worst texture
+428,worst concave points,area error;mean texture;worst area;worst concave points;worst perimeter;worst radius
+429,worst perimeter,area error;worst compactness;worst concave points;worst perimeter
+430,worst perimeter,area error;worst concave points;worst concavity;worst perimeter;worst texture
+431,worst perimeter,area error;mean concave points;worst concave points;worst perimeter
+432,worst perimeter,area error;mean concave points;texture error;worst concave points;worst perimeter;worst symmetry
+433,mean concave points,area error;mean concave points;worst perimeter;worst radius;worst texture
+434,worst radius,area error;mean concave points;mean fractal dimension;worst radius;worst texture
+435,worst radius,area error;fractal dimension error;mean concavity;worst concave points;worst radius
+436,worst concave points,mean area;perimeter error;worst concave points;worst texture
+437,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+438,worst perimeter,mean texture;worst area;worst concave points;worst perimeter;worst texture
+439,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+440,worst concave points,area error;mean texture;worst concave points;worst perimeter
+441,worst radius,area error;mean texture;worst concave points;worst radius;worst texture
+442,worst perimeter,area error;mean smoothness;worst concave points;worst perimeter;worst texture
+443,worst perimeter,area error;mean concave points;mean smoothness;worst concave points;worst perimeter
+444,worst concave points,perimeter error;worst area;worst concave points;worst radius
+445,worst perimeter,area error;perimeter error;worst concave points;worst perimeter
+446,worst concave points,area error;mean area;worst area;worst concave points;worst radius
+447,mean concave points,mean concave points;mean radius;worst perimeter;worst texture
+448,mean concave points,mean concave points;mean fractal dimension;mean texture;perimeter error;worst concave points;worst perimeter;worst radius;worst texture
+449,worst perimeter,mean area;mean concave points;mean texture;perimeter error;worst perimeter;worst symmetry
+450,worst perimeter,mean concave points;perimeter error;worst area;worst concavity;worst perimeter
+451,worst perimeter,mean concave points;mean texture;worst concavity;worst perimeter;worst radius;worst texture
+452,worst radius,mean concavity;radius error;texture error;worst area;worst compactness;worst radius
+453,worst perimeter,mean concave points;perimeter error;worst compactness;worst perimeter;worst texture
+454,worst perimeter,fractal dimension error;mean texture;worst concavity;worst fractal dimension;worst perimeter;worst texture
+455,worst perimeter,mean fractal dimension;symmetry error;worst concave points;worst perimeter;worst texture
+456,worst perimeter,area error;mean concave points;worst perimeter;worst texture
+457,worst radius,area error;worst area;worst concavity;worst radius;worst symmetry
+458,worst perimeter,area error;fractal dimension error;mean texture;worst concave points;worst concavity;worst perimeter;worst radius
+459,worst perimeter,texture error;worst compactness;worst concave points;worst perimeter;worst radius
+460,worst perimeter,area error;mean fractal dimension;worst concave points;worst perimeter;worst texture
+461,worst perimeter,area error;mean concave points;worst concave points;worst perimeter;worst texture
+462,worst perimeter,concave points error;mean concavity;worst area;worst perimeter;worst smoothness
+463,worst perimeter,mean symmetry;mean texture;worst concave points;worst perimeter;worst radius
+464,worst concave points,perimeter error;texture error;worst concave points;worst radius;worst texture
+465,worst perimeter,area error;fractal dimension error;mean concave points;worst concave points;worst perimeter
+466,worst perimeter,area error;mean concave points;worst compactness;worst perimeter;worst texture
+467,worst perimeter,area error;concavity error;mean concavity;worst perimeter;worst radius
+468,worst radius,area error;mean concave points;worst compactness;worst perimeter;worst radius
+469,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+470,worst area,mean concavity;worst area;worst concave points;worst symmetry
+471,worst perimeter,mean concavity;mean fractal dimension;worst perimeter;worst symmetry;worst texture
+472,worst perimeter,area error;mean concave points;worst concave points;worst fractal dimension;worst perimeter
+473,worst area,mean concavity;mean texture;worst area;worst concave points;worst texture
+474,worst radius,compactness error;mean concavity;mean texture;worst concave points;worst perimeter;worst radius
+475,mean concave points,mean area;mean concave points;worst concave points;worst perimeter;worst texture
+476,mean concave points,area error;mean concave points;worst area;worst texture
+477,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+478,worst radius,area error;mean concave points;worst concave points;worst radius
+479,worst radius,mean texture;worst concave points;worst radius;worst texture
+480,worst concave points,area error;mean concave points;mean smoothness;mean texture;perimeter error;worst area;worst concave points
+481,worst perimeter,texture error;worst compactness;worst perimeter;worst texture
+482,worst perimeter,mean concavity;mean radius;worst perimeter;worst texture
+483,worst perimeter,area error;mean concave points;mean concavity;worst concave points;worst perimeter;worst texture
+484,worst area,mean area;mean concavity;worst area;worst concave points;worst texture
+485,mean concave points,area error;mean concave points;symmetry error;worst perimeter;worst radius
+486,worst perimeter,mean concave points;mean fractal dimension;worst concavity;worst perimeter
+487,worst concave points,worst area;worst concave points;worst radius;worst texture
+488,worst perimeter,area error;texture error;worst concave points;worst perimeter
+489,worst concave points,area error;mean texture;worst concave points;worst radius;worst texture
+490,worst perimeter,worst area;worst concave points;worst perimeter;worst symmetry
+491,mean concave points,mean concave points;texture error;worst area;worst perimeter;worst texture
+492,worst perimeter,mean concave points;mean perimeter;worst concave points;worst perimeter
+493,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+494,worst area,concavity error;mean concave points;symmetry error;worst area;worst texture
+495,worst radius,mean concave points;mean texture;worst concave points;worst concavity;worst radius
+496,worst perimeter,area error;mean concave points;mean smoothness;worst concavity;worst perimeter
+497,worst perimeter,area error;worst concave points;worst perimeter;worst texture
+498,mean concave points,area error;mean concave points;mean texture;worst perimeter;worst radius;worst texture
+499,worst perimeter,area error;mean concave points;texture error;worst perimeter;worst radius
