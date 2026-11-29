@@ -1,0 +1,40 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  hw1-to-hw3:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [HW1-Breast-Cancer-LR-vs-Decision-Tree, HW2-Naive-Bayes-Spam-Filtering, HW3-Fraud-Detection-Imbalanced-Learning]
+    defaults:
+      run: {working-directory: "${{ matrix.project }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - run: pytest -q tests
+  hw4:
+    runs-on: ubuntu-latest
+    defaults:
+      run: {working-directory: HW4-Diabetes-Readmission-Tuning}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - name: Smoke and unit tests (the long fuzz tests are not run here)
+        run: pytest -q tests/test_smoke.py tests/test_unit.py
+  hw5:
+    runs-on: ubuntu-latest
+    defaults:
+      run: {working-directory: HW5-Regularized-Regression-CV}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install numpy pandas scipy scikit-learn matplotlib
+      - run: python run_tests.py --target 20000 --skip-project
+      - run: python mutation_test.py
+      - run: python advanced.py && python test_advanced.py
