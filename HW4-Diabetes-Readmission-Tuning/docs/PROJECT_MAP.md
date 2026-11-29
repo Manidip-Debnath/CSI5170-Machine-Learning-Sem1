@@ -1,7 +1,7 @@
 # Project map
 
 ```
-diabetes-readmission-hyperparameter-tuning/
+HW4-Diabetes-Readmission-Tuning/
 ├── README.md                      ← start here (banner, headline results, rubric map)
 ├── LICENSE · CITATION.cff · requirements.txt · .gitignore
 ├── assets/
