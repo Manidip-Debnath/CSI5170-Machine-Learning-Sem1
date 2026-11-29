@@ -1,0 +1,9 @@
+digraph P { rankdir=TB; dpi=200; nodesep=0.3; ranksep=0.85;
+  node [shape=box, style="rounded,filled", fillcolor="#f4efe2", color="#887149", penwidth=1.6, fontname="Arial", fontsize=24, margin="0.12,0.14"];
+  edge [color="#111111"];
+  data [label="Enron-Spam\n33,716 emails"]; cl [label="Clean text, drop empty\nand duplicates: 28,936"]; grp [label="Group near-duplicates\n(MinHash)"];
+  rnd [label="Random 80/20 split"]; gs [label="Grouped split"]; w [label="Remove ham-\nindicative words"];
+  nb [label="Word counts (1-2 grams)\n+ Multinomial Naive Bayes"]; c [label="Platt / isotonic\ncalibration"];
+  ev [label="Test metrics: errors, F1, Brier, ECE"]; out [label="Figures, notebook, report, slides"];
+  {rank=same; data; cl; grp} {rank=same; rnd; w; gs} {rank=same; nb; c} {rank=same; ev; out}
+  data -> cl -> grp; cl -> rnd; grp -> gs; rnd -> w; rnd -> nb; w -> nb; gs -> nb; nb -> c; nb -> ev; c -> ev; ev -> out; }

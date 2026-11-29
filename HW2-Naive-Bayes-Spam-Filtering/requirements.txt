@@ -1,0 +1,7 @@
+numpy
+python-pptx
+reportlab
+pandas
+scikit-learn==1.6.1
+matplotlib
+pytest
