@@ -23,9 +23,6 @@ Results are from the submitted settings. The projects measure different things, 
 - [What I learned](LEARNING.md): a page to fill in
 - [HW1 demo page](docs/hw1-demo.html): teaching only, not a medical tool
 
-## Standalone repositories
-[HW1](https://github.com/Manidip-Debnath/OU-CSI5170-Breast-Cancer-LR-vs-Decision-Tree) · [HW2](https://github.com/Manidip-Debnath/OU-CSI5170-Naive-Bayes-Spam-Filtering) · [HW3](https://github.com/Manidip-Debnath/OU-CSI5170-Fraud-Detection-Imbalanced-Learning) · [HW4](https://github.com/Manidip-Debnath/diabetes-readmission-hyperparameter-tuning) · [HW5](https://github.com/Manidip-Debnath/OU-CSI5170-Regularized-Regression-CV)
-
-The folders here are copies. Run a project from inside its own folder, using its own `requirements.txt`.
+Run a project from inside its own folder, using its own `requirements.txt`.
 
 Student coursework. Not an official Oakland University publication; the OU name and logos identify the course only and remain the university's trademarks. Nothing here is for clinical or other real-world decisions.
