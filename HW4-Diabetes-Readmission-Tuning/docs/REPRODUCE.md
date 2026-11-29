@@ -18,7 +18,7 @@ Time: ≈ 90 min on two CPU cores for the full run (tuning ≈ 79 min). Outputs 
 
 ## 5. Report and slides
 - PDF report from a run's outputs: `python scripts/make_report.py outputs executed.ipynb report.pdf` (needs `reportlab`).
-- IEEE paper: compile `paper/main.tex` on Overleaf (pdfLaTeX, twice).
+- IEEE paper: in `paper/`, run `latexmk -pdf main.tex` (needs `texlive-publishers`) or use Overleaf. The built copy is `paper/HW4_readmission_paper.pdf`.
 - Slides: `python scripts/make_slide_figures.py`, then `python scripts/make_slides.py` (needs `python-pptx`).
 
 ## Expected variation

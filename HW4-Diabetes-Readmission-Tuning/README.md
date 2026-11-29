@@ -51,7 +51,7 @@ Source: [`docs/diagrams/pipeline.dot`](docs/diagrams/pipeline.dot) (Graphviz) ·
 | **Notebook** (clean source) | [`notebooks/HW4_Manidip_Debnath_source.ipynb`](notebooks/HW4_Manidip_Debnath_source.ipynb) |
 | **Executed notebook** with every output | [`notebooks/HW4_Manidip_Debnath_executed.ipynb`](notebooks/HW4_Manidip_Debnath_executed.ipynb) · [HTML copy](notebooks/HW4_Manidip_Debnath_executed.html) |
 | **Outputs** — CSV tables, 23 figures, EDA dashboard | [`outputs/`](outputs/) |
-| **Report** — IEEE-format paper (extension, LaTeX source) | [`paper/`](paper/) (compile on Overleaf) |
+| **Report** — IEEE-format paper (extension) | [PDF](paper/HW4_readmission_paper.pdf) · [LaTeX source](paper/) |
 | **Slides** — PowerPoint deck (15 slides) + PDF copy | [`slides/`](slides/) |
 | **Code** — notebook as one script, builders, tests | [`src/`](src/) · [`scripts/`](scripts/) · [`tests/`](tests/) |
 | **Docs** — map, scope, methodology, results, reproduction, brainstorm | [`docs/`](docs/) |

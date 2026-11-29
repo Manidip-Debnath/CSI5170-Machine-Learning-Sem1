@@ -26,7 +26,7 @@ diabetes-readmission-hyperparameter-tuning/
 │   ├── analysis_summary.md        auto-generated §14 text
 │   ├── dashboard_eda.html         interactive EDA dashboard (open in a browser)
 │   └── figures/                   23 PNG figures (01 … 21)
-├── paper/                         IEEE-format report: main.tex + figures/ (compile on Overleaf)
+├── paper/                         IEEE-format report: PDF, main.tex + figures/
 ├── slides/                        PowerPoint deck (+ builder script in scripts/)
 ├── src/
 │   ├── hw4_diabetes_readmission.py   the whole notebook as one script

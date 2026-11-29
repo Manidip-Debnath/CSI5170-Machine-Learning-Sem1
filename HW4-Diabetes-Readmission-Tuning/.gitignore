@@ -9,3 +9,4 @@ outputs/split_encounter_ids.json
 *.log
 *.out
 paper/*.pdf
+!paper/HW4_readmission_paper.pdf

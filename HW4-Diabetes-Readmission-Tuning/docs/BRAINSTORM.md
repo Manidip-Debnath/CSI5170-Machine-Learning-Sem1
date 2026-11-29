@@ -41,7 +41,7 @@ src/        the notebook as one script + the notebook builder
 scripts/    run the notebook · build the PDF report · build the slide deck
 tests/      unit, white-box, black-box and fuzz tests that exec the notebook's own code
 outputs/    CSV tables, figures, EDA dashboard, analysis summary of the final run
-paper/      IEEE-format LaTeX source + figures (compile on Overleaf)
+paper/      IEEE-format paper: PDF, LaTeX source + figures
 slides/     PowerPoint deck
 data/       where to put the dataset (+ download instructions)
 ```

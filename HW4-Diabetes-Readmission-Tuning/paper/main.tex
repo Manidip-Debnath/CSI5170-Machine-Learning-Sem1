@@ -6,6 +6,7 @@
 \usepackage{booktabs}
 \usepackage{textcomp}
 \usepackage{xcolor}
+\usepackage{flushend}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
@@ -55,12 +56,12 @@ Engineered features include total prior visits, mean age of the age bracket, med
 \subsection{Split and leakage control}
 A stratified group split (\texttt{StratifiedGroupKFold} on patient id) produced 59{,}605 training, 19{,}868 validation and 19{,}867 test encounters, with a positive rate of 0.114 in all three parts and no patient shared between them (verified by assertion). All preprocessing is part of a scikit-learn \texttt{Pipeline}/\texttt{ColumnTransformer} \cite{pedregosa2011}, so its statistics are learned on training data only, including inside every cross-validation fold. As a check, the standardised training means are zero by construction while validation means deviate by at most 0.026.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig1_data.png}
+\includegraphics[width=\textwidth]{fig1_data.png}
 \caption{Target distribution (left), positive rate per split (centre) and encounters per patient (right). Eleven percent positives and many repeat patients drive the choice of PR-AUC and of a patient-grouped split.}
 \label{fig:data}
-\end{figure}
+\end{figure*}
 
 \section{Methods}
 \subsection{Models and imbalance handling}
@@ -74,7 +75,7 @@ Model-level comparison uses the validation set. The recommended model follows a 
 
 \section{Results}
 \subsection{Defaults versus tuned models}
-With default settings no model reaches useful recall at the 0.5 threshold (at most 0.18, and below 0.03 for six of the eight), while accuracy is 0.886 for six of the eight models, essentially the rate of ``always negative'' (0.886). Accuracy therefore cannot separate the models; \prauc{} can. Unpruned trees, forests and extra trees memorise the training data (train--validation gaps of 0.80--0.88), and the fully grown tree outputs only two distinct probabilities.
+With default settings no model reaches useful recall at the 0.5 threshold (at most 0.18, and below 0.03 for six of the eight), while accuracy is 0.885--0.887 for six of the eight models, essentially the rate of ``always negative'' (0.886). Accuracy therefore cannot separate the models; \prauc{} can. Unpruned trees, forests and extra trees memorise the training data (train--validation gaps of 0.80--0.88), and the fully grown tree outputs only two distinct probabilities.
 
 \begin{table*}[t]
 \centering
