@@ -1,0 +1,33 @@
+digraph P {
+  rankdir=TB; splines=polyline; nodesep=0.3; ranksep=0.28; newrank=true; bgcolor="white";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#8a6d3b", fillcolor="#fbf6ea", penwidth=1.4, margin="0.16,0.10"];
+  edge [color="#444444", arrowsize=0.8, penwidth=1.2];
+
+  raw   [label="Raw data\nUCI #296\n101,766 encounters × 50 cols", fillcolor="#000000", fontcolor="#c4a35a", color="#000000"];
+
+  subgraph cluster_data { label="1  DATA"; labeljust=l; fontname="Helvetica-Bold"; fontsize=12; color="#c4a35a"; style="rounded";
+    audit [label="Audit & clean\n• drop weight (97 % missing)\n• remove 2,426 expired / hospice\n• ICD-9 → 8 groups, 2 med counts\n→ 99,340 rows"];
+    split [label="Patient-grouped\nstratified split 60/20/20\n59,605 · 19,868 · 19,867\n(no patient in two parts)"];
+    prep  [label="Leak-free preprocessing\nimpute · winsorise · Yeo-Johnson\none-hot (159 features)\nfitted on training folds only"];
+  }
+  subgraph cluster_model { label="2  MODELS & TUNING"; labeljust=l; fontname="Helvetica-Bold"; fontsize=12; color="#c4a35a"; style="rounded";
+    imb   [label="Imbalance study\nclass weights · under-sampling\nSMOTE 1:2"];
+    base  [label="8 baselines (defaults)\nLR · DT · RF · ET\nHistGB · XGB · LightGBM · MLP"];
+    tune  [label="Tuning\ngrid (LR, DT) / random (others)\n3-fold grouped CV · refit = PR-AUC\ndefaults scored as a candidate"];
+    res   [label="Resampling on tuned top-3\n(candidate in selection)"];
+  }
+  subgraph cluster_eval { label="3  SELECTION & EVALUATION"; labeljust=l; fontname="Helvetica-Bold"; fontsize=12; color="#c4a35a"; style="rounded";
+    sel   [label="Validation set\nthresholds (max-F1 / cost 5:1)\none-standard-error rule\n+ soft-vote ensemble"];
+    nest  [label="Nested CV\n(chosen model)\nunbiased tuning gain"];
+    test  [label="Test set — scored once\nPR-AUC · ROC · F1 · MCC\npatient-cluster bootstrap CIs\npermutation importance · subgroups", fillcolor="#000000", fontcolor="#ffffff", color="#000000"];
+  }
+  out [label="Deliverables\nnotebook · IEEE paper\nPDF report · slides · outputs/", fillcolor="#c4a35a", fontcolor="#000000", color="#8a6d3b"];
+
+  raw -> audit -> split -> prep -> imb;
+  prep -> base -> tune;
+  imb -> res [style=dashed];
+  tune -> res [style=dashed];
+  tune -> sel; res -> sel;
+  sel -> nest -> test -> out;
+  sel -> test [style=dotted, label="frozen\nthresholds", fontsize=9, fontname="Helvetica", constraint=false];
+}

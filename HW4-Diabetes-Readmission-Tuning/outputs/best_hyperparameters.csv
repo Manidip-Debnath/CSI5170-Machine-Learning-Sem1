@@ -1,0 +1,27 @@
+,Logistic Regression,Decision Tree,Random Forest,Extra Trees,HistGradientBoosting,XGBoost,LightGBM,MLP (neural net)
+C,100,,,,,,,
+class_weight,,,,,,,,
+penalty,l1,,,,,,,
+solver,liblinear,,,,,,,
+ccp_alpha,,0.0,,,,,,
+max_depth,,8.0,10.0,12.0,5.0,5.0,,
+min_samples_leaf,,300.0,7.0,7.0,43.0,,,
+max_features,,,0.3,0.3,,,,
+n_estimators,,,107.0,271.0,,199.0,341.0,
+l2_regularization,,,,,0.4881,,,
+learning_rate,,,,,0.1573,0.0448,0.025,
+max_iter,,,,,354.0,,,
+max_leaf_nodes,,,,,52.0,,,
+colsample_bytree,,,,,,0.6948,0.9596,
+min_child_weight,,,,,,1.0,,
+reg_lambda,,,,,,0.0108,0.012,
+scale_pos_weight,,,,,,1.0,,
+subsample,,,,,,0.9389,0.7506,
+min_child_samples,,,,,,,39.0,
+num_leaves,,,,,,,19.0,
+subsample_freq,,,,,,,1.0,
+alpha,,,,,,,,0.0234
+batch_size,,,,,,,,256
+early_stopping,,,,,,,,True
+hidden_layer_sizes,,,,,,,,"(128,)"
+learning_rate_init,,,,,,,,0.0006

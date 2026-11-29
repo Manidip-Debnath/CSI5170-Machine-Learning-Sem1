@@ -1,0 +1,51 @@
+column,dtype,missing_pct,n_unique,top_value,top_share_pct,flags
+encounter_id,int64,0.0,101766,2278392,0.0,ID
+patient_nbr,int64,0.0,71518,88785891,0.0,ID
+race,str,2.2,5,Caucasian,76.5,some-missing
+gender,str,0.0,3,Female,53.8,
+age,str,0.0,10,[70-80),25.6,
+weight,str,96.9,9,[75-100),41.8,HIGH-MISSING
+admission_type_id,int64,0.0,8,1,53.1,
+discharge_disposition_id,int64,0.0,26,1,59.2,
+admission_source_id,int64,0.0,17,7,56.5,
+time_in_hospital,int64,0.0,14,3,17.4,
+payer_code,str,39.6,17,MC,52.7,some-missing
+medical_specialty,str,49.1,72,InternalMedicine,28.2,"some-missing, HIGH-CARDINALITY"
+num_lab_procedures,int64,0.0,118,1,3.2,
+num_procedures,int64,0.0,7,0,45.8,
+num_medications,int64,0.0,75,13,6.0,
+number_outpatient,int64,0.0,39,0,83.6,SKEWED
+number_emergency,int64,0.0,33,0,88.8,SKEWED
+number_inpatient,int64,0.0,21,0,66.5,SKEWED
+diag_1,str,0.0,716,428,6.7,"some-missing, HIGH-CARDINALITY"
+diag_2,str,0.4,748,276,6.7,"some-missing, HIGH-CARDINALITY"
+diag_3,str,1.4,789,250,11.5,"some-missing, HIGH-CARDINALITY"
+number_diagnoses,int64,0.0,16,9,48.6,
+max_glu_serum,str,0.0,4,None,94.7,
+A1Cresult,str,0.0,4,None,83.3,
+metformin,str,0.0,4,No,80.4,
+repaglinide,str,0.0,4,No,98.5,
+nateglinide,str,0.0,4,No,99.3,NEAR-CONSTANT
+chlorpropamide,str,0.0,4,No,99.9,NEAR-CONSTANT
+glimepiride,str,0.0,4,No,94.9,
+acetohexamide,str,0.0,2,No,100.0,NEAR-CONSTANT
+glipizide,str,0.0,4,No,87.5,
+glyburide,str,0.0,4,No,89.5,
+tolbutamide,str,0.0,2,No,100.0,NEAR-CONSTANT
+pioglitazone,str,0.0,4,No,92.8,
+rosiglitazone,str,0.0,4,No,93.7,
+acarbose,str,0.0,4,No,99.7,NEAR-CONSTANT
+miglitol,str,0.0,4,No,100.0,NEAR-CONSTANT
+troglitazone,str,0.0,2,No,100.0,NEAR-CONSTANT
+tolazamide,str,0.0,3,No,100.0,NEAR-CONSTANT
+examide,str,0.0,1,No,100.0,NEAR-CONSTANT
+citoglipton,str,0.0,1,No,100.0,NEAR-CONSTANT
+insulin,str,0.0,4,No,46.6,
+glyburide-metformin,str,0.0,4,No,99.3,NEAR-CONSTANT
+glipizide-metformin,str,0.0,2,No,100.0,NEAR-CONSTANT
+glimepiride-pioglitazone,str,0.0,2,No,100.0,NEAR-CONSTANT
+metformin-rosiglitazone,str,0.0,2,No,100.0,NEAR-CONSTANT
+metformin-pioglitazone,str,0.0,2,No,100.0,NEAR-CONSTANT
+change,str,0.0,2,No,53.8,
+diabetesMed,str,0.0,2,Yes,77.0,
+readmitted,str,0.0,3,NO,53.9,

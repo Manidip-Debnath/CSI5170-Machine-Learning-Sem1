@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this coursework, please cite it as below."
+title: "Predicting 30-Day Hospital Readmission: Model Selection and Hyperparameter Tuning"
+type: software
+authors:
+  - family-names: Debnath
+    given-names: Manidip
+    affiliation: "Oakland University"
+date-released: 2026-11-13
+license: MIT
+repository-code: "https://github.com/Manidip-Debnath/diabetes-readmission-hyperparameter-tuning"
+abstract: "CSI 5170/4170 Machine Learning (Fall 2026), Homework 4: eight classifiers, default vs tuned hyperparameters, on the Diabetes 130-US Hospitals data."

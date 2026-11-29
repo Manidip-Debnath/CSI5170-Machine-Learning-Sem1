@@ -1,0 +1,955 @@
+#### [4]
+All required packages are already installed.
+Python 3.13.17 | Darwin arm64 | /usr/local/bin/python3
+
+#### [5]
+
+#### [6]
+Python 3.13.17 | macOS-26.6-arm64-arm-64bit-Mach-O
+pandas 3.1.1 | numpy 2.5.4 | scikit-learn 1.9.1
+imblearn 0.14.2
+xgboost 3.4.1
+lightgbm 4.7.0
+plotly 7.1.0
+FAST mode: False | outputs -> /Users/manidipdebnath/Downloads/outputs
+
+#### [8]
+Loaded diabetes+130-us+hospitals+for+years+1999-2008/diabetic_data.csv  ->  101,766 rows x 50 columns
+                                                 0          1                2
+encounter_id                               2278392     149190            64410
+patient_nbr                                8222157   55629189         86047875
+race                                     Caucasian  Caucasian  AfricanAmerican
+gender                                      Female     Female           Female
+age                                         [0-10)    [10-20)          [20-30)
+weight                                         NaN        NaN              NaN
+admission_type_id                                6          1                1
+discharge_disposition_id                        25          1                1
+admission_source_id                              1          7                7
+time_in_hospital                                 1          3                2
+payer_code                                     NaN        NaN              NaN
+medical_specialty         Pediatrics-Endocrinology        NaN              NaN
+#### [10]
+Columns with at least one flag: 27 of 50
+                      column  dtype  missing_pct  n_unique         top_value  \
+0               encounter_id  int64          0.0    101766           2278392   
+1                patient_nbr  int64          0.0     71518          88785891   
+2                     weight    str         96.9         9          [75-100)   
+3          medical_specialty    str         49.1        72  InternalMedicine   
+4          number_outpatient  int64          0.0        39                 0   
+5           number_emergency  int64          0.0        33                 0   
+6           number_inpatient  int64          0.0        21                 0   
+7                     diag_1    str          0.0       716               428   
+8                     diag_2    str          0.4       748               276   
+9                     diag_3    str          1.4       789               250   
+10               nateglinide    str          0.0         4                No   
+11            chlorpropamide    str          0.0         4                No   
+12             acetohexamide    str          0.0         2                No   
+13               tolbutamide    str          0.0         2                No   
+14                  acarbose    str          0.0         4                No   
+15                  miglitol    str          0.0         4                No   
+16              troglitazone    str          0.0         2                No   
+17                tolazamide    str          0.0         3                No   
+18                   examide    str          0.0         1                No   
+19               citoglipton    str          0.0         1                No   
+20       glyburide-metformin    str          0.0         4                No   
+21       glipizide-metformin    str          0.0         2                No   
+22  glimepiride-pioglitazone    str          0.0         2                No   
+23   metformin-rosiglitazone    str          0.0         2                No   
+24    metformin-pioglitazone    str          0.0         2                No   
+
+    top_share_pct                           flags  
+0             0.0                              ID  
+1             0.0                              ID  
+2            41.8                    HIGH-MISSING  
+3            28.2  some-missing, HIGH-CARDINALITY  
+4            83.6                          SKEWED  
+5            88.8                          SKEWED  
+6            66.5                          SKEWED  
+7             6.7  some-missing, HIGH-CARDINALITY  
+8             6.7  some-missing, HIGH-CARDINALITY  
+9            11.5  some-missing, HIGH-CARDINALITY  
+10           99.3                   NEAR-CONSTANT  
+11           99.9                   NEAR-CONSTANT  
+12          100.0                   NEAR-CONSTANT  
+13          100.0                   NEAR-CONSTANT  
+14           99.7                   NEAR-CONSTANT  
+15          100.0                   NEAR-CONSTANT  
+16          100.0                   NEAR-CONSTANT  
+17          100.0                   NEAR-CONSTANT  
+18          100.0                   NEAR-CONSTANT  
+19          100.0                   NEAR-CONSTANT  
+20           99.3                   NEAR-CONSTANT  
+21          100.0                   NEAR-CONSTANT  
+22          100.0                   NEAR-CONSTANT  
+23          100.0                   NEAR-CONSTANT  
+24          100.0                   NEAR-CONSTANT  
+#### [11]
+                                finding         value  \
+0                        Rows / columns  101,766 / 50   
+1                Duplicate encounter_id             0   
+2                       Unique patients        71,518   
+3  Rows from patients with >1 encounter         47021   
+4         Max encounters of one patient            40   
+5          Expired / hospice discharges          2423   
+6             Readmitted <30 among them            43   
+7             gender == Unknown/Invalid             3   
+8              Positive rate (<30 days)        11.16%   
+9             Cells with missing values         3.87%   
+
+                                   decision  
+0                                         -  
+1                              none to drop  
+2  repeat patients -> must split by patient  
+3               leak risk with random split  
+4                                         -  
+5             exclude: cannot be readmitted  
+6                     almost never positive  
+7                                      drop  
+8             imbalance -> study techniques  
+9                         impute / category  
+#### [12]
+diag_1 distinct codes: 716 | diag_2: 748 | diag_3: 789
+medical_specialty distinct: 72 | payer_code distinct: 17
+                     skew  max   p99  n_above_p99x3
+time_in_hospital     1.13   14  14.0              0
+num_lab_procedures  -0.24  132  85.0              0
+num_procedures       1.32    6   6.0              0
+num_medications      1.33   81  43.0              0
+number_outpatient    8.83   42   5.0             77
+number_emergency    22.86   76   3.0            123
+number_inpatient     3.61   21   6.0              3
+number_diagnoses    -0.88   16   9.0              0
+#### [15]
+
+#### [16]
+OK: 15 near-constant medication columns confirmed; 8 medication columns kept.
+Rows kept: 99,340 of 101,766  (removed 2,426)
+Feature matrix: 99,340 x 38  (15 numeric, 23 categorical)
+Positive rate: 11.39%
+                             0          1                2
+time_in_hospital             1          3                2
+num_lab_procedures          41         59               11
+num_procedures               0          0                5
+num_medications              1         18               13
+number_outpatient            0          0                2
+number_emergency             0          0                0
+number_inpatient             0          0                1
+number_diagnoses             1          9                6
+age_mid                    5.0       15.0             25.0
+total_prior_visits           0          0                3
+n_meds_active                0          1                1
+n_meds_changed               0          1                0
+lab_per_day               41.0  19.666667              5.5
+meds_per_day               1.0        6.0              6.5
+diag_count_diabetes          1          1                1
+race                 Caucasian  Caucasian  AfricanAmerican
+gender                  Female     Female           Female
+age                     [0-10)    [10-20)          [20-30)
+#### [18]
+
+#### [19]
+  stage                      check   value                 rule status
+0   RAW              missing cells   3.87%               == 0 %   WARN
+1   RAW     columns > 50 % missing       1                 == 0   FAIL
+2   RAW            infinite values       0                 == 0   PASS
+3   RAW           constant columns       2                 == 0   WARN
+4   RAW    duplicate encounter ids       0                 == 0   PASS
+5   RAW  rows from repeat patients   46.2%  needs grouped split   WARN
+6   RAW       target is binary 0/1  [0, 1]      subset of {0,1}   PASS
+7   RAW       minority class share   11.2%      >= 20% balanced   WARN
+#### [22]
+
+#### [23]
+PASS: splits are disjoint by row AND by patient; they cover every row exactly once.
+<pandas.io.formats.style.Styler at 0x11df94980>
+#### [25]
+
+#### [26]
+Encoded feature matrix: train (59605, 159), val (19868, 159), test (19867, 159)  (2.3s)
+                      stage                      check   value  \
+0                       RAW              missing cells   3.87%   
+1                       RAW     columns > 50 % missing       1   
+2                       RAW            infinite values       0   
+3                       RAW           constant columns       2   
+4                       RAW    duplicate encounter ids       0   
+5                       RAW  rows from repeat patients   46.2%   
+6                       RAW       target is binary 0/1  [0, 1]   
+7                       RAW       minority class share   11.2%   
+8   CLEANED+ENCODED (train)              missing cells   0.00%   
+9   CLEANED+ENCODED (train)     columns > 50 % missing       0   
+10  CLEANED+ENCODED (train)            infinite values       0   
+11  CLEANED+ENCODED (train)           constant columns       0   
+12  CLEANED+ENCODED (train)    duplicate encounter ids       0   
+13  CLEANED+ENCODED (train)  rows from repeat patients   45.9%   
+14  CLEANED+ENCODED (train)       target is binary 0/1  [0, 1]   
+15  CLEANED+ENCODED (train)       minority class share   11.4%   
+
+                   rule status  
+0                == 0 %   WARN  
+1                  == 0   FAIL  
+2                  == 0   PASS  
+3                  == 0   WARN  
+4                  == 0   PASS  
+5   needs grouped split   WARN  
+6       subset of {0,1}   PASS  
+7       >= 20% balanced   WARN  
+8                == 0 %   PASS  
+9                  == 0   PASS  
+10                 == 0   PASS  
+11                 == 0   PASS  
+12                 == 0   PASS  
+13  needs grouped split   WARN  
+14      subset of {0,1}   PASS  
+15      >= 20% balanced   WARN  
+#### [28]
+max |train mean| = 0.0 (≈0 by construction)  |  max |val mean| = 0.026
+                    train_mean  val_mean  test_mean
+time_in_hospital           0.0     0.008     -0.003
+num_lab_procedures        -0.0     0.004      0.012
+num_procedures             0.0     0.001     -0.012
+num_medications           -0.0     0.010      0.011
+number_outpatient          0.0    -0.005     -0.017
+number_emergency           0.0     0.002      0.007
+number_inpatient          -0.0     0.009      0.012
+number_diagnoses           0.0     0.011      0.020
+#### [30]
+
+#### [31]
+
+#### [32]
+
+#### [33]
+
+#### [34]
+
+#### [35]
+
+#### [36]
+                              MI
+number_inpatient          0.0130
+total_prior_visits        0.0096
+age_mid                   0.0058
+discharge_disposition_id  0.0053
+number_diagnoses          0.0043
+number_emergency          0.0030
+diag_count_diabetes       0.0028
+n_meds_changed            0.0028
+num_medications           0.0024
+medical_specialty         0.0021
+#### [37]
+
+#### [38]
+
+#### [39]
+Interactive dashboard saved to outputs/dashboard_eda.html
+
+#### [41]
+
+#### [42]
+LogReg  none               PR-AUC 0.202  recall@0.5 0.002  F1@0.5 0.004  bestF1 0.283  (2.3s)
+LogReg  class weights      PR-AUC 0.200  recall@0.5 0.614  F1@0.5 0.276  bestF1 0.281  (2.6s)
+LogReg  under-sample 1:2   PR-AUC 0.200  recall@0.5 0.218  F1@0.5 0.227  bestF1 0.280  (2.3s)
+LogReg  SMOTE 1:2          PR-AUC 0.195  recall@0.5 0.230  F1@0.5 0.232  bestF1 0.274  (2.8s)
+HistGB  none               PR-AUC 0.224  recall@0.5 0.005  F1@0.5 0.011  bestF1 0.285  (3.8s)
+HistGB  class weights      PR-AUC 0.215  recall@0.5 0.567  F1@0.5 0.275  bestF1 0.282  (3.6s)
+HistGB  under-sample 1:2   PR-AUC 0.214  recall@0.5 0.215  F1@0.5 0.236  bestF1 0.281  (3.9s)
+HistGB  SMOTE 1:2          PR-AUC 0.216  recall@0.5 0.010  F1@0.5 0.020  bestF1 0.284  (5.6s)
+
+Imbalance study finished in 28s
+  learner          strategy  pr_auc  roc_auc  recall_at_0_5  precision_at_0_5  \
+0  LogReg              none   0.202    0.667          0.002             0.400   
+1  LogReg     class weights   0.200    0.667          0.614             0.178   
+2  LogReg  under-sample 1:2   0.200    0.666          0.218             0.237   
+3  LogReg         SMOTE 1:2   0.195    0.659          0.230             0.234   
+4  HistGB              none   0.224    0.670          0.005             0.545   
+5  HistGB     class weights   0.215    0.671          0.567             0.181   
+6  HistGB  under-sample 1:2   0.214    0.668          0.215             0.263   
+7  HistGB         SMOTE 1:2   0.216    0.668          0.010             0.411   
+
+   f1_at_0_5  best_f1  best_threshold  fit_seconds  
+0      0.004    0.283           0.131        2.311  
+1      0.276    0.281           0.553        2.620  
+2      0.227    0.280           0.348        2.280  
+3      0.232    0.274           0.356        2.845  
+4      0.011    0.285           0.147        3.768  
+5      0.275    0.282           0.520        3.559  
+6      0.236    0.281           0.373        3.866  
+7      0.020    0.284           0.153        5.555  
+#### [43]
+
+#### [44]
+Best strategy per learner by validation PR-AUC:
+ learner strategy   pr_auc
+ HistGB     none 0.223747
+ LogReg     none 0.201876
+
+Recall at the default 0.5 threshold:
+ learner           HistGB  LogReg
+strategy                        
+SMOTE 1:2          0.010   0.230
+class weights      0.567   0.614
+none               0.005   0.002
+under-sample 1:2   0.215   0.218
+
+#### [47]
+
+#### [49]
+Logistic Regression    acc 0.886 | prec 0.400 | rec 0.002 | F1 0.004 | ROC 0.667 | PR 0.202 | gap -0.004 | 2.5s
+Decision Tree          acc 0.796 | prec 0.155 | rec 0.178 | F1 0.166 | ROC 0.527 | PR 0.121 | gap +0.879 | 3.0s
+Random Forest          acc 0.886 | prec 0.500 | rec 0.000 | F1 0.001 | ROC 0.645 | PR 0.194 | gap +0.806 | 5.2s
+Extra Trees            acc 0.886 | prec 0.500 | rec 0.005 | F1 0.010 | ROC 0.642 | PR 0.191 | gap +0.809 | 6.4s
+HistGradientBoosting   acc 0.886 | prec 0.545 | rec 0.005 | F1 0.011 | ROC 0.670 | PR 0.224 | gap +0.069 | 3.3s
+XGBoost                acc 0.885 | prec 0.399 | rec 0.027 | F1 0.050 | ROC 0.648 | PR 0.202 | gap +0.382 | 2.7s
+LightGBM               acc 0.887 | prec 0.574 | rec 0.014 | F1 0.027 | ROC 0.670 | PR 0.229 | gap +0.162 | 2.5s
+MLP (neural net)       acc 0.836 | prec 0.179 | rec 0.123 | F1 0.146 | ROC 0.584 | PR 0.150 | gap +0.637 | 24.6s
+
+All 8 baselines trained in 0.9 min
+                      accuracy  precision  recall     f1  roc_auc  pr_auc  \
+model                                                                       
+LightGBM                 0.887      0.574   0.014  0.027    0.670   0.229   
+HistGradientBoosting     0.886      0.545   0.005  0.011    0.670   0.224   
+Logistic Regression      0.886      0.400   0.002  0.004    0.667   0.202   
+XGBoost                  0.885      0.399   0.027  0.050    0.648   0.202   
+Random Forest            0.886      0.500   0.000  0.001    0.645   0.194   
+Extra Trees              0.886      0.500   0.005  0.010    0.642   0.191   
+MLP (neural net)         0.836      0.179   0.123  0.146    0.584   0.150   
+Decision Tree            0.796      0.155   0.178  0.166    0.527   0.121   
+
+                        mcc  best_f1  overfit_gap  fit_seconds  
+model                                                           
+LightGBM              0.076    0.281        0.162        2.459  
+HistGradientBoosting  0.045    0.285        0.069        3.287  
+Logistic Regression   0.020    0.283       -0.004        2.457  
+XGBoost               0.079    0.267        0.382        2.745  
+Random Forest         0.012    0.265        0.806        5.225  
+Extra Trees           0.042    0.262        0.809        6.416  
+MLP (neural net)      0.059    0.229        0.637       24.616  
+Decision Tree         0.050    0.205        0.879        2.961  
+#### [50]
+
+#### [51]
+                      pr_auc  roc_auc  recall     f1  overfit_gap  \
+model                                                               
+LightGBM               0.229    0.670   0.014  0.027        0.162   
+HistGradientBoosting   0.224    0.670   0.005  0.011        0.069   
+XGBoost                0.202    0.648   0.027  0.050        0.382   
+Logistic Regression    0.202    0.667   0.002  0.004       -0.004   
+Random Forest          0.194    0.645   0.000  0.001        0.806   
+Extra Trees            0.191    0.642   0.005  0.010        0.809   
+MLP (neural net)       0.150    0.584   0.123  0.146        0.637   
+Decision Tree          0.121    0.527   0.178  0.166        0.879   
+
+                      fit_seconds  \
+model                               
+LightGBM                    2.459   
+HistGradientBoosting        3.287   
+XGBoost                     2.745   
+Logistic Regression         2.457   
+Random Forest               5.225   
+Extra Trees                 6.416   
+MLP (neural net)           24.616   
+Decision Tree               2.961   
+
+                                      strengths / weaknesses (computed)  
+model                                                                    
+LightGBM              misses almost every readmission at 0.5; over-f...  
+HistGradientBoosting  misses almost every readmission at 0.5; very fast  
+XGBoost               misses almost every readmission at 0.5; severe...  
+Logistic Regression   misses almost every readmission at 0.5; well g...  
+Random Forest         misses almost every readmission at 0.5; severe...  
+Extra Trees           misses almost every readmission at 0.5; severe...  
+MLP (neural net)                                    severe over-fitting  
+Decision Tree                            severe over-fitting; very fast  
+#### [54]
+
+#### [55]
+Notes: randint(a, b) = integer uniform on [a, b);  loguniform(a, b) = log-uniform;  uniform(loc, scale) = uniform on [loc, loc+scale]
+                   model             search           parameter  \
+0    Logistic Regression               grid                   C   
+1    Logistic Regression               grid             penalty   
+2    Logistic Regression               grid        class_weight   
+3    Logistic Regression               grid              solver   
+4          Decision Tree               grid           max_depth   
+5          Decision Tree               grid    min_samples_leaf   
+6          Decision Tree               grid        class_weight   
+7          Decision Tree               grid           ccp_alpha   
+8          Random Forest  random (14 draws)        n_estimators   
+9          Random Forest  random (14 draws)           max_depth   
+10         Random Forest  random (14 draws)    min_samples_leaf   
+11         Random Forest  random (14 draws)        max_features   
+12         Random Forest  random (14 draws)        class_weight   
+13           Extra Trees  random (14 draws)        n_estimators   
+14           Extra Trees  random (14 draws)           max_depth   
+15           Extra Trees  random (14 draws)    min_samples_leaf   
+16           Extra Trees  random (14 draws)        max_features   
+17           Extra Trees  random (14 draws)        class_weight   
+18  HistGradientBoosting  random (60 draws)       learning_rate   
+19  HistGradientBoosting  random (60 draws)            max_iter   
+20  HistGradientBoosting  random (60 draws)           max_depth   
+21  HistGradientBoosting  random (60 draws)      max_leaf_nodes   
+22  HistGradientBoosting  random (60 draws)   l2_regularization   
+23  HistGradientBoosting  random (60 draws)    min_samples_leaf   
+24  HistGradientBoosting  random (60 draws)        class_weight   
+25               XGBoost  random (60 draws)        n_estimators   
+26               XGBoost  random (60 draws)       learning_rate   
+27               XGBoost  random (60 draws)           max_depth   
+28               XGBoost  random (60 draws)           subsample   
+29               XGBoost  random (60 draws)    colsample_bytree   
+30               XGBoost  random (60 draws)    min_child_weight   
+31               XGBoost  random (60 draws)          reg_lambda   
+32               XGBoost  random (60 draws)    scale_pos_weight   
+33              LightGBM  random (60 draws)        n_estimators   
+34              LightGBM  random (60 draws)       learning_rate   
+35              LightGBM  random (60 draws)          num_leaves   
+36              LightGBM  random (60 draws)   min_child_samples   
+37              LightGBM  random (60 draws)           subsample   
+38              LightGBM  random (60 draws)      subsample_freq   
+39              LightGBM  random (60 draws)    colsample_bytree   
+40              LightGBM  random (60 draws)          reg_lambda   
+41              LightGBM  random (60 draws)        class_weight   
+42      MLP (neural net)  random (12 draws)  hidden_layer_sizes   
+43      MLP (neural net)  random (12 draws)               alpha   
+44      MLP (neural net)  random (12 draws)  learning_rate_init   
+45      MLP (neural net)  random (12 draws)          batch_size   
+46      MLP (neural net)  random (12 draws)      early_stopping   
+
+                           range  
+0      [0.001, 0.01, 0.1, 1, 10]  
+1                   ['l1', 'l2']  
+2             [None, 'balanced']  
+3                  ['liblinear']  
+4              [3, 5, 8, 12, 20]  
+5         [1, 20, 100, 300, 600]  
+6             [None, 'balanced']  
+7    [0.0, 0.0005, 0.002, 0.005]  
+8          randint(100.0, 260.0)  
+9            [6, 10, 14, 20, 30]  
+10            randint(1.0, 40.0)  
+11         ['sqrt', 'log2', 0.3]  
+12  [None, 'balanced_subsample']  
+13         randint(100.0, 300.0)  
+14             [8, 12, 18, None]  
+15            randint(1.0, 40.0)  
+16         ['sqrt', 'log2', 0.3]  
+17  [None, 'balanced_subsample']  
+18         loguniform(0.02, 0.3)  
+19         randint(100.0, 400.0)  
+20               [None, 3, 5, 8]  
+21           randint(15.0, 64.0)  
+22       loguniform(0.001, 10.0)  
+23          randint(20.0, 200.0)  
+24            [None, 'balanced']  
+25         randint(100.0, 400.0)  
+26         loguniform(0.02, 0.3)  
+27             randint(3.0, 9.0)  
+28             uniform(0.6, 0.4)  
+29             uniform(0.5, 0.5)  
+30            randint(1.0, 10.0)  
+31        loguniform(0.01, 10.0)  
+32                 [1, 3, 6, 10]  
+33         randint(100.0, 400.0)  
+34         loguniform(0.02, 0.3)  
+35          randint(15.0, 100.0)  
+36          randint(10.0, 150.0)  
+37             uniform(0.6, 0.4)  
+38                           [1]  
+39             uniform(0.5, 0.5)  
+40        loguniform(0.01, 10.0)  
+41            [None, 'balanced']  
+42     [(64,), (128,), (64, 32)]  
+43          loguniform(0.0, 0.1)  
+44      loguniform(0.0001, 0.01)  
+45                    [128, 256]  
+46                        [True]  
+#### [56]
+Tuning data: 59,605 rows (100% of the training set), 42,043 patients, positive rate 11.39%
+Logistic Regression    grid    20 configs x 3 folds =   60 fits | best searched CV PR-AUC 0.1898 | default CV PR-AUC 0.1894 -> searched config wins |    184s
+Decision Tree          grid   200 configs x 3 folds =  600 fits | best searched CV PR-AUC 0.2032 | default CV PR-AUC 0.1205 -> searched config wins |    702s
+Random Forest          random  14 configs x 3 folds =   42 fits | best searched CV PR-AUC 0.2234 | default CV PR-AUC 0.1987 -> searched config wins |    251s
+Extra Trees            random  14 configs x 3 folds =   42 fits | best searched CV PR-AUC 0.2233 | default CV PR-AUC 0.1881 -> searched config wins |    353s
+HistGradientBoosting   random  60 configs x 3 folds =  180 fits | best searched CV PR-AUC 0.2225 | default CV PR-AUC 0.2217 -> searched config wins |    354s
+XGBoost                random  60 configs x 3 folds =  180 fits | best searched CV PR-AUC 0.2256 | default CV PR-AUC 0.1960 -> searched config wins |    377s
+LightGBM               random  60 configs x 3 folds =  180 fits | best searched CV PR-AUC 0.2239 | default CV PR-AUC 0.2203 -> searched config wins |    363s
+MLP (neural net)       random  12 configs x 3 folds =   36 fits | best searched CV PR-AUC 0.1963 | default CV PR-AUC 0.1446 -> searched config wins |     99s
+
+Total tuning time: 44.7 min
+
+#### [57]
+                                                  best hyper-parameters
+Logistic Regression   {"C": 10, "class_weight": null, "penalty": "l1...
+Decision Tree         {"ccp_alpha": 0.0, "class_weight": null, "max_...
+Random Forest         {"class_weight": null, "max_depth": 10, "max_f...
+Extra Trees           {"class_weight": null, "max_depth": 12, "max_f...
+HistGradientBoosting  {"class_weight": null, "l2_regularization": 0....
+XGBoost               {"colsample_bytree": 0.78668, "learning_rate":...
+LightGBM              {"class_weight": null, "colsample_bytree": 0.7...
+MLP (neural net)      {"alpha": 0.01383, "batch_size": 128, "early_s...
+#### [58]
+Logistic Regression    PR-AUC 0.2017 (CV 0.1898, searched) | ROC 0.6667 | best-F1 0.2818 @thr 0.134 | refit 9.2s
+Decision Tree          PR-AUC 0.1997 (CV 0.2032, searched) | ROC 0.6531 | best-F1 0.2758 @thr 0.161 | refit 2.8s
+Random Forest          PR-AUC 0.2213 (CV 0.2234, searched) | ROC 0.6718 | best-F1 0.2850 @thr 0.126 | refit 10.6s
+Extra Trees            PR-AUC 0.2323 (CV 0.2233, searched) | ROC 0.6755 | best-F1 0.2889 @thr 0.139 | refit 24.4s
+HistGradientBoosting   PR-AUC 0.2251 (CV 0.2225, searched) | ROC 0.6721 | best-F1 0.2841 @thr 0.141 | refit 2.9s
+XGBoost                PR-AUC 0.2312 (CV 0.2256, searched) | ROC 0.6768 | best-F1 0.2862 @thr 0.129 | refit 4.0s
+LightGBM               PR-AUC 0.2261 (CV 0.2239, searched) | ROC 0.6754 | best-F1 0.2831 @thr 0.144 | refit 3.4s
+MLP (neural net)       PR-AUC 0.1957 (CV 0.1963, searched) | ROC 0.6658 | best-F1 0.2769 @thr 0.143 | refit 4.9s
+
+Refits done in 1.1 min
+
+#### [59]
+                      baseline PR-AUC  tuned PR-AUC  Δ PR-AUC  \
+model                                                           
+Extra Trees                    0.1915        0.2323    0.0408   
+XGBoost                        0.2020        0.2312    0.0292   
+LightGBM                       0.2295        0.2261   -0.0034   
+HistGradientBoosting           0.2237        0.2251    0.0014   
+Random Forest                  0.1944        0.2213    0.0269   
+Logistic Regression            0.2019        0.2017   -0.0002   
+Decision Tree                  0.1212        0.1997    0.0785   
+MLP (neural net)               0.1500        0.1957    0.0457   
+
+                      baseline ROC-AUC  tuned ROC-AUC  baseline best-F1  \
+model                                                                     
+Extra Trees                     0.6419         0.6755            0.2623   
+XGBoost                         0.6480         0.6768            0.2670   
+LightGBM                        0.6701         0.6754            0.2812   
+HistGradientBoosting            0.6703         0.6721            0.2849   
+Random Forest                   0.6445         0.6718            0.2655   
+Logistic Regression             0.6670         0.6667            0.2826   
+Decision Tree                   0.5266         0.6531            0.2045   
+MLP (neural net)                0.5844         0.6658            0.2285   
+
+                      tuned best-F1  Δ best-F1  baseline recall@0.5  \
+model                                                                 
+Extra Trees                  0.2889     0.0266               0.0053   
+XGBoost                      0.2862     0.0192               0.0270   
+LightGBM                     0.2831     0.0018               0.0137   
+HistGradientBoosting         0.2841    -0.0007               0.0053   
+Random Forest                0.2850     0.0196               0.0004   
+Logistic Regression          0.2818    -0.0008               0.0018   
+Decision Tree                0.2758     0.0713               0.1776   
+MLP (neural net)             0.2769     0.0483               0.1228   
+
+                      tuned recall@0.5  baseline fit s  tuned fit s  search s  
+model                                                                          
+Extra Trees                     0.0044          6.4156      24.3851  352.6057  
+XGBoost                         0.0119          2.7453       3.9937  376.6557  
+LightGBM                        0.0053          2.4590       3.4371  362.5899  
+HistGradientBoosting            0.0084          3.2868       2.8628  353.7815  
+Random Forest                   0.0018          5.2251      10.5760  250.8890  
+Logistic Regression             0.0018          2.4568       9.1595  184.2407  
+Decision Tree                   0.0000          2.9608       2.8430  701.5362  
+MLP (neural net)                0.0000         24.6155       4.9368   98.8020  
+#### [61]
+                          not readmitted  readmitted  positive share
+original training set              52817        6788           0.114
+after under-sampling 1:2           13576        6788           0.333
+after SMOTE 1:2                    52817       26408           0.333
+#### [62]
+Extra Trees            + under-sampling 1:2   PR-AUC 0.2204 | best-F1 0.2868 | 9s
+Extra Trees            + SMOTE 1:2            PR-AUC 0.2110 | best-F1 0.2835 | 33s
+XGBoost                + under-sampling 1:2   PR-AUC 0.2167 | best-F1 0.2847 | 3s
+XGBoost                + SMOTE 1:2            PR-AUC 0.2145 | best-F1 0.2852 | 7s
+LightGBM               + under-sampling 1:2   PR-AUC 0.2173 | best-F1 0.2899 | 3s
+LightGBM               + SMOTE 1:2            PR-AUC 0.2218 | best-F1 0.2884 | 4s
+Best resampled variant: LightGBM + SMOTE 1:2 (it is carried into the main comparison in sections 12-13)
+
+Largest best-F1 difference between strategies for any model: 0.0068
+DECISION: resampling brings no meaningful gain over class weights + a tuned threshold (best-F1 differences < 0.01), so the main pipeline keeps class weights as a tunable hyper-parameter and the threshold tuned on validation; resampling is reported here as evidence.
+         model                              strategy  pr_auc  roc_auc  \
+0  Extra Trees  class weights / threshold (as tuned)  0.2323   0.6755   
+1  Extra Trees                  + under-sampling 1:2  0.2204   0.6729   
+2  Extra Trees                           + SMOTE 1:2  0.2110   0.6684   
+3      XGBoost  class weights / threshold (as tuned)  0.2312   0.6768   
+4      XGBoost                  + under-sampling 1:2  0.2167   0.6725   
+5      XGBoost                           + SMOTE 1:2  0.2145   0.6675   
+6     LightGBM  class weights / threshold (as tuned)  0.2261   0.6754   
+7     LightGBM                  + under-sampling 1:2  0.2173   0.6716   
+8     LightGBM                           + SMOTE 1:2  0.2218   0.6755   
+
+   best_f1  recall_at_best_f1  fit_seconds  
+0   0.2889             0.4653      24.3851  
+1   0.2868             0.5250       8.7866  
+2   0.2835             0.5241      32.9489  
+3   0.2862             0.4989       3.9937  
+4   0.2847             0.4653       2.7563  
+5   0.2852             0.4609       6.6303  
+6   0.2831             0.4238       3.4371  
+7   0.2899             0.4565       2.8985  
+8   0.2884             0.5475       4.4851  
+#### [63]
+                                  search  configs  best_cv_pr_auc   seconds  \
+0        GridSearchCV (all combinations)      200          0.2032  701.5362   
+1  RandomizedSearchCV (25 % of the grid)       50          0.2018  175.4944   
+
+   share_of_grid_best  
+0              1.0000  
+1              0.9929  
+#### [64]
+
+#### [65]
+                  model                                             config  \
+0   Logistic Regression  C=10, class_weight=None, penalty=l1, solver=li...   
+1   Logistic Regression  C=10, class_weight=None, penalty=l2, solver=li...   
+2   Logistic Regression  C=1, class_weight=None, penalty=l2, solver=lib...   
+0         Decision Tree  ccp_alpha=0.0, class_weight=None, max_depth=8,...   
+1         Decision Tree  ccp_alpha=0.0, class_weight=None, max_depth=12...   
+2         Decision Tree  ccp_alpha=0.0, class_weight=None, max_depth=20...   
+0         Random Forest  class_weight=None, max_depth=10, max_features=...   
+1         Random Forest  class_weight=None, max_depth=10, max_features=...   
+2         Random Forest  class_weight=None, max_depth=14, max_features=...   
+0           Extra Trees  class_weight=None, max_depth=12, max_features=...   
+1           Extra Trees  class_weight=None, max_depth=18, max_features=...   
+2           Extra Trees  class_weight=None, max_depth=12, max_features=...   
+0  HistGradientBoosting  class_weight=None, l2_regularization=0.488, le...   
+1  HistGradientBoosting  class_weight=None, l2_regularization=0.311, le...   
+2  HistGradientBoosting  class_weight=None, l2_regularization=0.146, le...   
+0               XGBoost  colsample_bytree=0.787, learning_rate=0.028, m...   
+1               XGBoost  colsample_bytree=0.652, learning_rate=0.031, m...   
+2               XGBoost  colsample_bytree=0.523, learning_rate=0.055, m...   
+0              LightGBM  class_weight=None, colsample_bytree=0.73, lear...   
+1              LightGBM  class_weight=None, colsample_bytree=0.532, lea...   
+2              LightGBM  class_weight=balanced, colsample_bytree=0.713,...   
+0      MLP (neural net)  alpha=0.014, batch_size=128, early_stopping=Tr...   
+1      MLP (neural net)  alpha=0.002, batch_size=128, early_stopping=Tr...   
+2      MLP (neural net)  alpha=0.0, batch_size=256, early_stopping=True...   
+
+   mean_test_ap  std_test_ap  mean_test_roc_auc  mean_test_f1  mean_fit_time  
+0        0.1898       0.0051             0.6493        0.0021         7.9303  
+1        0.1898       0.0051             0.6492        0.0021         1.9948  
+2        0.1897       0.0050             0.6494        0.0021         2.1878  
+0        0.2032       0.0016             0.6501        0.0000         1.8141  
+1        0.2018       0.0016             0.6457        0.0000         2.1477  
+2        0.2018       0.0016             0.6458        0.0000         2.1003  
+0        0.2234       0.0007             0.6644        0.0122        14.0213  
+1        0.2230       0.0022             0.6644        0.0116        11.2872  
+2        0.2228       0.0025             0.6653        0.0050        23.1724  
+0        0.2233       0.0052             0.6649        0.0053        28.8519  
+1        0.2201       0.0053             0.6599        0.0062        28.9224  
+2        0.2198       0.0046             0.6632        0.0111        17.2594  
+0        0.2225       0.0045             0.6655        0.0198         2.5940  
+1        0.2218       0.0036             0.6658        0.0107         3.4377  
+2        0.2207       0.0037             0.6659        0.0158         3.3207  
+0        0.2256       0.0029             0.6691        0.0229         3.6387  
+1        0.2241       0.0036             0.6703        0.1694         3.6886  
+2        0.2239       0.0026             0.6689        0.0164         3.1375  
+0        0.2239       0.0008             0.6680        0.0184         2.6784  
+1        0.2238       0.0030             0.6660        0.0241         2.3909  
+2        0.2223       0.0028             0.6654        0.2782         2.7534  
+0        0.1963       0.0076             0.6518        0.0026         3.3459  
+1        0.1951       0.0085             0.6511        0.0012         3.7011  
+2        0.1948       0.0062             0.6521        0.0032         2.4672  
+#### [67]
+Tuning beat the library defaults on the CV criterion for 8 of 8 models (mean gain +0.0286 PR-AUC; LightGBM +0.0036).
+Note: the best-of-N searched score is optimistically biased (winner's curse); the validation/test comparisons in sections 10 and 13 are the unbiased view.
+                      default CV PR-AUC  best searched CV PR-AUC    gain  \
+model                                                                      
+Logistic Regression              0.1894                   0.1898  0.0004   
+Decision Tree                    0.1205                   0.2032  0.0827   
+Random Forest                    0.1987                   0.2234  0.0247   
+Extra Trees                      0.1881                   0.2233  0.0352   
+HistGradientBoosting             0.2217                   0.2225  0.0007   
+XGBoost                          0.1960                   0.2256  0.0296   
+LightGBM                         0.2203                   0.2239  0.0036   
+MLP (neural net)                 0.1446                   0.1963  0.0517   
+
+                      gain (%)  fold-SD of best  searched beats default  
+model                                                                    
+Logistic Regression     0.2157           0.0051                    True  
+Decision Tree          68.6594           0.0016                    True  
+Random Forest          12.4058           0.0007                    True  
+Extra Trees            18.7064           0.0052                    True  
+HistGradientBoosting    0.3307           0.0045                    True  
+XGBoost                15.0979           0.0029                    True  
+LightGBM                1.6442           0.0008                    True  
+MLP (neural net)       35.7277           0.0076                    True  
+#### [69]
+
+#### [70]
+Ensemble members: ['Extra Trees', 'XGBoost', 'LightGBM']
+                         threshold  accuracy  precision  recall     f1  \
+model                                                                    
+Ensemble (avg of top 3)      0.136     0.737      0.207   0.464  0.286   
+Extra Trees                  0.139     0.739      0.209   0.465  0.289   
+XGBoost                      0.129     0.717      0.201   0.499  0.286   
+LightGBM                     0.144     0.755      0.212   0.424  0.283   
+HistGradientBoosting         0.141     0.753      0.212   0.430  0.284   
+LightGBM + SMOTE 1:2         0.129     0.692      0.196   0.548  0.288   
+Random Forest                0.126     0.709      0.198   0.510  0.285   
+Logistic Regression          0.134     0.702      0.194   0.513  0.282   
+Decision Tree                0.161     0.766      0.213   0.391  0.276   
+MLP (neural net)             0.143     0.663      0.183   0.567  0.277   
+
+                         roc_auc  pr_auc    mcc  recall_at_top10  \
+model                                                              
+Ensemble (avg of top 3)    0.679   0.235  0.172            0.245   
+Extra Trees                0.676   0.232  0.175            0.238   
+XGBoost                    0.677   0.231  0.172            0.242   
+LightGBM                   0.675   0.226  0.168            0.243   
+HistGradientBoosting       0.672   0.225  0.169            0.236   
+LightGBM + SMOTE 1:2       0.676   0.222  0.176            0.233   
+Random Forest              0.672   0.221  0.170            0.230   
+Logistic Regression        0.667   0.202  0.166            0.214   
+Decision Tree              0.653   0.200  0.160            0.214   
+MLP (neural net)           0.666   0.196  0.161            0.212   
+
+                         cost_per_1000  
+model                                   
+Ensemble (avg of top 3)        497.634  
+Extra Trees                    501.309  
+XGBoost                        498.993  
+LightGBM                       501.611  
+HistGradientBoosting           500.151  
+LightGBM + SMOTE 1:2           499.446  
+Random Forest                  506.845  
+Logistic Regression            513.640  
+Decision Tree                  508.003  
+MLP (neural net)               515.553  
+#### [71]
+Model: Extra Trees   threshold (max-F1 on validation) = 0.139
+Confusion matrix:  TN=13,631  FP=3,974  FN=1,210  TP=1,053
+Accuracy  = (TP+TN)/(all)        = (1,053+13,631)/19,868 = 0.7391
+Precision = TP/(TP+FP)           = 1,053/(1,053+3,974) = 0.2095
+Recall    = TP/(TP+FN)           = 1,053/(1,053+1,210) = 0.4653
+F1        = 2PR/(P+R)            = 0.2889
+-> hand calculation matches scikit-learn.  Note the base rate: always predicting 'no' would give accuracy 0.886 with recall 0, which is why accuracy alone is not used to choose a model.
+
+#### [72]
+
+#### [73]
+
+#### [74]
+
+#### [75]
+
+#### [76]
+Highest validation PR-AUC (all candidates): Ensemble (avg of top 3) (0.2347) | best single model: Extra Trees (0.2323)
+Bootstrap standard error of that score: 0.0092  ->  models within one SE: ['Extra Trees', 'XGBoost', 'LightGBM', 'HistGradientBoosting']
+One-standard-error rule picks the CHEAPEST of them: HistGradientBoosting  (PR-AUC 0.2251, search+fit 357s)
+                         pr_auc  roc_auc     f1  fit_seconds  search_seconds  \
+model                                                                          
+Ensemble (avg of top 3)   0.235    0.679  0.286          NaN             NaN   
+Extra Trees               0.232    0.676  0.289       24.385         352.606   
+XGBoost                   0.231    0.677  0.286        3.994         376.656   
+LightGBM                  0.226    0.675  0.283        3.437         362.590   
+HistGradientBoosting      0.225    0.672  0.284        2.863         353.781   
+LightGBM + SMOTE 1:2      0.222    0.676  0.288        4.485         362.590   
+Random Forest             0.221    0.672  0.285       10.576         250.889   
+Logistic Regression       0.202    0.667  0.282        9.159         184.241   
+Decision Tree             0.200    0.653  0.276        2.843         701.536   
+MLP (neural net)          0.196    0.666  0.277        4.937          98.802   
+
+                          total_s  
+model                              
+Ensemble (avg of top 3)  1123.667  
+Extra Trees               376.991  
+XGBoost                   380.649  
+LightGBM                  366.027  
+HistGradientBoosting      356.644  
+LightGBM + SMOTE 1:2      367.075  
+Random Forest             261.465  
+Logistic Regression       193.400  
+Decision Tree             704.379  
+MLP (neural net)          103.739  
+#### [78]
+Test set: 19,867 encounters, 2,263 readmitted (11.39%).  Evaluated 18 model versions.
+                                 threshold  accuracy  precision  recall  \
+model                                                                     
+Ensemble (avg of top 3) [tuned]      0.136     0.735      0.204   0.455   
+LightGBM [tuned]                     0.144     0.754      0.208   0.410   
+XGBoost [tuned]                      0.129     0.716      0.199   0.494   
+HistGradientBoosting [tuned]         0.141     0.753      0.208   0.415   
+Extra Trees [tuned]                  0.139     0.735      0.203   0.454   
+Random Forest [tuned]                0.126     0.706      0.194   0.502   
+HistGradientBoosting [baseline]      0.147     0.765      0.214   0.396   
+LightGBM [baseline]                  0.140     0.746      0.206   0.430   
+LightGBM + SMOTE 1:2 [tuned]         0.129     0.690      0.191   0.530   
+Decision Tree [tuned]                0.161     0.764      0.206   0.378   
+XGBoost [baseline]                   0.111     0.654      0.179   0.565   
+Random Forest [baseline]             0.160     0.720      0.187   0.436   
+Logistic Regression [tuned]          0.134     0.699      0.188   0.493   
+Logistic Regression [baseline]       0.131     0.692      0.186   0.503   
+Extra Trees [baseline]               0.140     0.655      0.171   0.526   
+MLP (neural net) [tuned]             0.143     0.657      0.178   0.558   
+MLP (neural net) [baseline]          0.015     0.499      0.133   0.613   
+Decision Tree [baseline]             0.000     0.114      0.114   1.000   
+
+                                    f1  roc_auc  pr_auc    mcc  \
+model                                                            
+Ensemble (avg of top 3) [tuned]  0.281    0.671   0.235  0.165   
+LightGBM [tuned]                 0.276    0.669   0.231  0.159   
+XGBoost [tuned]                  0.284    0.669   0.231  0.169   
+HistGradientBoosting [tuned]     0.277    0.665   0.228  0.161   
+Extra Trees [tuned]              0.281    0.664   0.228  0.164   
+Random Forest [tuned]            0.280    0.662   0.227  0.164   
+HistGradientBoosting [baseline]  0.278    0.662   0.226  0.163   
+LightGBM [baseline]              0.278    0.664   0.225  0.161   
+LightGBM + SMOTE 1:2 [tuned]     0.280    0.668   0.224  0.165   
+Decision Tree [tuned]            0.267    0.646   0.206  0.150   
+XGBoost [baseline]               0.271    0.655   0.205  0.153   
+Random Forest [baseline]         0.262    0.643   0.204  0.139   
+Logistic Regression [tuned]      0.272    0.653   0.195  0.152   
+Logistic Regression [baseline]   0.271    0.653   0.194  0.151   
+Extra Trees [baseline]           0.258    0.639   0.190  0.132   
+MLP (neural net) [tuned]         0.270    0.653   0.190  0.151   
+MLP (neural net) [baseline]      0.218    0.571   0.144  0.062   
+Decision Tree [baseline]         0.205    0.532   0.123  0.000   
+
+                                 recall_at_top10  
+model                                             
+Ensemble (avg of top 3) [tuned]            0.247  
+LightGBM [tuned]                           0.244  
+XGBoost [tuned]                            0.243  
+HistGradientBoosting [tuned]               0.240  
+Extra Trees [tuned]                        0.239  
+Random Forest [tuned]                      0.231  
+HistGradientBoosting [baseline]            0.237  
+LightGBM [baseline]                        0.236  
+LightGBM + SMOTE 1:2 [tuned]               0.237  
+Decision Tree [tuned]                      0.219  
+XGBoost [baseline]                         0.217  
+Random Forest [baseline]                   0.226  
+Logistic Regression [tuned]                0.204  
+Logistic Regression [baseline]             0.204  
+Extra Trees [baseline]                     0.208  
+MLP (neural net) [tuned]                   0.207  
+MLP (neural net) [baseline]                0.142  
+Decision Tree [baseline]                   0.142  
+#### [79]
+
+#### [80]
+Bootstrap (200 patient-cluster resamples) took 6s
+                                         estimate    2.5%   97.5%
+pr_auc  HistGradientBoosting [baseline]    0.2257  0.2080  0.2493
+        HistGradientBoosting [tuned]       0.2279  0.2093  0.2505
+        Ensemble (avg of top 3) [tuned]    0.2350  0.2167  0.2566
+roc_auc HistGradientBoosting [baseline]    0.6625  0.6482  0.6757
+        HistGradientBoosting [tuned]       0.6648  0.6510  0.6773
+        Ensemble (avg of top 3) [tuned]    0.6705  0.6569  0.6830
+f1      HistGradientBoosting [baseline]    0.2777  0.2600  0.2947
+        HistGradientBoosting [tuned]       0.2772  0.2575  0.2933
+        Ensemble (avg of top 3) [tuned]    0.2814  0.2620  0.2985
+#### [81]
+Tuning gain for HistGradientBoosting on TEST: ΔPR-AUC = +0.0022   95% CI [-0.0034, +0.0072]  ->  NOT distinguishable from 0 (within sampling noise)
+HistGradientBoosting [tuned] − Ensemble (avg of top 3) [tuned]: ΔPR-AUC -0.0068  95% CI [-0.0123, -0.0013]  ->  different
+
+#### [82]
+
+#### [83]
+Permutation importance took 6s
+                     feature    mean     std
+19  discharge_disposition_id  0.0534  0.0018
+6           number_inpatient  0.0520  0.0065
+21                payer_code  0.0100  0.0024
+8                    age_mid  0.0056  0.0021
+22         medical_specialty  0.0055  0.0025
+37                   insulin  0.0047  0.0007
+28                diag_2_grp  0.0045  0.0016
+7           number_diagnoses  0.0044  0.0026
+13              meds_per_day  0.0031  0.0016
+20       admission_source_id  0.0030  0.0007
+#### [84]
+                          n  base_rate  recall  flagged_share  pr_auc  roc_auc
+group                                                                         
+race=AfricanAmerican   3758      0.108   0.420          0.233   0.223    0.663
+race=Caucasian        14826      0.117   0.422          0.232   0.232    0.662
+race=Hispanic           378      0.114   0.512          0.235   0.299    0.763
+race=Missing            463      0.080   0.162          0.093   0.173    0.682
+race=Other              328      0.104   0.265          0.149   0.174    0.601
+gender=Female         10531      0.115   0.413          0.229   0.230    0.664
+gender=Male            9336      0.113   0.418          0.225   0.227    0.665
+age=<40                1214      0.106   0.504          0.206   0.284    0.729
+age=40-59              5329      0.100   0.417          0.188   0.242    0.682
+age=60-79              9516      0.117   0.422          0.240   0.223    0.656
+age=80+                3808      0.129   0.377          0.257   0.212    0.616
+#### [85]
+Saved: ['analysis_summary.md', 'baseline_validation.csv', 'baseline_vs_tuned_validation.csv', 'best_hyperparameters.csv', 'cv_default_vs_tuned.csv', 'dashboard_eda.html', 'final_model.joblib', 'imbalance_study.csv', 'postmortem_columns.csv', 'resampling_on_tuned.csv', 'search_spaces.csv', 'split_encounter_ids.json', 'test_results.csv', 'top_configurations.csv', 'tuned_validation.csv', 'tuned_validation_at_best_f1.csv']
+
+#### [87]
+
+### 14.1 How did tuning affect performance?
+* Tuning improved validation PR-AUC for **6 of 8** models. The largest gain was **Decision Tree** (+0.079); the smallest (or negative) was **LightGBM** (-0.003).
+* Average gain by model family (Δ PR-AUC / Δ best-F1): **single tree** +0.079 / +0.071; **neural net** +0.046 / +0.048; **bagging** +0.034 / +0.023; **boosting** +0.009 / +0.007; **linear** -0.000 / -0.001.
+  High-variance learners (single tree, bagging, MLP) are the ones that can be *regularised* by tuning; models that were already regularised (logistic regression, defaults of boosting) have little to gain.
+* Models that did **not** improve (Logistic Regression, LightGBM): their default settings were already close to optimal, the search ran on the whole training set, and the CV spread in Fig. 12 shows that many configurations are statistically tied — so these changes are within noise, not proof that tuning 'hurts'.
+* Mean recall at the default 0.5 threshold is **0.04** for the baselines and **0.00** for the tuned models. Either way it is near zero, because with only ~11 % positives almost no patient reaches probability 0.5 (class weights change this only if they were selected); with the threshold tuned on validation the models operate at a far better precision/recall balance than any default.
+* On the held-out test set the chosen model **HistGradientBoosting** reached PR-AUC **0.228** (95 % patient-cluster CI 0.209–0.250) versus **0.226** for its untuned baseline, ROC-AUC 0.665, recall 0.42 and precision 0.21 at the validation-chosen threshold.
+  A random classifier has PR-AUC ≈ 0.114, so the model is clearly informative — but absolute scores are modest, which is typical for readmission prediction from administrative data.
+* On the test set the best **untuned** model (HistGradientBoosting) already reaches PR-AUC **0.226**, versus **0.228** for the tuned HistGradientBoosting: tuning mostly let weaker or high-variance models **catch up** with strong defaults; it did not raise the ceiling.
+* For the chosen model itself, tuning changed test PR-AUC by **+0.002** (0.226 → 0.228). The paired patient-cluster bootstrap interval of this difference includes 0 (95 % CI -0.003 to +0.007), so it is neither a reliable gain nor a loss: the default configuration of this model was already near the optimum. The value of the search is the evidence it provides (many configurations are statistically tied) and the large gains for the weaker models, not a higher score for the winner.
+* **Evidence on the tuning criterion (§11a).** On the 3-fold patient-grouped CV used for the search (whole training set), the best searched configuration beat the library defaults for **8 of 8** models, including the chosen **HistGradientBoosting** (+0.0007 PR-AUC, +0.3 %); mean gain +0.0286. Best-of-N CV scores are optimistically biased, so the held-out validation/test numbers above are the unbiased comparison; they show the same ordering (large gains for trees, bagging and MLP; near-zero for already-regularised boosters).
+* Permutation importance on the validation set ranks `discharge_disposition_id`, `number_inpatient`, `payer_code` as the strongest predictors, in line with the exploratory plots (§7): where the patient goes next and how often they were hospitalised before matter most.
+
+### 14.2 Accuracy vs computational cost
+* Best single model on validation: **Extra Trees** (PR-AUC 0.232, fit 24s, search 353s).
+  Cheapest single model within one standard error (0.0092) of it: **HistGradientBoosting** (PR-AUC 0.225, fit 3s, search 354s).
+* Total search time across all 8 models: **44.7 min** on 59,605 rows with 3-fold grouped CV; the grid-vs-random experiment shows that evaluating a quarter of the grid reached **99.3 %** of the exhaustive optimum (§11).
+* The running-best curves (Fig. 12) flatten after a handful of configurations: **most of the benefit of tuning arrives early**, the rest is diminishing returns.
+
+### 14.3 Model recommendation
+1. **Primary model: HistGradientBoosting.** Rule (one-standard-error): the cheapest single model whose validation PR-AUC lies within one bootstrap standard error (0.0092) of the best single model (Extra Trees, 0.232). It scores 0.225 on validation and **0.228** on the untouched test set.
+2. **The ranking among the top models is not statistically reliable.** The gap between the highest-scoring single model and the chosen one is 0.0072, below one SE, and the test-set bootstrap (§13) gives the same message. The choice is therefore made on cost, not on the third decimal.
+3. **Ensemble:** averaging the three best tuned models reached validation PR-AUC 0.235 — no reliable gain over the best single model, while costing about three times as much to serve.
+4. **If the clinical team needs readable coefficients:** logistic regression (PR-AUC 0.202) is the interpretable fallback, at the price of 0.031 PR-AUC.
+5. **Threshold:** choose it from the cost of errors, not from 0.5. With a 5:1 cost ratio the cost-optimal threshold on validation is **0.165** versus **0.141** for best F1.
+6. **Tuning versus careful defaults.** The best *untuned* model (LightGBM) scores 0.229 validation PR-AUC against 0.225 for the chosen tuned HistGradientBoosting; the gap (+0.004) is smaller than one standard error (0.0092). On this task modern boosters with default settings are already close to the ceiling, so the main value of tuning is to bring weaker or high-variance learners (trees, bagging, MLP) up to that level and to show that the ceiling is flat.
+7. **Resampling inside the final selection.** The best resampled variant, **LightGBM + SMOTE 1:2**, is a candidate next to the eight tuned models: validation PR-AUC 0.222 (class-weight version 0.226), test PR-AUC 0.224 (class-weight version 0.231). The difference is within one standard error (0.0092). It competes in the one-standard-error selection like every other single model; it was not selected because it is neither better nor cheaper than its class-weight twin, i.e. resampling adds no information beyond class weights and a tuned threshold.
+
+### 14.4 Limitations and threats to validity
+* Data are from 1999–2008, 130 US hospitals; practice patterns and coding have changed — external validity is unknown.
+* Only the first admission features are used; no temporal model of a patient's history (patients with several encounters were kept apart by the grouped split, which is the conservative choice).
+* Hyper-parameter search used the whole training set but only 12-60 random draws per large space; a longer search might add a little.
+* The 5:1 cost ratio is an assumption, not a measured clinical cost.
+* Race, gender and age are sensitive attributes. The subgroup table (§13) should be read as a check for large gaps, not as a fairness certification.
+* Bootstrap intervals quantify test-set sampling noise only, not the variance due to the random split.
+
+### 14.5 Future work
+Target/ordinal encodings and diagnosis-code embeddings; calibration (isotonic/Platt) before deployment; nested CV for a fully unbiased estimate; SHAP explanations for clinicians; temporal validation (train on early years, test on later years).
+7152
+#### [89]
+                                                check  result  \
+0             Patients disjoint across train/val/test      OK   
+1      Positive rate similar across splits (±1.5 pts)      OK   
+2                     No NaN left after preprocessing      OK   
+3     Max ROC-AUC is plausible for this task (< 0.85)      OK   
+4            CV score ≈ validation score (|Δ| < 0.05)      OK   
+5   Validation ≈ test for the chosen model (|Δ PR-...      OK   
+6                     No model got worse after tuning  YELLOW   
+7   Tuning gain for chosen model is statistically ...  YELLOW   
+8   Best-in-search config is not at an edge of the...  YELLOW   
+9   Timing numbers are consistent (no 20x outlier ...      OK   
+10  Chosen tuned model beats every untuned model o...  YELLOW   
+11  Tuned models give graded probabilities (> 10 d...      OK   
+12                Baselines give graded probabilities  YELLOW   
+13     Test labels used only for the final evaluation      OK   
+
+                                               detail  
+0                                       grouped split  
+1                                   0.114/0.114/0.114  
+2                                    encoded matrices  
+3   max test ROC-AUC 0.671 (values ≫ 0.8 would sug...  
+4   largest gap 0.012 (CV folds each hold out part...  
+5                                         |Δ| = 0.003  
+6                                 worse: ['LightGBM']  
+7                95% CI of ΔPR-AUC [-0.0034, +0.0072]  
+8   at an edge of its range: Logistic Regression: ...  
+9          tuned refit times are in a plausible range  
+10  best default: LightGBM 0.2295 vs chosen HistGr...  
+11              all tuned models rank patients finely  
+12  Decision Tree [baseline] (2 distinct values) -...  
+13  not computed here: verified by the static-anal...  
+#### [90]
+Logistic Regression: C = 10 sits at the edge of its range [0.001, 0.01, 0.1, 1, 10] -> a wider range may help
+Decision Tree: ccp_alpha = 0.0 sits at the edge of its range [0.0, 0.0005, 0.002, 0.005] -> a wider range may help
+XGBoost: scale_pos_weight = 1 sits at the edge of its range [1, 3, 6, 10] -> a wider range may help
+
+TOTAL runtime of this notebook session: 51.8 min
+                           environment
+python                         3.13.17
+pandas                           3.1.1
+numpy                            2.5.4
+sklearn                          1.9.1
+seed                                42
+FAST                             False
+rows_train/val/test  59605/19868/19867
+tuning_rows                      59605

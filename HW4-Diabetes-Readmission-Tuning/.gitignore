@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+outputs/final_model.joblib
+outputs/split_encounter_ids.json
+*.aux
+*.log
+*.out
+paper/*.pdf

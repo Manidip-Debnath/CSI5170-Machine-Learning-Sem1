@@ -1,0 +1,202 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125em X}}
+\newcommand{\prauc}{PR-AUC}
+
+\begin{document}
+
+\title{Model Selection and Hyperparameter Tuning for 30-Day Readmission Prediction on the Diabetes 130-US Hospitals Data: Does Tuning Help, and for Whom?}
+
+\author{\IEEEauthorblockN{Manidip Debnath}
+\IEEEauthorblockA{Department of Computer Science and Engineering, Oakland University, Rochester, MI, USA\\
+CSI 5170/4170 Machine Learning, Fall 2026 --- Homework 4\\
+manidipdeb@oakland.edu}}
+
+\maketitle
+
+\begin{abstract}
+Hospital readmission within 30 days is a costly outcome that administrative records predict only modestly. Using the Diabetes 130-US Hospitals data (99{,}340 usable encounters, 11.4\% positive), I compare eight classifiers from five model families, first with library defaults and then after a grid or randomised search under patient-grouped cross-validation. The study is built to avoid the usual sources of optimism: a patient-disjoint 60/20/20 split, preprocessing fitted inside each fold, thresholds chosen on validation data, a test set scored once, and a nested cross-validation check of the tuning gain. Tuning helps the high-variance learners most (decision tree $+0.078$, MLP $+0.051$, extra trees $+0.041$, XGBoost $+0.030$ validation PR-AUC) and barely moves LightGBM and HistGradientBoosting, whose defaults are already near the ceiling. A one-standard-error rule selects XGBoost, which reaches a test PR-AUC of 0.231 (95\% patient-cluster CI 0.214--0.253; base rate 0.114). For this model tuning is worth $+0.026$ PR-AUC over its own defaults (paired CI $+0.018$ to $+0.036$; nested-CV estimate $+0.027$, positive in all three outer folds). Resampling adds nothing beyond class weights and a tuned threshold. The best untuned model (0.226) is within 0.005 of the best tuned one, so tuning mainly lifts weaker learners to a common ceiling.
+\end{abstract}
+
+\begin{IEEEkeywords}
+readmission prediction, hyperparameter tuning, model selection, class imbalance, grouped cross-validation, gradient boosting
+\end{IEEEkeywords}
+
+\section{Introduction}
+Unplanned readmissions within 30 days of discharge are a standard quality indicator for hospitals, and a model that ranks patients by readmission risk could help target follow-up care. Published readmission models usually reach AUCs in the 0.6--0.7 range \cite{kansagara2011}, which makes the task a good testbed for a question that matters in practice: when the signal is weak and the classes are imbalanced, how much of the reported improvement comes from hyperparameter tuning, and how much comes from the evaluation protocol that surrounds it?
+
+This paper documents a complete model-selection study for one public dataset and addresses four questions. (i) Which data problems must be fixed before modelling, and what is the cost of fixing them wrongly (for example, leaking repeat patients across splits)? (ii) How do eight classifiers behave with default settings? (iii) For which of them does a tuned configuration actually beat the defaults, and by how much, on data not used for tuning? (iv) Which model should be recommended once accuracy, uncertainty and computing cost are all taken into account? The contribution is not a new algorithm; it is a carefully audited comparison whose conclusions are stated with their uncertainty.
+
+\section{Data and Preprocessing}
+\subsection{Dataset}
+I use the Diabetes 130-US Hospitals for Years 1999--2008 data \cite{strack2014,clore2014} from the UCI repository (ID 296): 101{,}766 hospital encounters from 71{,}518 patients and 50 columns. The target is binary: readmission within 30 days (positive) versus no readmission or readmission after 30 days. The dataset was chosen because it has the issues the exercise is meant to exercise: heavy missingness, high-cardinality categorical codes, repeat patients and a minority class of 11.2\%.
+
+\subsection{Data problems and decisions}
+A column-by-column audit flagged 27 of the 50 columns. The main findings and the decision taken for each are:
+\begin{itemize}
+\item \emph{Missingness.} \texttt{weight} is 96.9\% missing and was dropped; \texttt{medical\_specialty} (49.1\%) and \texttt{payer\_code} (39.6\%) received an explicit ``Missing'' level; \texttt{race} (2.2\%) and the diagnosis codes were treated likewise. For \texttt{max\_glu\_serum} and \texttt{A1Cresult}, ``None'' means the test was not performed, which is information, so it was kept as a category.
+\item \emph{Impossible positives.} 2{,}426 encounters ended in death or hospice discharge; these patients cannot be readmitted and were removed, leaving 99{,}340 rows.
+\item \emph{Near-constant columns.} Fifteen medication columns had more than 99\% identical values and were replaced by two count features (active and changed medications).
+\item \emph{Cardinality.} Roughly 700 ICD-9 codes per diagnosis column were mapped to eight clinical groups; rare categorical levels (below 0.5\%) are pooled inside the encoder.
+\item \emph{Skew and outliers.} Counts such as \texttt{number\_emergency} (skew 22.9, maximum 76) are winsorised at the training 0.1/99.9 percentiles and then Yeo--Johnson transformed.
+\item \emph{Repeat patients.} 46.2\% of encounters belong to patients with more than one visit. A random row split would put the same patient in training and test and inflate every score, so all splits are grouped by \texttt{patient\_nbr}.
+\end{itemize}
+Engineered features include total prior visits, mean age of the age bracket, medication-change counts, and labs and medications per day of stay, giving 38 features before and 159 after encoding.
+
+\subsection{Split and leakage control}
+A stratified group split (\texttt{StratifiedGroupKFold} on patient id) produced 59{,}605 training, 19{,}868 validation and 19{,}867 test encounters, with a positive rate of 0.114 in all three parts and no patient shared between them (verified by assertion). All preprocessing is part of a scikit-learn \texttt{Pipeline}/\texttt{ColumnTransformer} \cite{pedregosa2011}, so its statistics are learned on training data only, including inside every cross-validation fold. As a check, the standardised training means are zero by construction while validation means deviate by at most 0.026.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_data.png}
+\caption{Target distribution (left), positive rate per split (centre) and encounters per patient (right). Eleven percent positives and many repeat patients drive the choice of PR-AUC and of a patient-grouped split.}
+\label{fig:data}
+\end{figure}
+
+\section{Methods}
+\subsection{Models and imbalance handling}
+Eight classifiers from five families were compared: logistic regression (linear); a decision tree; random forest and extra trees (bagging); HistGradientBoosting, XGBoost \cite{chen2016} and LightGBM \cite{ke2017} (boosting); and a multilayer perceptron. Class weighting (none vs.\ balanced) was treated as one more hyperparameter. Separately, random under-sampling and SMOTE \cite{chawla2002} to a 1:2 minority:majority ratio were applied inside \texttt{imbalanced-learn} pipelines \cite{lemaitre2017}, so that only training folds are resampled.
+
+\subsection{Tuning protocol}
+Every model was first trained with library defaults. Tuning then used 3-fold patient-grouped cross-validation on the full training set, with average precision (\prauc{}) as the refit criterion because accuracy is uninformative at 89\% negatives. Logistic regression (28 configurations) and the decision tree (300) were searched exhaustively; the other models used randomised search \cite{bergstra2012} with 20 draws (MLP), 28 (random forest, extra trees) or 80 (the three boosters). The ranges were widened after a first pass had placed several optima on the boundary of the grid (for example $C$ up to 100 for logistic regression). The library defaults were scored on the same folds as an additional candidate, so a ``tuned'' model can never be reported as better merely because the defaults were never tried. Total search time was 79 minutes on two CPU cores. To check how much search effort is needed, I also compared the full decision-tree grid with a randomly drawn 25\% of it. Finally, to measure the tuning gain of the chosen model without the optimism of a best-of-$N$ score, I repeated its entire tuning procedure inside three outer patient-grouped folds (nested cross-validation): defaults and a 20-draw search with a 2-fold inner CV were fitted on the outer-training part and both scored on the unseen outer-test part.
+
+\subsection{Selection, thresholds and evaluation}
+Model-level comparison uses the validation set. The recommended model follows a one-standard-error rule \cite{hastie2009}: among single models whose validation \prauc{} is within one bootstrap standard error (0.0093) of the best, take the cheapest. Decision thresholds are never left at 0.5; they are chosen on the validation set (maximum F1, or minimum expected cost with a 5:1 false-negative to false-positive cost ratio, an assumption) and then frozen. The test set was scored once. Confidence intervals come from 200 patient-cluster bootstrap resamples, so that encounters from one patient are resampled together, and tuning gains on the test set are tested with a paired bootstrap of the score difference. Reported metrics are \prauc{}, ROC-AUC, precision, recall, F1, MCC and cost, with permutation importance for interpretation.
+
+\section{Results}
+\subsection{Defaults versus tuned models}
+With default settings no model reaches useful recall at the 0.5 threshold (at most 0.18, and below 0.03 for six of the eight), while accuracy is 0.886 for six of the eight models, essentially the rate of ``always negative'' (0.886). Accuracy therefore cannot separate the models; \prauc{} can. Unpruned trees, forests and extra trees memorise the training data (train--validation gaps of 0.80--0.88), and the fully grown tree outputs only two distinct probabilities.
+
+\begin{table*}[t]
+\centering
+\caption{\prauc{} of default and tuned models on validation, on the 3-fold grouped CV used for the search, and on the held-out test set (thresholds frozen on validation). Best searched CV scores are optimistic (winner's curse); validation and test columns are the unbiased comparison.}
+\label{tab:main}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+Model & \multicolumn{3}{c}{Validation} & \multicolumn{2}{c}{CV (search)} & \multicolumn{2}{c}{Test} & Search \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+ & default & tuned & $\Delta$ & default & best & default & tuned & time (s) \\
+\midrule
+Logistic Regression  & 0.2019 & 0.2016 & $-$0.0002 & 0.1894 & 0.1898 & 0.194 & 0.195 & 292 \\
+Decision Tree        & 0.1216 & 0.1997 & $+$0.0782 & 0.1212 & 0.2032 & 0.122 & 0.206 & 1109 \\
+Random Forest        & 0.1963 & 0.2233 & $+$0.0270 & 0.1987 & 0.2236 & 0.202 & 0.225 & 544 \\
+Extra Trees          & 0.1914 & 0.2326 & $+$0.0412 & 0.1874 & 0.2238 & 0.189 & 0.228 & 765 \\
+HistGradientBoosting & 0.2237 & 0.2251 & $+$0.0014 & 0.2217 & 0.2225 & 0.226 & 0.228 & 635 \\
+XGBoost              & 0.2020 & 0.2321 & $+$0.0301 & 0.1960 & 0.2265 & 0.205 & 0.231 & 559 \\
+LightGBM             & 0.2295 & 0.2302 & $+$0.0007 & 0.2203 & 0.2268 & 0.225 & 0.231 & 586 \\
+MLP (neural net)     & 0.1500 & 0.2006 & $+$0.0506 & 0.1446 & 0.2014 & 0.144 & 0.199 & 249 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:main} and Fig.~\ref{fig:tuned} show where tuning pays off. The ordering follows the bias--variance profile of each family: the single tree (+0.078), MLP (+0.051), extra trees (+0.041) and XGBoost (+0.030) gain the most, random forest gains moderately, and the models whose defaults are already well regularised (logistic regression, LightGBM, HistGradientBoosting) change by less than 0.002. On the search criterion the searched configuration beat the default for all eight models, but for LightGBM and HistGradientBoosting by only 0.007 and 0.001. The default XGBoost is a weak starting point (0.202); the search brings it level with the best defaults. Tuned models therefore mostly \emph{catch up} with strong defaults rather than raising the ceiling: the best untuned model on the test set (HistGradientBoosting, 0.226) is within 0.005 of the best tuned single model (0.231).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_baseline_vs_tuned.png}
+\caption{Validation \prauc{} (left), gain from tuning (centre) and best attainable F1 (right) for default and tuned models.}
+\label{fig:tuned}
+\end{figure*}
+
+\subsection{Search behaviour}
+Fig.~\ref{fig:search} shows that most of the benefit arrives within the first dozen configurations; afterwards the running best flattens. The spread of CV scores is large for the decision tree and the boosters (the model is sensitive to the settings) and small for logistic regression. Evaluating a random quarter of the decision-tree grid (75 of 300 configurations, 290\,s) reached 99.1\% of the exhaustive optimum (0.2013 vs.\ 0.2032, 1109\,s), so on this problem random search spends compute much more efficiently than a full grid. After widening the ranges, only one optimum still sits on the boundary of its searched range (logistic regression $C=100$, which leaves validation \prauc{} unchanged: 0.2016 tuned vs.\ 0.2019 default); the tree's \texttt{ccp\_alpha}$=0$ and XGBoost's \texttt{scale\_pos\_weight}$=1$ are natural bounds (no pruning, no re-weighting).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_search.png}
+\caption{Running best CV \prauc{} against the number of configurations evaluated (left) and the spread of CV scores over all tried configurations (right).}
+\label{fig:search}
+\end{figure*}
+
+\subsection{Imbalance: weights, thresholds and resampling}
+Neither class weights, under-sampling nor SMOTE improved ranking quality in the experiment on two default learners: \prauc{} changed by at most about 0.01 (0.202 vs.\ 0.195--0.200 for logistic regression, 0.224 vs.\ 0.214--0.216 for HistGradientBoosting), and the best attainable F1 stayed between 0.27 and 0.29 whatever the strategy. The strategies mainly move the operating point; choosing the threshold on validation does the same without altering the data. SMOTE also interpolates one-hot columns, producing fractional dummy values no real patient has. I repeated the comparison on the \emph{tuned} versions of the three leading models (Fig.~\ref{fig:resampling}): for extra trees, XGBoost and LightGBM, resampling lowered \prauc{} in all six cases (for example extra trees $0.233\rightarrow0.219$ with under-sampling and $0.210$ with SMOTE), and the largest best-F1 difference was 0.005. LightGBM with SMOTE was carried into the final selection as a candidate (validation 0.220, test 0.224), where it was neither better nor cheaper than its class-weight twin (0.230 and 0.231).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_resampling.png}
+\caption{Class weights/threshold tuning versus under-sampling and SMOTE on tuned models (validation).}
+\label{fig:resampling}
+\end{figure}
+
+\subsection{Model selection}
+The highest validation \prauc{} belongs to the soft-voting ensemble of the three best models (0.236), and the best single model is extra trees (0.233). The one-standard-error band (0.0093) contains extra trees, XGBoost, LightGBM and HistGradientBoosting; the cheapest member of that band is \textbf{XGBoost} (search plus fit 564\,s, final fit 4.5\,s; validation \prauc{} 0.232). I note that LightGBM (590\,s, 0.230) is practically tied with it, so the choice between the two is decided by seconds of wall-clock time, not by accuracy; either would be a sound recommendation. The ensemble costs about three times as much to serve for no reliable benefit on validation. Logistic regression (0.202) remains the interpretable fallback, at a price of 0.030 \prauc{}.
+
+\subsection{Final test-set performance}
+Table~\ref{tab:test} gives test results at the validation-frozen thresholds. The selected model reaches a test \prauc{} of 0.231 (95\% CI 0.214--0.253), ROC-AUC 0.670, precision 0.222 and recall 0.366 at a threshold of 0.155 (Fig.~\ref{fig:test}). The base rate is 0.114, so precision is about twice the base rate: the model ranks patients clearly better than chance, but absolute performance is modest, as is typical for administrative readmission data. Validation and test \prauc{} differ by only 0.001 (0.232 vs.\ 0.231), which indicates that the selection procedure did not overfit the validation set. With a 5:1 cost ratio the cost-optimal threshold on validation is 0.180 (best-F1 threshold 0.155); the cost per 1000 patients is almost identical across the top models (495--503 units), reinforcing that they are practically interchangeable.
+
+\begin{table}[t]
+\centering
+\caption{Test-set results (19{,}867 encounters, 2{,}263 positives) at validation-frozen thresholds.}
+\label{tab:test}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & Thr. & Prec. & Rec. & F1 & ROC & \prauc{} \\
+\midrule
+XGBoost (tuned, chosen) & 0.155 & 0.222 & 0.366 & 0.277 & 0.670 & 0.231 \\
+XGBoost (default)       & 0.111 & 0.179 & 0.565 & 0.271 & 0.655 & 0.205 \\
+LightGBM (tuned)        & 0.149 & 0.215 & 0.388 & 0.276 & 0.670 & 0.231 \\
+HistGB (default)        & 0.147 & 0.214 & 0.396 & 0.278 & 0.662 & 0.226 \\
+Ensemble (top 3)        & 0.130 & 0.202 & 0.498 & 0.287 & 0.671 & 0.235 \\
+Logistic Reg. (tuned)   & 0.134 & 0.188 & 0.494 & 0.272 & 0.653 & 0.195 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_test.png}
+\caption{Test-set ROC curves (left), precision--recall curves (centre) and the confusion matrix of the chosen model at its validation-frozen threshold (right).}
+\label{fig:test}
+\end{figure*}
+
+\subsection{Did tuning help the chosen model?}
+This is the question the study is most careful about. For XGBoost, tuning raised test \prauc{} from 0.205 to 0.231. A paired patient-cluster bootstrap of that difference gives $+0.026$ with 95\% CI $+0.018$ to $+0.036$, so the gain is well outside sampling noise. Because the best-of-$N$ search score is optimistically biased \cite{cawley2010}, I also repeated the whole tuning procedure inside three outer patient-grouped folds. The nested estimate of the tuning gain is $+0.027$ \prauc{} (folds: $+0.025$, $+0.025$, $+0.032$; SD 0.004), in close agreement with the test-set comparison. The gain is therefore genuine for this model, and it is the product of a poor default (0.205) rather than of a better ceiling: the tuned XGBoost (0.231) is only 0.005 above the best untuned model (HistGradientBoosting, 0.226), and the ensemble is a further 0.004 better than the chosen model (paired CI $+0.001$ to $+0.007$), a difference that is statistically detectable but small relative to the threefold serving cost.
+
+\subsection{What drives the predictions, and for whom}
+Permutation importance on validation data (Fig.~\ref{fig:imp}) ranks \texttt{discharge\_disposition\_id} (drop in \prauc{} 0.061) and \texttt{number\_inpatient} (0.038) far above everything else, followed by \texttt{payer\_code} (0.010): where the patient is sent next and how often they were hospitalised before matter most, consistent with the exploratory analysis in which the readmission rate rose from about 8\% for no prior inpatient stay to about 40\% for six. A subgroup check on the test set shows similar recall for men and women (0.379 vs.\ 0.355) and for Caucasian and African American patients (0.371 vs.\ 0.381), but lower ROC-AUC for patients aged 80 and over (0.621) than under 40 (0.743), and very low recall for the small ``race missing'' group (0.108, $n=463$). This is a screen for large gaps, not a fairness certification.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_importance.png}
+\caption{Permutation importance of the chosen model on the validation set (mean $\pm$ SD over repeats).}
+\label{fig:imp}
+\end{figure}
+
+\section{Discussion and Limitations}
+Three lessons stand out. First, the protocol matters more than the tuning: grouped splitting, a threshold chosen on validation and a test set used once change the credibility of every number more than a better hyperparameter does. Second, tuning is a variance-reduction tool; it rescues learners that overfit by default (tree, MLP, extra trees, XGBoost) and gives little to models that are regularised out of the box, which is why the tuned models end up bunched within about 0.01 \prauc{} of each other. Third, on weak-signal imbalanced data, resampling is a way of moving the threshold, not of adding information.
+
+The study has limits. The data cover 1999--2008 and 130 US hospitals, so external validity is unknown. The search budget was modest (20--80 random draws for large spaces); a longer search might add a little. The nested estimate used a smaller inner search (20 draws, 2-fold) than the main search, and covers only the chosen model. The 5:1 cost ratio is an assumption. The one-standard-error rule breaks ties by measured run time, so near-ties such as XGBoost versus LightGBM can flip between runs. Bootstrap intervals capture test-set sampling noise but not the variance due to the random patient split, and a single seed was used. Race, gender and age are sensitive attributes and the subgroup table is only a coarse check. The whole notebook runs in about 94 minutes on two CPU cores and reproduces from seed 42.
+
+\section{Conclusion}
+For 30-day readmission on the Diabetes 130-US Hospitals data, tuned models reach a test \prauc{} of about 0.23 against a base rate of 0.114, and the best default gradient-boosting model is already within 0.005 of that level. Tuning clearly helps decision trees, bagged trees, neural networks and XGBoost, and for the recommended XGBoost model the gain over its defaults ($+0.026$ on test, $+0.027$ nested) is statistically solid; it does not, however, change the ceiling. A cheap boosted model with a validation-chosen, cost-aware threshold is the sensible choice. Future work should add calibration, SHAP explanations, a temporal train/test split and a nested search for every model.
+
+\section*{Reproducibility}
+All results come from one executed notebook (seed 42, Python 3.13, pandas 3.0, scikit-learn 1.9); tables and figures in this paper were taken from that run. The notebook, its text outputs and all figures are included in the accompanying package.
+
+\begin{thebibliography}{00}
+\bibitem{strack2014} B. Strack \emph{et al.}, ``Impact of HbA1c measurement on hospital readmission rates: Analysis of 70,000 clinical database patient records,'' \emph{BioMed Research International}, vol. 2014, Art. no. 781670, 2014.
+\bibitem{clore2014} J. Clore, K. Cios, J. DeShazo, and B. Strack, ``Diabetes 130-US Hospitals for Years 1999--2008,'' UCI Machine Learning Repository, 2014, doi:10.24432/C5230J.
+\bibitem{kansagara2011} D. Kansagara \emph{et al.}, ``Risk prediction models for hospital readmission: A systematic review,'' \emph{JAMA}, vol. 306, no. 15, pp. 1688--1698, 2011.
+\bibitem{pedregosa2011} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{bergstra2012} J. Bergstra and Y. Bengio, ``Random search for hyper-parameter optimization,'' \emph{J. Mach. Learn. Res.}, vol. 13, pp. 281--305, 2012.
+\bibitem{chen2016} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. 22nd ACM SIGKDD}, 2016, pp. 785--794.
+\bibitem{ke2017} G. Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Advances in Neural Information Processing Systems 30}, 2017, pp. 3146--3154.
+\bibitem{chawla2002} N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, ``SMOTE: Synthetic minority over-sampling technique,'' \emph{J. Artif. Intell. Res.}, vol. 16, pp. 321--357, 2002.
+\bibitem{lemaitre2017} G. Lema{\^\i}tre, F. Nogueira, and C. K. Aridas, ``Imbalanced-learn: A Python toolbox to tackle the curse of imbalanced datasets in machine learning,'' \emph{J. Mach. Learn. Res.}, vol. 18, no. 17, pp. 1--5, 2017.
+\bibitem{hastie2009} T. Hastie, R. Tibshirani, and J. Friedman, \emph{The Elements of Statistical Learning}, 2nd ed. New York: Springer, 2009.
+\bibitem{cawley2010} G. C. Cawley and N. L. C. Talbot, ``On over-fitting in model selection and subsequent selection bias in performance evaluation,'' \emph{J. Mach. Learn. Res.}, vol. 11, pp. 2079--2107, 2010.
+\end{thebibliography}
+
+\end{document}
