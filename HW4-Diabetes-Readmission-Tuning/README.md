@@ -80,7 +80,7 @@ New here? Start with [`docs/PROJECT_MAP.md`](docs/PROJECT_MAP.md) (where everyth
 ## Quick start
 
 ```bash
-git clone https://github.com/Manidip-Debnath/diabetes-readmission-hyperparameter-tuning.git && cd diabetes-readmission-hyperparameter-tuning
+git clone https://github.com/Manidip-Debnath/CSI5170-Machine-Learning-Sem1.git && cd CSI5170-Machine-Learning-Sem1/HW4-Diabetes-Readmission-Tuning
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 # the dataset is already in ./data (see data/README.md)
