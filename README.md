@@ -1,6 +1,8 @@
-<p align="center"><img src="assets/banner.png" alt="Oakland University student course projects banner" width="100%"></p>
+<p align="center"><img src="assets/banner_animated.gif" alt="Oakland University student course projects banner" width="100%"></p>
 
 # CSI 5170/4170 Machine Learning, Semester 1 (Fall 2026)
+
+<p align="center"><img src="assets/animation.gif" alt="The five homework projects highlighted in turn" width="85%"></p>
 
 Oakland University. Author: **Manidip Debnath** (manidipdeb@oakland.edu).
 
