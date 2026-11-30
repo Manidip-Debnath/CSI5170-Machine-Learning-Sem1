@@ -1,6 +1,8 @@
-<p align="center"><img src="assets/banner.png" alt="Oakland University student course project banner" width="100%"></p>
+<p align="center"><img src="assets/banner_animated.gif" alt="Oakland University student course project banner" width="100%"></p>
 
 # Credit-Card Fraud Detection under Extreme Class Imbalance
+
+<p align="center"><img src="assets/animation.gif" alt="SMOTE raises recall and lowers precision" width="85%"></p>
 
 Oakland University, CSI 5170/4170 Machine Learning, Fall 2026, Homework 3. Author: **Manidip Debnath** (manidipdeb@oakland.edu).
 
@@ -15,7 +17,7 @@ Only 492 of 284,807 transactions (0.173%) are fraud. The submission compares Log
 | **Added later** | Everything outside `submission/`: extension experiments, code, notebook, report, slides, tests and documentation |
 
 ## Pipeline
-![Pipeline](assets/pipeline.png)
+![Pipeline](assets/animated/pipeline.gif)
 
 ## Repeated splits (mean ± standard deviation)
 - Random Forest had the highest AUPRC in 10 of 10 splits.
@@ -27,7 +29,7 @@ Only 492 of 284,807 transactions (0.173%) are fraud. The submission compares Log
 | SMOTE + LogReg | 0.058 ± 0.002 | 0.920 ± 0.019 | 0.109 ± 0.004 | 0.750 ± 0.037 |
 | Random Forest | 0.945 ± 0.021 | 0.782 ± 0.041 | 0.855 ± 0.024 | 0.854 ± 0.022 |
 
-![Repeated splits (mean ± standard deviation)](figures/repeated_splits.png)
+![Repeated splits (mean ± standard deviation)](figures/animated/repeated_splits.gif)
 
 ## Time-ordered split
 - 94 frauds in the test period. This is a single split.
@@ -40,7 +42,7 @@ Only 492 of 284,807 transactions (0.173%) are fraud. The submission compares Log
 | SMOTE + LogReg | 0.058 | 0.883 | 0.109 | 0.779 |
 | Random Forest | 0.985 | 0.681 | 0.805 | 0.786 |
 
-![Time-ordered split](figures/time_vs_random.png)
+![Time-ordered split](figures/animated/time_vs_random.gif)
 
 ## Alert budget: top 100 transactions
 - Only the highest-scored transactions are reviewed. Random-split values are means over ten splits.
@@ -51,9 +53,9 @@ Only 492 of 284,807 transactions (0.173%) are fraud. The submission compares Log
 | SMOTE + LogReg | 0.717 | 0.882 | 0.755 | 0.710 |
 | Random Forest | 0.772 | 0.950 | 0.787 | 0.740 |
 
-![Alert budget: top 100 transactions](figures/alert_100.png)
+![Alert budget: top 100 transactions](figures/animated/alert_100.gif)
 
-![Alert budget: top 100 transactions](figures/alert_budget.png)
+![Alert budget: top 100 transactions](figures/animated/alert_budget.gif)
 
 ## Limitations
 - The data covers about two days, so this is not a test of long-term drift.

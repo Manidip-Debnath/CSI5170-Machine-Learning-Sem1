@@ -1,6 +1,8 @@
-<p align="center"><img src="assets/banner.png" alt="Oakland University student course project banner" width="100%"></p>
+<p align="center"><img src="assets/banner_animated.gif" alt="Oakland University student course project banner" width="100%"></p>
 
 # Naive Bayes on Wine and Enron-Spam
+
+<p align="center"><img src="assets/animation.gif" alt="Words that point most strongly to spam and to ham" width="85%"></p>
 
 Oakland University, CSI 5170/4170 Machine Learning, Fall 2026, Homework 2. Author: **Manidip Debnath** (manidipdeb@oakland.edu).
 
@@ -15,19 +17,19 @@ The submission builds Gaussian Naive Bayes (scikit-learn and from scratch) on Wi
 | **Added later** | Everything outside `submission/`: extension experiments, code, notebook, report, slides, tests and documentation |
 
 ## Pipeline
-![Pipeline](assets/pipeline.png)
+![Pipeline](assets/animated/pipeline.gif)
 
 ## Method and reproduction
 - Same cleaning and settings as the HW2 submission: 1-2 grams, 50,000 terms, alpha 0.01, 28,936 emails, 80/20 split.
 - This run: 30 false positives and 41 false negatives. Submission: 30 and 43.
 - The split is the same; many terms tie at the vocabulary cut-off, and the kept terms can differ between computers.
 
-![Method and reproduction](figures/confusion.png)
+![Method and reproduction](figures/animated/confusion.gif)
 
 ## What the filter relies on
 - Terms with the largest class log-probability ratio in the baseline model.
 
-![What the filter relies on](figures/top_terms.png)
+![What the filter relies on](figures/animated/top_terms.gif)
 
 ## Removing ham-indicative words
 - Words were ranked on training data only.
@@ -43,7 +45,7 @@ The submission builds Gaussian Naive Bayes (scikit-learn and from scratch) on Wi
 | top 500 ham words | 500 | 0.9870 | 0.9831 | 75 |
 | top 1000 ham words | 1,000 | 0.9810 | 0.9710 | 109 |
 
-![Removing ham-indicative words](figures/word_removal.png)
+![Removing ham-indicative words](figures/animated/word_removal.gif)
 
 ## Probability calibration
 - Platt (sigmoid) and isotonic calibration, 5-fold on training data.
@@ -55,9 +57,9 @@ The submission builds Gaussian Naive Bayes (scikit-learn and from scratch) on Wi
 | sigmoid | 0.9891 | 0.0093 | 0.0461 | 0.0055 | 63 |
 | isotonic | 0.9902 | 0.0086 | 0.0361 | 0.0025 | 57 |
 
-![Probability calibration](figures/calibration_bars.png)
+![Probability calibration](figures/animated/calibration_bars.gif)
 
-![Probability calibration](figures/calibration.png)
+![Probability calibration](figures/animated/calibration.gif)
 
 ## Near-duplicate-aware split
 - MinHash plus an exact check (Jaccard 0.8 or higher) found 887 groups covering 2,342 emails.
@@ -68,7 +70,7 @@ The submission builds Gaussian Naive Bayes (scikit-learn and from scratch) on Wi
 | random | 7.2% | 0.9886 | 66.2 |
 | grouped | 0.0% | 0.9878 | 69.8 |
 
-![Near-duplicate-aware split](figures/near_duplicates.png)
+![Near-duplicate-aware split](figures/animated/near_duplicates.gif)
 
 ## Limitations
 - All tests use Enron mail, so performance on other mailboxes is unknown.

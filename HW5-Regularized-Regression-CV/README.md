@@ -1,4 +1,6 @@
-<p align="center"><img src="assets/banner.png" alt="Oakland University course project banner" width="100%"></p>
+<p align="center"><img src="assets/banner_animated.gif" alt="Oakland University course project banner" width="100%"></p>
+
+<p align="center"><img src="assets/animation.gif" alt="Training and validation error as lambda grows" width="85%"></p>
 
 <h1 align="center">Regularized Linear & Logistic Regression with Cross-Validation</h1>
 <p align="center"><b>Library vs from-scratch implementations on Medical Insurance Costs</b><br>
@@ -33,7 +35,7 @@ It predicts **medical insurance charges** two ways and studies how the regulariz
 Each model is implemented **twice**: with scikit-learn (`GridSearchCV`) and **from scratch in NumPy** (ridge closed form/SVD, logistic gradient descent and Newton-IRLS, lasso coordinate descent). The scratch code may use scikit-learn **only** to generate cross-validation folds, as the assignment requires.
 
 ## Pipeline
-<p align="center"><img src="assets/pipeline.png" alt="Pipeline diagram" width="100%"></p>
+<p align="center"><img src="assets/animated/pipeline.gif" alt="Pipeline diagram" width="100%"></p>
 
 <details><summary>Same pipeline as a Mermaid diagram (renders on GitHub)</summary>
 
@@ -68,7 +70,7 @@ flowchart LR
 * Too large a λ underfits; F1 at the 0.5 threshold falls to **0** even while AUC stays high (probabilities shrink toward the base rate).
 * Newton-IRLS needs **6** iterations where gradient descent needs **~130** (base features; ~16,000 on collinear poly2).
 
-<p align="center"><img src="figures/02_cv_curves.png" width="49%"> <img src="figures/07_learning_curve.png" width="49%"></p>
+<p align="center"><img src="figures/animated/02_cv_curves.gif" width="49%"> <img src="figures/animated/07_learning_curve.gif" width="49%"></p>
 
 ## Advanced extensions (v2)
 Run `python advanced.py` (about 5 s). Idea scoring is in [`docs/BRAINSTORM_V2.md`](docs/BRAINSTORM_V2.md).
@@ -81,7 +83,7 @@ Run `python advanced.py` (about 5 s). Idea scoring is in [`docs/BRAINSTORM_V2.md
 | **Selection stability** (200 bootstraps) | Age, BMI, children, smoker: always selected. `region_northwest` only 11% (lasso); elastic net is steadier on correlated dummies |
 | **Subgroup audit** | Smokers: MAE about **$11,400** vs $2,100 for non-smokers; model over-predicts smokers and under-predicts non-smokers |
 
-<p align="center"><img src="figures/18_conformal.png" width="49%"> <img src="figures/20_subgroup_audit.png" width="49%"></p>
+<p align="center"><img src="figures/animated/18_conformal.gif" width="49%"> <img src="figures/animated/20_subgroup_audit.gif" width="49%"></p>
 
 ## Quick start
 ```bash

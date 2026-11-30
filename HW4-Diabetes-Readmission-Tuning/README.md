@@ -1,6 +1,8 @@
-<p align="center"><img src="assets/banner.png" alt="An Oakland University Project — Predicting 30-Day Hospital Readmission: Model Selection and Hyperparameter Tuning" width="100%"></p>
+<p align="center"><img src="assets/banner_animated.gif" alt="An Oakland University Project — Predicting 30-Day Hospital Readmission: Model Selection and Hyperparameter Tuning" width="100%"></p>
 
 # Predicting 30-Day Hospital Readmission — Model Selection & Hyperparameter Tuning
+
+<p align="center"><img src="assets/animation.gif" alt="Cross-validation PR-AUC moving from default to tuned settings" width="85%"></p>
 
 **An Oakland University course project** · CSI 5170/4170 Machine Learning · Fall 2026 · Homework 4
 Author: **Manidip Debnath** (Oakland University)
@@ -40,7 +42,7 @@ I answer it on the public *Diabetes 130-US Hospitals (1999–2008)* data (UCI #2
 
 ## Pipeline
 
-<p align="center"><img src="assets/pipeline.png" alt="Pipeline diagram" width="100%"></p>
+<p align="center"><img src="assets/animated/pipeline.gif" alt="Pipeline diagram" width="100%"></p>
 
 Source: [`docs/diagrams/pipeline.dot`](docs/diagrams/pipeline.dot) (Graphviz) · vector copy: [`assets/pipeline.svg`](assets/pipeline.svg).
 
